@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Engine parity checks</title>
+<style>
+  body { font: 14px/1.5 ui-monospace, Consolas, monospace; margin: 24px; background: #fbfaf6; color: #1a1a18; }
+  .ok { color: #157347; } .fail { color: #b42318; font-weight: 700; }
+</style>
+</head>
+<body>
+<h1>Browser engine vs Python</h1>
+<pre id="out">running...</pre>
+<script src="../js/ftm-engine.js"></script>
+<script src="parity.js"></script>
+<script>
+  fetch("../data/golden.json").then(r => r.json()).then(G => {
+    const res = window.runParity(window.FTM, G);
+    const fail = res.filter(r => !r.ok).length;
+    document.getElementById("out").innerHTML = res.map(r => `<span class="${r.ok ? "ok" : "fail"}">${r.ok ? "ok  " : "FAIL"}</span> ${r.name}  (${r.detail})`).join("\n")
+      + `\n\n${res.length - fail}/${res.length} checks passed`;
+    document.title = `${res.length - fail}/${res.length} passed`;
+  });
+</script>
+</body>
+</html>

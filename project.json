@@ -1,0 +1,83 @@
+{
+  "schema": "rasmus-quant.project/1",
+  "name": "financial-time-machine",
+  "title": "Financial Time Machine",
+  "version": "0.1.0",
+  "model_version": "ftm-0.1.0",
+  "description": "Structural-change detection for financial time series: CUSUM, Page-Hinkley, SPRT, Shiryaev-Roberts, likelihood-ratio tests, BOCPD, PELT, Fearnhead's exact Bayesian segmentation and hidden semi-Markov models implemented from scratch, applied point in time to company fundamentals, industry indicators, volatility, volume, correlations and credit spreads.",
+  "repository": "https://github.com/RasmusCodes/financial-time-machine",
+  "homepage": "https://rasmuscodes.github.io/projects/financial-time-machine/",
+  "demo": "https://rasmuscodes.github.io/apps/financial-time-machine/",
+  "license": "MIT",
+  "language": "python",
+  "python": ">=3.11",
+  "categories": ["research_tools", "equity_research", "alt_data", "quant_trading"],
+  "companies": ["CAT", "FTAI", "AAOI", "COHR", "LITE", "NVDA", "INTC", "NFLX", "CELH", "AXON"],
+  "entry_points": {
+    "cli": "ftm (detect, fetch, monitor, experiments, export-web, serve)",
+    "python": ["ftm.detectors", "ftm.monitor", "ftm.alerts", "ftm.upload", "ftm.pipeline", "ftm.data"],
+    "rest": "ftm serve -> FastAPI app ftm.api:create_app (docs/API.md)",
+    "web": "web/index.html (static; JavaScript port of the detectors in web/js/ftm-engine.js)"
+  },
+  "detectors": [
+    {"name": "CUSUM (tabular, LLR, self-starting)", "module": "ftm.detectors.cusum", "kind": "online", "checked_against": "Brook-Evans exact ARL, Monte Carlo, published ARL values"},
+    {"name": "Page-Hinkley", "module": "ftm.detectors.page_hinkley", "kind": "online", "checked_against": "river.drift.PageHinkley (identical alarms)"},
+    {"name": "SPRT, Shiryaev-Roberts, Shiryaev", "module": "ftm.detectors.sequential", "kind": "sequential test / online", "checked_against": "exact Markov-chain OC and ASN, simulation"},
+    {"name": "Likelihood-ratio tests (GLR, CUSUM-KS, Chow, sup-F, OLS-CUSUM, window-limited GLR)", "module": "ftm.detectors.lrt", "kind": "offline / online", "checked_against": "Kolmogorov distribution, Andrews (1993) critical values, statsmodels"},
+    {"name": "Bayesian online change-point detection", "module": "ftm.detectors.bocpd", "kind": "online", "models": ["Gaussian known variance", "Normal-Inverse-Gamma", "known-mean variance", "Poisson-Gamma", "Bayesian linear regression", "Inverse-Wishart covariance"], "checked_against": "enumeration of all segmentations"},
+    {"name": "Optimal partitioning, PELT, binary segmentation, segment neighbourhood", "module": "ftm.detectors.segmentation", "kind": "offline", "checked_against": "ruptures (identical segmentations)"},
+    {"name": "Fearnhead exact Bayesian segmentation", "module": "ftm.detectors.bayes_offline", "kind": "offline", "checked_against": "enumeration of all segmentations"},
+    {"name": "Gaussian hidden semi-Markov model", "module": "ftm.detectors.hsmm", "kind": "offline", "checked_against": "hmmlearn (identical likelihood, posteriors, Viterbi path)"},
+    {"name": "Rolling-window baselines", "module": "ftm.detectors.baselines", "kind": "online"}
+  ],
+  "data_sources": [
+    {"name": "SEC EDGAR XBRL company facts", "licence": "public-domain", "timing": "filing date"},
+    {"name": "SEC XBRL instance documents (customer concentration)", "licence": "public-domain", "timing": "filing date"},
+    {"name": "Census M3 and BLS producer prices via FRED", "licence": "public-domain", "timing": "month end + assumed publication lag"},
+    {"name": "Federal Reserve Gilchrist-Zakrajsek credit spread", "licence": "public-domain"},
+    {"name": "U.S. Treasury daily par yield curve", "licence": "public-domain"},
+    {"name": "Moody's Baa-Treasury spread via FRED", "licence": "vendor-derived-only"},
+    {"name": "Yahoo Finance daily prices and volume", "licence": "vendor-derived-only"}
+  ],
+  "outputs": [
+    {"path": "results/monitor/index.json", "schema": "ftm.monitor-index/1"},
+    {"path": "results/monitor/series/*.json", "schema": "schemas/monitor-series.schema.json"},
+    {"path": "results/monitor/alerts.csv", "schema": "flat alert table"},
+    {"path": "results/experiments/*/result.json", "schema": "schemas/experiment.schema.json"},
+    {"path": "results/experiments/*/qros-run.json", "schema": "qros.run-manifest/1"},
+    {"path": "results/rts_experiments.json", "schema": "RTS quant terminal SDK"},
+    {"path": "results/calibration/monitor_thresholds.json", "schema": "ftm.calibration/1"}
+  ],
+  "experiments": [
+    {"id": "E1-operating-curves", "data_class": "synthetic"},
+    {"id": "E2-matched-arl", "data_class": "synthetic"},
+    {"id": "E3-E4-robustness", "data_class": "synthetic"},
+    {"id": "E5-multiple-changes", "data_class": "synthetic"},
+    {"id": "E6-volatility", "data_class": "synthetic"},
+    {"id": "E7-correlation-beta", "data_class": "synthetic"},
+    {"id": "E8-hsmm-vs-hmm", "data_class": "synthetic"},
+    {"id": "R1-fundamental-alerts", "data_class": "historical"},
+    {"id": "R2-spy-volatility", "data_class": "backtest"},
+    {"id": "R3-stock-bond-correlation", "data_class": "historical"}
+  ],
+  "data_classes": {
+    "synthetic": "simulated with known change points (seeded)",
+    "historical": "real data replayed point in time",
+    "backtest": "historical simulation of a trading rule with transaction costs",
+    "live": "none"
+  },
+  "integrations": {
+    "quant-research-os": "qros ingest results/experiments/<ID>/qros-run.json",
+    "rts-quant-terminal": "rts.yaml and results/rts_experiments.json"
+  },
+  "reproduce": [
+    "pip install -e .[dev]",
+    "python scripts/fetch_data.py",
+    "python scripts/calibrate_monitor.py",
+    "python scripts/run_monitors.py",
+    "python scripts/run_experiments.py --exp all",
+    "python scripts/make_figures.py",
+    "python scripts/write_report.py",
+    "python scripts/export_web.py"
+  ]
+}

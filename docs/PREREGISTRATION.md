@@ -113,3 +113,19 @@ Weekly SPY returns against weekly changes in the 10-year Treasury yield, 2002-20
 ## Multiple testing
 H13-H17 are tested with p-values; they are reported raw and Holm-adjusted across the five. H1-H12 are criteria on
 simulated data with known answers, reported as met or not met.
+
+## Amendment 1 (2026-11-29, after a smoke test, before the full runs)
+
+A smoke test of the experiment code (60 replications per cell, run only to find bugs) showed that BOCPD with the
+alarm window fixed in the code, w = 10, detected only 80% of one-standard-deviation shifts within 400 observations,
+while every other detector found about 100%. The reason is structural, not a bug: for a moderate shift the posterior
+becomes confident only after 15-20 post-change points, by which time the new regime is older than the window, so
+P(r_t < 10) never crosses the threshold.
+
+Change: every synthetic experiment that includes BOCPD also runs a second configuration with a longer alarm window,
+w = 50 (`bocpd_w50`, `bocpd_var_w50`, `bocpd_corr_w50`, `bocpd_beta_w50`), calibrated to the same ARL0. The
+pre-registered configuration is kept, and H2, H3, H9, H10 and H11 are evaluated on it as registered. The w = 50
+results are reported next to them and labelled **post hoc**; their hypothesis checks are exploratory.
+
+Noted but not changed: the self-starting CUSUM restarts with a 50-observation warm-up after an alarm, as registered;
+after a false alarm shortly before a change this delays detection.

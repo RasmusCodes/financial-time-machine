@@ -25,7 +25,7 @@ from .data import market as mkt
 from .data.csv_io import first_reported, read_series_csv
 from .data.provenance import ProvenanceLog, utc_now
 from .data.universe import load_universe
-from .monitor import SeriesInput, load_metric_config, load_thresholds, monitor_series, summarise_alerts
+from .monitor import SeriesInput, _clean, load_metric_config, load_thresholds, monitor_series, summarise_alerts
 
 FUND_METRICS = ["revenue_yoy", "gross_margin", "operating_margin", "capex_to_revenue", "cfo_to_revenue",
                 "cash_conversion_cycle", "inventory_days", "rpo_yoy"]
@@ -209,7 +209,7 @@ def run_all(data_dir: str | Path, out_dir: str | Path, thresholds_path: str | Pa
         except Exception as e:  # noqa: BLE001 - one bad series must not stop the run
             res = {"entity": s.entity, "metric": s.metric, "status": f"error: {e}"}
         for k, v in (s.extra or {}).items():
-            res.setdefault("derived", {})[k] = v
+            res.setdefault("derived", {})[k] = _clean(v)
         res["run_id"] = run_id
         res["generated_at"] = utc_now()
         res["thresholds_sha256"] = thr_hash

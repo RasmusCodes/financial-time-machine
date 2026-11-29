@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/RasmusCodes/financial-time-machine/schemas/experiment.schema.json",
+  "title": "ftm.experiment/1",
+  "description": "results/experiments/<id>/result.json. Tables are CSV files next to it (listed with SHA-256); a qros run manifest (qros-run.json) sits in the same folder.",
+  "type": "object",
+  "required": ["schema", "experiment_id", "title", "data_class", "model_version", "started_at", "finished_at", "code", "verdicts", "metrics", "tables"],
+  "properties": {
+    "schema": {"const": "ftm.experiment/1"},
+    "experiment_id": {"type": "string", "pattern": "^(E|R)[0-9]"},
+    "title": {"type": "string"},
+    "data_class": {"enum": ["synthetic", "historical", "backtest"]},
+    "model_version": {"type": "string"},
+    "package_version": {"type": "string"},
+    "started_at": {"type": "string"},
+    "finished_at": {"type": "string"},
+    "code": {"type": "object", "properties": {"commit": {"type": ["string", "null"]}, "dirty": {"type": ["boolean", "null"]},
+                                              "source_sha256": {"type": "string"}}},
+    "environment": {"type": "object"},
+    "seeds": {"type": "object"},
+    "settings": {"type": "object"},
+    "data": {"type": "array", "items": {"type": "object"}},
+    "hypotheses": {"type": "array"},
+    "verdicts": {"type": "array", "items": {"type": "object", "required": ["id", "statement", "result", "evidence"],
+      "properties": {"id": {"type": "string"}, "statement": {"type": "string"},
+                     "result": {"enum": ["supported", "not supported", "inconclusive"]}, "evidence": {"type": "string"}}}},
+    "metrics": {"type": "object"},
+    "tables": {"type": "object", "additionalProperties": {"type": "object", "properties": {
+      "path": {"type": "string"}, "sha256": {"type": "string"}, "rows": {"type": "integer"}}}},
+    "notes": {"type": "string"}
+  }
+}

@@ -1,0 +1,7 @@
+# RTS quant terminal manifest (optional). See quant-terminal/sdk/rts_sdk.py.
+name: "Financial Time Machine"
+category: "research_tools"
+summary: "Structural-change detection for financial time series: CUSUM, Page-Hinkley, SPRT, likelihood-ratio tests, BOCPD, PELT, Fearnhead and hidden semi-Markov models implemented from scratch; point-in-time company monitors for CAT, FTAI, AAOI, COHR, LITE, NVDA, INTC, NFLX, CELH and AXON; pre-registered experiments."
+companies: ["CAT", "FTAI", "AAOI", "COHR", "LITE", "NVDA", "INTC", "NFLX", "CELH", "AXON"]
+data_sources: ["SEC EDGAR XBRL company facts", "FRED (Census M3, BLS PPI, Moody's)", "Federal Reserve GZ credit spread", "U.S. Treasury yield curve", "Yahoo Finance (derived statistics only)"]
+outputs: ["results/monitor/index.json", "results/monitor/alerts.csv", "results/experiments/*/result.json", "results/rts_experiments.json", "project.json"]

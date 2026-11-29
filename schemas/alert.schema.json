@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/RasmusCodes/financial-time-machine/schemas/alert.schema.json",
+  "title": "ftm alert",
+  "type": "object",
+  "required": ["id", "alert", "title", "change_date", "alarm_date", "alarm_known_at", "classification", "comparison", "evidence"],
+  "properties": {
+    "id": {"type": "string", "description": "<entity>:<metric>:<change date>"},
+    "alert": {"enum": ["revenue_growth_shift", "gross_margin_shift", "operating_margin_shift", "capex_shift",
+                       "cash_conversion_shift", "inventory_shift", "order_growth_shift", "shipment_shift", "pricing_shift",
+                       "customer_concentration_shift", "volatility_shift", "volume_shift", "correlation_break",
+                       "relationship_break", "credit_spread_shift", "upload_shift"]},
+    "title": {"type": "string"},
+    "change_date": {"type": "string", "description": "estimated first period of the new regime"},
+    "alarm_date": {"type": "string", "description": "period whose publication triggered the alarm"},
+    "alarm_known_at": {"type": "string", "description": "publication date of that period"},
+    "decision_known_at": {"type": ["string", "null"], "description": "date the classification became possible (null: pending)"},
+    "delay_obs": {"type": "integer"},
+    "classification": {"type": "object", "required": ["label", "direction", "assessment", "magnitude", "materiality"],
+      "properties": {
+        "label": {"enum": ["economically_meaningful", "statistical_anomaly", "pending"]},
+        "direction": {"enum": ["up", "down"]},
+        "assessment": {"enum": ["deterioration", "improvement", "shift"]},
+        "magnitude": {"type": "number"}, "materiality": {"type": "number"},
+        "persistent": {"type": "boolean"}, "robust": {"type": "boolean"}, "reverted": {"type": "boolean"},
+        "reasons": {"type": "array", "items": {"type": "string"}}}},
+    "comparison": {"type": "object", "description": "before/after statistics, change with 90% interval, Welch / Mann-Whitney / Levene p-values"},
+    "evidence": {"type": "object", "description": "detector values at the alarm, likelihood-ratio test on the local window, hindsight probability, observations with filings"},
+    "data_class": {"type": "string"}
+  }
+}

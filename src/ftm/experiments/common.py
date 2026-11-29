@@ -1,6 +1,7 @@
 """Shared machinery: detector specs, calibration at a common false-alarm rate, parallel replication, result files."""
 from __future__ import annotations
 
+import atexit
 import hashlib
 import json
 import os
@@ -51,13 +52,15 @@ class Spec:
 INF = 1e300
 
 
-def _bocpd_model(kind, x, burn):
+def _bocpd_model(kind, x, burn, prior_scale=1.0):
     tr = np.asarray(x)[:burn]
     if kind == "mean":
-        s = float(np.std(tr, ddof=1))
+        s = float(np.std(tr, ddof=1)) * prior_scale
         return NormalInverseGamma(mu0=float(np.mean(tr)), kappa0=0.05, alpha0=2.0, beta0=s * s)
     if kind == "var":
-        return ZeroMeanNormalIG.from_data(tr, alpha0=2.0)
+        m = ZeroMeanNormalIG.from_data(tr, alpha0=2.0)
+        m.beta0 *= prior_scale ** 2
+        return m
     if kind == "corr":
         return ZeroMeanInverseWishart.from_data(tr, nu0=5.0)
     if kind == "beta":
@@ -75,9 +78,9 @@ def _bocpd_obs(kind, x):
     return x
 
 
-def bocpd_spec(kind="mean", lam=250.0, window=10, burn=50, max_runs=400) -> Spec:
+def bocpd_spec(kind="mean", lam=250.0, window=10, burn=50, max_runs=400, prior_scale=1.0) -> Spec:
     def run(x, h):
-        m = _bocpd_model(kind, x, burn)
+        m = _bocpd_model(kind, x, burn, prior_scale)
         return bocpd(_bocpd_obs(kind, x), m, ConstantHazard(lam), window=window, threshold=h, burn_in=burn,
                      refractory=window, store_max=2, track_params=False, prune_threshold=1e-10, max_runs=max_runs)
 
@@ -200,17 +203,34 @@ def logsq(x):
 # parallel helpers
 # ---------------------------------------------------------------------------------------------------------------
 
-def _init_worker():
-    for v in ("OPENBLAS_NUM_THREADS", "OMP_NUM_THREADS", "MKL_NUM_THREADS"):
-        os.environ[v] = "1"
+_POOL = None
+_POOL_WORKERS = None
+
+
+def _get_pool(workers: int):
+    """One persistent process pool per run: spawning workers on Windows costs seconds (imports), so reuse them.
+
+    BLAS thread limits are set in the parent before the pool starts, so the children inherit them before numpy loads.
+    """
+    global _POOL, _POOL_WORKERS
+    if _POOL is None or _POOL_WORKERS != workers:
+        if _POOL is not None:
+            _POOL.shutdown(wait=True)
+        for v in ("OPENBLAS_NUM_THREADS", "OMP_NUM_THREADS", "MKL_NUM_THREADS"):
+            os.environ[v] = "1"
+        _POOL = ProcessPoolExecutor(max_workers=workers)
+        _POOL_WORKERS = workers
+        atexit.register(_POOL.shutdown)
+    return _POOL
 
 
 def pmap(fn, items, workers: int | None = None):
     workers = workers or int(os.environ.get("FTM_WORKERS", "4"))
-    if workers <= 1:
+    items = list(items)
+    if workers <= 1 or len(items) <= 1:
         return [fn(i) for i in items]
-    with ProcessPoolExecutor(max_workers=workers, initializer=_init_worker) as ex:
-        return list(ex.map(fn, items, chunksize=max(1, len(items) // (workers * 8))))
+    pool = _get_pool(workers)
+    return list(pool.map(fn, items, chunksize=max(1, len(items) // (workers * 8))))
 
 
 # ---------------------------------------------------------------------------------------------------------------

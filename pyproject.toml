@@ -47,4 +47,5 @@ ftm = ["config/*.yaml", "data/examples/*.csv"]
 testpaths = ["tests"]
 addopts = "-q"
 markers = ["slow: long-running Monte Carlo checks (deselect with -m 'not slow')"]
-filterwarnings = ["ignore::DeprecationWarning", "ignore:New behaviour in v1.1.5:UserWarning"]
+filterwarnings = ["ignore::DeprecationWarning", "ignore:New behaviour in v1.1.5:UserWarning",
+                  "ignore:Using `httpx` with `starlette.testclient`"]

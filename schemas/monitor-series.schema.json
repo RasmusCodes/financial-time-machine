@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/RasmusCodes/financial-time-machine/schemas/monitor-series.schema.json",
+  "title": "ftm.monitor-series/1",
+  "description": "One monitored series: observations with publication dates, process estimate, online (point-in-time) detection, hindsight segmentation, alerts with evidence, and the time-machine replay.",
+  "type": "object",
+  "required": ["schema", "model_version", "entity", "metric", "unit", "freq", "model", "data_class", "licence", "n", "dates", "known_at"],
+  "properties": {
+    "schema": {"const": "ftm.monitor-series/1"},
+    "model_version": {"type": "string"},
+    "run_id": {"type": "string", "description": "FTM-MON-<date> of the run that produced the file"},
+    "generated_at": {"type": "string", "format": "date-time"},
+    "thresholds_sha256": {"type": ["string", "null"], "description": "hash of results/calibration/monitor_thresholds.json"},
+    "entity": {"type": "string", "description": "ticker, FRED:<id>, or MARKET"},
+    "metric": {"type": "string", "description": "key of src/ftm/config/metrics.yaml"},
+    "label": {"type": "string"},
+    "unit": {"type": "string"},
+    "freq": {"enum": ["quarterly", "annual", "monthly", "weekly"]},
+    "family": {"type": "string"},
+    "model": {"enum": ["mean", "ar1", "corr", "beta"]},
+    "data_class": {"enum": ["historical", "synthetic", "user-upload"]},
+    "licence": {"enum": ["public-domain", "vendor-derived-only", "user-upload"]},
+    "source": {"type": "string"},
+    "provenance": {"type": "array", "items": {"type": "object"}},
+    "n": {"type": "integer"},
+    "materiality": {"type": "number"},
+    "bad_direction": {"type": ["string", "null"]},
+    "dates": {"type": "array", "items": {"type": "string"}, "description": "period end of each observation"},
+    "known_at": {"type": "array", "items": {"type": "string"}, "description": "date each observation became public"},
+    "observations": {"type": "array", "items": {"type": "object", "properties": {
+      "date": {"type": "string"}, "value": {"type": "number"}, "known_at": {"type": "string"},
+      "filing": {"type": "object", "description": "accession numbers and inputs behind the value"}}}},
+    "derived_values": {"type": "array", "description": "the monitored derived statistic when inputs are third-party"},
+    "process": {"type": "object", "description": "ftm.processes.describe_process output"},
+    "online": {"type": "object", "properties": {
+      "cp_prob": {"type": "array"}, "recent_prob": {"type": "array"}, "map_run_length": {"type": "array"},
+      "regime_mean": {"type": "array"}, "run_length_posterior": {"type": "array"},
+      "threshold": {"type": "number"}, "window": {"type": "integer"}, "hazard_lambda": {"type": "number"},
+      "prior": {"type": "object"}, "log_evidence": {"type": "number"}}},
+    "cusum": {"type": "object"},
+    "hindsight": {"type": "object", "properties": {
+      "fearnhead_cp_prob": {"type": ["array", "null"]}, "fearnhead_map": {"type": "array"}, "pelt_bic": {"type": "array"},
+      "segments": {"type": "array"}}},
+    "alerts": {"type": "array", "items": {"$ref": "alert.schema.json"}},
+    "current": {"type": "object"},
+    "replay": {"type": "array", "description": "quarterly/annual only: hindsight segmentation using data known at each step"}
+  }
+}
