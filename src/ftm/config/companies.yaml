@@ -1,0 +1,125 @@
+# Company universe for the research module. CIKs verified against data.sec.gov/submissions on 2026-11-27.
+# industry: FRED series (Census M3 orders/shipments, BLS producer price indexes) mapped to each company, with the
+# economic link. They are context series: a change in the industry series is reported next to the company's own.
+companies:
+  - ticker: CAT
+    name: Caterpillar
+    cik: 18230
+    sector: Machinery
+    fiscal_year_end: "12-31"
+    benchmark: SPY
+    industry:
+      orders: {fred: A33CNO, label: "US new orders, construction machinery (Census M3)"}
+      shipments: {fred: A33CVS, label: "US shipments, construction machinery (Census M3)"}
+      pricing: {fred: PCU333120333120, label: "PPI, construction machinery (BLS)"}
+    notes: Total sales and revenues include Financial Products revenues, which have no cost of goods sold, so the
+      gross margin here (total revenues minus cost of goods sold) runs a few points above the Machinery, Energy and
+      Transportation margin; it is consistent over time. Dealer inventory swings move reported sales.
+
+  - ticker: FTAI
+    name: FTAI Aviation
+    cik: 1590364
+    sector: Aerospace leasing and engine products
+    fiscal_year_end: "12-31"
+    benchmark: SPY
+    industry:
+      orders: {fred: ANAPNO, label: "US new orders, nondefense aircraft and parts (Census M3)"}
+      pricing: {fred: PCU336412336412, label: "PPI, aircraft engines and engine parts (BLS)"}
+    exclude_metrics: [gross_margin, inventory_days, cash_conversion_cycle]
+    exclusion_reason: FTAI tags cost of sales for aerospace products only (from 2021); leasing revenue has no matching
+      cost line (its costs are depreciation and interest), so revenue minus that cost is not a gross margin, and
+      inventory days on that cost base are not comparable over time.
+    notes: Fortress Transportation and Infrastructure until the 2022 spin-off of FTAI Infrastructure; history
+      before August 2022 includes infrastructure businesses, a structural change the detectors should see. No
+      operating-income line is tagged.
+
+  - ticker: AAOI
+    name: Applied Optoelectronics
+    cik: 1158114
+    sector: Optical components
+    fiscal_year_end: "12-31"
+    benchmark: SPY
+    industry:
+      orders: {fred: A34XNO, label: "US new orders, communications equipment (Census M3)"}
+      shipments: {fred: A34XVS, label: "US shipments, communications equipment (Census M3)"}
+    customer_concentration: examples/customer_concentration_optical.csv
+    notes: A handful of hyperscale and cable-TV customers make up most revenue.
+
+  - ticker: COHR
+    name: Coherent (formerly II-VI)
+    cik: 820318
+    sector: Optical components and lasers
+    fiscal_year_end: "06-30"
+    benchmark: SPY
+    industry:
+      orders: {fred: A34XNO, label: "US new orders, communications equipment (Census M3)"}
+      pricing: {fred: PCU334413334413, label: "PPI, semiconductors and related devices (BLS)"}
+    customer_concentration: examples/customer_concentration_optical.csv
+    notes: II-VI acquired Coherent Inc. on 1 July 2022 and took its name; revenue roughly doubled by acquisition.
+      The OperatingIncomeLoss tag stops after June 2024 (the line is no longer tagged with the standard element).
+
+  - ticker: LITE
+    name: Lumentum
+    cik: 1633978
+    sector: Optical components
+    fiscal_year_end: "06-27"
+    benchmark: SPY
+    industry:
+      orders: {fred: A34XNO, label: "US new orders, communications equipment (Census M3)"}
+    customer_concentration: examples/customer_concentration_optical.csv
+    notes: Spun off from JDSU in 2015; acquired Oclaro (Dec 2018) and NeoPhotonics (Aug 2022).
+
+  - ticker: NVDA
+    name: NVIDIA
+    cik: 1045810
+    sector: Semiconductors
+    fiscal_year_end: "01-31"
+    benchmark: SPY
+    industry:
+      shipments: {fred: A34SVS, label: "US shipments, computers and electronic products (Census M3)"}
+      pricing: {fred: PCU334413334413, label: "PPI, semiconductors and related devices (BLS)"}
+    notes: Data-center demand from 2023 changed revenue growth and margins by an order of magnitude.
+
+  - ticker: INTC
+    name: Intel
+    cik: 50863
+    sector: Semiconductors
+    fiscal_year_end: "12-26"
+    benchmark: SPY
+    industry:
+      shipments: {fred: A34SVS, label: "US shipments, computers and electronic products (Census M3)"}
+      pricing: {fred: PCU334413334413, label: "PPI, semiconductors and related devices (BLS)"}
+    notes: Gross margin fell from the 60s to the 30s (percent) between 2021 and 2024.
+
+  - ticker: NFLX
+    name: Netflix
+    cik: 1065280
+    sector: Media
+    fiscal_year_end: "12-31"
+    benchmark: SPY
+    notes: Operating margin expanded from single digits (2015) to the high 20s.
+
+  - ticker: CELH
+    name: Celsius Holdings
+    cik: 1341766
+    sector: Beverages
+    fiscal_year_end: "12-31"
+    benchmark: SPY
+    industry:
+      pricing: {fred: PCU312111312111, label: "PPI, soft drink manufacturing (BLS)"}
+    notes: Hyper-growth after the 2022 PepsiCo distribution deal, then a sharp slowdown in 2024; acquired Alani Nu
+      in 2025.
+
+  - ticker: AXON
+    name: Axon Enterprise
+    cik: 1069183
+    sector: Public safety technology
+    fiscal_year_end: "12-31"
+    benchmark: SPY
+    notes: Shift from TASER hardware to cloud software subscriptions raised gross margin and backlog.
+
+markets:
+  benchmarks: [SPY]
+  bonds: [TLT, IEF]
+  credit_etfs: [HYG, LQD]
+  macro_credit: {gz: true, fred: [BAA10Y]}

@@ -1,0 +1,101 @@
+{
+ "schema": "ftm.calibration/1",
+ "model_version": "ftm-0.1.0",
+ "generated_at": "2026-11-28T20:19:03Z",
+ "seed": 20261127,
+ "paths": 300,
+ "data_class": "synthetic",
+ "thresholds": {
+  "quarterly": {
+   "cusum_h": 2.644613586234874,
+   "mean": 0.30467474572001285
+  },
+  "annual": {
+   "cusum_h": 1.7887726837806828,
+   "mean": 0.3874037375099285
+  },
+  "monthly": {
+   "cusum_h": 3.676829669186972,
+   "ar1": 0.5580087267839329
+  },
+  "weekly": {
+   "cusum_h": 4.427549270480305,
+   "ar1": 0.6194151270683856,
+   "beta": 0.5595825260181166,
+   "corr": 0.5980805781325966,
+   "mean": 0.4645062235055316
+  }
+ },
+ "details": {
+  "quarterly.mean": {
+   "arl0_target": 40.0,
+   "arl0_achieved_on_calibration_paths": 39.9,
+   "path_length": 248,
+   "burn_in": 8,
+   "window": 4,
+   "expected_regime": 20.0,
+   "note": "",
+   "seconds": 25.3
+  },
+  "annual.mean": {
+   "arl0_target": 15.0,
+   "arl0_achieved_on_calibration_paths": 14.966666666666665,
+   "path_length": 94,
+   "burn_in": 4,
+   "window": 2,
+   "expected_regime": 8.0,
+   "note": "",
+   "seconds": 9.6
+  },
+  "monthly.ar1": {
+   "arl0_target": 120.0,
+   "arl0_achieved_on_calibration_paths": 120.44,
+   "path_length": 744,
+   "burn_in": 24,
+   "window": 12,
+   "expected_regime": 60.0,
+   "note": "",
+   "seconds": 99.3
+  },
+  "weekly.ar1": {
+   "arl0_target": 260.0,
+   "arl0_achieved_on_calibration_paths": 259.95,
+   "path_length": 1612,
+   "burn_in": 52,
+   "window": 26,
+   "expected_regime": 104.0,
+   "note": "",
+   "seconds": 238.8
+  },
+  "weekly.beta": {
+   "arl0_target": 260.0,
+   "arl0_achieved_on_calibration_paths": 259.5933333333333,
+   "path_length": 1612,
+   "burn_in": 52,
+   "window": 26,
+   "expected_regime": 104.0,
+   "note": "",
+   "seconds": 216.2
+  },
+  "weekly.corr": {
+   "arl0_target": 260.0,
+   "arl0_achieved_on_calibration_paths": 260.25333333333333,
+   "path_length": 1612,
+   "burn_in": 52,
+   "window": 26,
+   "expected_regime": 104.0,
+   "note": "",
+   "seconds": 165.3
+  },
+  "weekly.mean": {
+   "arl0_target": 260.0,
+   "arl0_achieved_on_calibration_paths": 258.91,
+   "path_length": 1612,
+   "burn_in": 52,
+   "window": 26,
+   "expected_regime": 104.0,
+   "note": "",
+   "seconds": 87.4
+  }
+ }
+}

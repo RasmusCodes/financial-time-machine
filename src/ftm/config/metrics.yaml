@@ -1,0 +1,214 @@
+# Metric registry: what each monitored series means, how it is modelled, and when a change is economically
+# meaningful. Materiality thresholds were set from general analyst practice BEFORE any detection results were
+# looked at (see docs/PREREGISTRATION.md) and are not tuned.
+#
+# model:      mean      - level shifts with unknown mean and variance (Normal-Inverse-Gamma BOCPD)
+#             ar1       - regimes of an AR(1) process: y_t = a + b y_{t-1} + e (Bayesian regression BOCPD);
+#                         for persistent series (spreads, volatility) whose level wanders within a regime
+#             corr      - covariance/correlation of a pair (Inverse-Wishart BOCPD)
+#             beta      - slope of y on a benchmark (Bayesian regression BOCPD)
+# freq:       quarterly | annual | monthly | weekly
+# materiality: minimum |after - before| in the metric's own units for an economically meaningful change
+# bad_direction: which direction is a deterioration ("down", "up" or null)
+
+metrics:
+  revenue_yoy:
+    label: Revenue growth (year over year)
+    unit: "%"
+    family: fundamentals
+    freq: quarterly
+    model: mean
+    materiality: 10.0
+    bad_direction: down
+    alert: revenue_growth_shift
+  gross_margin:
+    label: Gross margin
+    unit: "%"
+    family: fundamentals
+    freq: quarterly
+    model: mean
+    materiality: 2.0
+    bad_direction: down
+    alert: gross_margin_shift
+  operating_margin:
+    label: Operating margin
+    unit: "%"
+    family: fundamentals
+    freq: quarterly
+    model: mean
+    materiality: 3.0
+    bad_direction: down
+    alert: operating_margin_shift
+  capex_to_revenue:
+    label: Capex / revenue
+    unit: "%"
+    family: fundamentals
+    freq: quarterly
+    model: mean
+    materiality: 2.0
+    bad_direction: null
+    alert: capex_shift
+  cfo_to_revenue:
+    label: Operating cash flow / revenue (cash conversion of sales)
+    unit: "%"
+    family: fundamentals
+    freq: quarterly
+    model: mean
+    materiality: 5.0
+    bad_direction: down
+    alert: cash_conversion_shift
+  cash_conversion_cycle:
+    label: Cash conversion cycle (DSO + DIO - DPO)
+    unit: days
+    family: fundamentals
+    freq: quarterly
+    model: mean
+    materiality: 15.0
+    bad_direction: up
+    alert: cash_conversion_shift
+  inventory_days:
+    label: Inventory days (DIO)
+    unit: days
+    family: fundamentals
+    freq: quarterly
+    model: mean
+    materiality: 20.0
+    bad_direction: up
+    alert: inventory_shift
+  rpo_yoy:
+    label: Backlog (remaining performance obligations) growth, year over year
+    unit: "%"
+    family: orders
+    freq: quarterly
+    model: mean
+    materiality: 15.0
+    bad_direction: down
+    alert: order_growth_shift
+  customer_top1_share:
+    label: Largest customer, share of revenue (quarterly)
+    unit: "%"
+    family: customers
+    freq: quarterly
+    model: mean
+    materiality: 10.0
+    bad_direction: up
+    alert: customer_concentration_shift
+  customer_top1_share_annual:
+    label: Largest customer, share of revenue (fiscal year)
+    unit: "%"
+    family: customers
+    freq: annual
+    model: mean
+    materiality: 10.0
+    bad_direction: up
+    alert: customer_concentration_shift
+  customer_group_share_annual:
+    label: Largest reported customer group, share of revenue (fiscal year)
+    unit: "%"
+    family: customers
+    freq: annual
+    model: mean
+    materiality: 10.0
+    bad_direction: up
+    alert: customer_concentration_shift
+  industry_orders_yoy:
+    label: Industry new orders, year over year (Census M3)
+    unit: "%"
+    family: orders
+    freq: monthly
+    model: ar1
+    materiality: 10.0
+    bad_direction: down
+    alert: order_growth_shift
+  industry_shipments_yoy:
+    label: Industry shipments, year over year (Census M3)
+    unit: "%"
+    family: shipments
+    freq: monthly
+    model: ar1
+    materiality: 10.0
+    bad_direction: down
+    alert: shipment_shift
+  industry_ppi_yoy:
+    label: Industry producer prices, year over year (BLS PPI)
+    unit: "%"
+    family: pricing
+    freq: monthly
+    model: ar1
+    materiality: 3.0
+    bad_direction: null
+    alert: pricing_shift
+  realized_vol:
+    label: Realised volatility (weekly, log variance)
+    unit: log variance
+    family: market
+    freq: weekly
+    model: ar1
+    materiality: 0.525          # |change in log variance| = 2 log(1.3): volatility up or down by 30% or more
+    bad_direction: up
+    alert: volatility_shift
+  abnormal_volume:
+    label: Abnormal dollar volume (log vs trailing 52-week median)
+    unit: log
+    family: market
+    freq: weekly
+    model: ar1
+    materiality: 0.4            # about 50% more or less trading
+    bad_direction: null
+    alert: volume_shift
+  corr_benchmark:
+    label: Correlation with the benchmark (weekly returns)
+    unit: correlation
+    family: market
+    freq: weekly
+    model: corr
+    materiality: 0.2
+    bad_direction: null
+    alert: correlation_break
+  beta_benchmark:
+    label: Beta to the benchmark (weekly returns)
+    unit: beta
+    family: market
+    freq: weekly
+    model: beta
+    materiality: 0.3
+    bad_direction: null
+    alert: relationship_break
+  credit_spread_gz:
+    label: Corporate credit spread (Gilchrist-Zakrajsek)
+    unit: "pp"
+    family: credit
+    freq: monthly
+    model: ar1
+    materiality: 0.5
+    bad_direction: up
+    alert: credit_spread_shift
+  credit_spread_baa:
+    label: Moody's Baa minus 10-year Treasury
+    unit: "pp"
+    family: credit
+    freq: weekly
+    model: ar1
+    materiality: 0.5
+    bad_direction: up
+    alert: credit_spread_shift
+  stock_bond_corr:
+    label: Stock-bond correlation (S&P 500 ETF vs 10-year yield changes)
+    unit: correlation
+    family: market
+    freq: weekly
+    model: corr
+    materiality: 0.2
+    bad_direction: null
+    alert: correlation_break
+
+# Detector settings by frequency: expected regime length (hazard 1/lambda), alarm window w and threshold on
+# P(r_t < w | data). Thresholds were calibrated on simulated i.i.d. Gaussian data to the in-control ARL0 shown
+# (scripts/calibrate_monitor.py); calibration results are in results/calibration/.
+# The window is "how recent a change must be to raise an alarm"; evidence about correlations and volatility
+# accumulates slowly, so weekly and monthly windows are long (a 26-week window still flags a sharp shift within weeks).
+frequencies:
+  quarterly: {expected_regime: 20, window: 4, arl0: 40, persistence: 2, burn_in: 8}
+  annual:    {expected_regime: 8,  window: 2, arl0: 15, persistence: 1, burn_in: 4}
+  monthly:   {expected_regime: 60, window: 12, arl0: 120, persistence: 3, burn_in: 24}
+  weekly:    {expected_regime: 104, window: 26, arl0: 260, persistence: 8, burn_in: 52}
