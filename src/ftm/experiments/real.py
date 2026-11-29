@@ -127,21 +127,29 @@ def dm_test(d, lags: int = 5):
 
 
 def garch_fit(r):
+    """Gaussian GARCH(1,1) by maximum likelihood with variance targeting: omega = var(r) (1 - alpha - beta).
+
+    Targeting fixes the unconditional variance at the sample variance, so the optimiser searches only (alpha, beta),
+    two parameters on the same scale. Returns (omega, alpha, beta).
+    """
     r = np.asarray(r, dtype=float)
     v0 = r.var()
+    r2 = r ** 2
 
     def nll(p):
-        w, a, b = p
-        if w <= 0 or a < 0 or b < 0 or a + b >= 0.9999:
+        a, b = p
+        if a < 0 or b < 0 or a + b >= 0.9999:
             return 1e12
+        w = v0 * (1 - a - b)
         h = np.empty_like(r)
         h[0] = v0
         for t in range(1, r.size):
-            h[t] = w + a * r[t - 1] ** 2 + b * h[t - 1]
-        return 0.5 * np.sum(np.log(h) + r ** 2 / h)
+            h[t] = w + a * r2[t - 1] + b * h[t - 1]
+        return 0.5 * np.sum(np.log(h) + r2 / h)
 
-    res = optimize.minimize(nll, [v0 * 0.05, 0.08, 0.9], method="Nelder-Mead", options={"maxiter": 4000, "xatol": 1e-10, "fatol": 1e-8})
-    return res.x
+    res = optimize.minimize(nll, [0.08, 0.9], method="Nelder-Mead", options={"maxiter": 2000, "xatol": 1e-8, "fatol": 1e-8})
+    a, b = res.x
+    return np.array([v0 * (1 - a - b), a, b])
 
 
 def garch_filter(r, params, v0):
@@ -210,7 +218,7 @@ def run_r2(data_dir: Path | None = None, n_boot: int = 2000):
         ok2 = test & np.isfinite(h) & np.isfinite(h_b)
         dm_rows.append({"comparison": f"bocpd - {other}", **dm_test(_qlike(h_b[ok2], x[ok2] ** 2) - _qlike(h[ok2], x[ok2] ** 2))})
     # volatility targeting: weekly rebalancing at Friday closes, weight = min(12% / vol forecast, 1), 2 bp per turnover
-    wk_end = pd.Series(dates, index=dates).groupby(dates.to_period("W-FRI")).transform("max") == dates
+    wk_end = (pd.Series(dates, index=dates).groupby(dates.to_period("W-FRI")).transform("max") == dates).to_numpy()
     strat_rows, daily = [], {}
     for name in ["buy_and_hold"] + list(fc):
         w = np.ones(x.size)

@@ -158,8 +158,32 @@ def r1_chart():
     save(fig, "report_r1_confirmation.png")
 
 
+def cover():
+    """Project-page cover: NVIDIA revenue growth as filed, over the run-length posterior (public SEC data)."""
+    r = load("NVDA__revenue_yoy")
+    d = pd.to_datetime(r["dates"])
+    v = np.array([o["value"] for o in r["observations"]], dtype=float)
+    R = np.array(r["online"]["run_length_posterior"], dtype=float)
+    fig, ax = plt.subplots(2, 1, figsize=(9, 5.2), sharex=True, gridspec_kw={"height_ratios": [1.15, 1]})
+    ax[0].plot(d, v, "-", lw=1.3, color=C["data"])
+    ax[0].plot(d, v, "o", ms=2.5, color=C["data"])
+    for a in r["alerts"]:
+        if a["classification"]["label"] == "economically_meaningful":
+            ax[0].axvline(pd.Timestamp(a["change_date"]), color=C["a"], ls="--", lw=0.9)
+    ax[0].set_ylabel("revenue growth, % y/y")
+    ax[0].set_title("NVIDIA revenue growth as filed with the SEC, and the detector's belief about regime age")
+    t = np.arange(len(d))
+    ax[1].imshow(np.log10(np.maximum(R.T[:40], 1e-5)), aspect="auto", origin="lower", cmap="Greens", vmin=-5, vmax=0,
+                 extent=[matplotlib.dates.date2num(d[0]), matplotlib.dates.date2num(d[-1]), 0, 40])
+    ax[1].plot(d, r["online"]["map_run_length"], color=C["red"], lw=0.8)
+    ax[1].set_ylabel("quarters in regime")
+    ax[1].xaxis_date()
+    save(fig, "cover.png")
+
+
 if __name__ == "__main__":
     sys.path.insert(0, str(ROOT / "src"))
+    cover()
     case("NVDA__revenue_yoy", "NVIDIA revenue growth (SEC filings, as first reported)", "report_case_nvda_revenue.png",
          "% year over year")
     case("INTC__gross_margin", "Intel gross margin (SEC filings, as first reported)", "report_case_intc_gm.png", "%")

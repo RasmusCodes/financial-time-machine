@@ -29,6 +29,25 @@ from .monitor import SeriesInput, _clean, load_metric_config, load_thresholds, m
 
 FUND_METRICS = ["revenue_yoy", "gross_margin", "operating_margin", "capex_to_revenue", "cfo_to_revenue",
                 "cash_conversion_cycle", "inventory_days", "rpo_yoy"]
+DETECTOR_OUTPUTS_ONLY = {"credit_spread_baa"}     # Moody's via FRED: publish detector outputs only
+
+
+def apply_publication_policy(res: dict) -> dict:
+    """Remove third-party values that may not be redistributed (keeps detector outputs and regime means)."""
+    if res.get("metric") in DETECTOR_OUTPUTS_ONLY:
+        res.pop("derived_values", None)
+        res["observations"] = [{k: o[k] for k in ("date", "known_at") if k in o} for o in res.get("observations", [])]
+        for a in res.get("alerts", []):
+            a.get("evidence", {}).pop("observations", None)
+            for side in ("before", "after"):
+                d = a.get("comparison", {}).get(side)
+                if isinstance(d, dict):
+                    for k in ("min", "max", "median"):
+                        d.pop(k, None)
+        for s in (res.get("hindsight") or {}).get("segments", []):
+            s.pop("sd", None)
+        res["values_withheld"] = "third-party series (Moody's via FRED): only detector outputs and regime means are published"
+    return res
 INDUSTRY_KIND = {"orders": "industry_orders_yoy", "shipments": "industry_shipments_yoy", "pricing": "industry_ppi_yoy"}
 
 
@@ -210,6 +229,7 @@ def run_all(data_dir: str | Path, out_dir: str | Path, thresholds_path: str | Pa
             res = {"entity": s.entity, "metric": s.metric, "status": f"error: {e}"}
         for k, v in (s.extra or {}).items():
             res.setdefault("derived", {})[k] = _clean(v)
+        res = apply_publication_policy(res)
         res["run_id"] = run_id
         res["generated_at"] = utc_now()
         res["thresholds_sha256"] = thr_hash
