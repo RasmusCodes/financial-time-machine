@@ -1,0 +1,58 @@
+{
+ "schema": "ftm.experiment/1",
+ "experiment_id": "E8-hsmm-vs-hmm",
+ "title": "Hidden semi-Markov versus hidden Markov regimes",
+ "data_class": "synthetic",
+ "model_version": "ftm-0.1.0",
+ "package_version": "0.1.0",
+ "started_at": "2026-11-30T01:53:14Z",
+ "finished_at": "2026-11-30T01:53:14Z",
+ "code": {
+  "commit": "88c10d993780e0928475a212f56428fc173b73a3",
+  "dirty": false,
+  "source_sha256": "09bf3102a1096e3b4ba37a3ee2f4bcae2dcbe3536ccbe86ccc2d127351c18984"
+ },
+ "environment": {
+  "python": "3.12.10",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "numpy": "2.5.5",
+  "pandas": "3.1.1"
+ },
+ "seeds": {
+  "master": 8000000
+ },
+ "settings": {
+  "T": 2000,
+  "duration": "negative binomial mean 60 dispersion 20",
+  "means": [
+   0,
+   1.2
+  ],
+  "pairs": 20,
+  "D": 300
+ },
+ "data": [],
+ "hypotheses": [],
+ "verdicts": [
+  {
+   "id": "H12",
+   "statement": "HSMM beats HMM on test log-likelihood in >= 15/20 pairs and on mean boundary F1",
+   "result": "not supported",
+   "evidence": "wins 12/20; mean F1 HSMM 0.773 vs HMM 0.840; mean LL/obs -1.4700 vs -1.4765; true mean duration 60, HSMM 58.3, HMM implied 45.2"
+  }
+ ],
+ "metrics": {
+  "hsmm_wins": 12,
+  "f1_hsmm": 0.7727988446599763,
+  "f1_hmm": 0.8400652896238008
+ },
+ "tables": {
+  "pairs": {
+   "path": "pairs.csv",
+   "sha256": "11825de92cd74608e674b87680c610be17acdd39765043b818bbb1b18065bc11",
+   "rows": 20
+  }
+ },
+ "notes": "",
+ "figures": {}
+}

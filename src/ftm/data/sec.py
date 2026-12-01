@@ -129,6 +129,28 @@ def _instant_candidates(df: pd.DataFrame) -> pd.DataFrame:
     return inst[["end", "val", "filed", "accn", "form", "tag"]].assign(start=pd.NaT, method="reported")
 
 
+def canonical_ends(ends: pd.Series, tol_days: int = 7) -> dict:
+    """Map period ends that differ by a few days to one date (the one reported most often).
+
+    Early XBRL filings sometimes date the same quarter differently (CAT 2011-03-30 vs 03-31, NVIDIA 2010-07-31 vs
+    08-01 on a 52/53-week calendar); without this they become two quarters.
+    """
+    uniq = sorted(pd.to_datetime(ends.dropna().unique()))
+    clusters: list[list] = []
+    for e in uniq:
+        if clusters and (e - clusters[-1][-1]).days <= tol_days:
+            clusters[-1].append(e)
+        else:
+            clusters.append([e])
+    counts = pd.to_datetime(ends.dropna()).value_counts()
+    mapping = {}
+    for cl in clusters:
+        canon = max(cl, key=lambda e: (counts.get(e, 0), e))
+        for e in cl:
+            mapping[e] = canon
+    return mapping
+
+
 def _rel_diff(a, b):
     a, b = np.asarray(a, dtype=float), np.asarray(b, dtype=float)
     return np.abs(a - b) / np.maximum(np.maximum(np.abs(a), np.abs(b)), 1e-9)
@@ -245,6 +267,12 @@ def build_concept(cf: dict, name: str, spec: dict | None = None) -> ConceptSerie
             entry["role"] = "rejected"
         log.append(entry)
     cand = _flow_candidates(merged) if kind == "flow" else _instant_candidates(merged)
+    if not cand.empty:
+        mp = canonical_ends(cand["end"])
+        n_moved = int((cand["end"].map(mp) != cand["end"]).sum())
+        if n_moved:
+            cand = cand.assign(end=cand["end"].map(mp)).drop_duplicates(subset=["end", "filed", "val"])
+            log.append({"role": "period-end merge", "rows_redated": n_moved})
     return ConceptSeries(name, kind, cand.reset_index(drop=True) if not cand.empty else empty, log)
 
 

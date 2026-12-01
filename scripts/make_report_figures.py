@@ -187,7 +187,8 @@ if __name__ == "__main__":
     case("NVDA__revenue_yoy", "NVIDIA revenue growth (SEC filings, as first reported)", "report_case_nvda_revenue.png",
          "% year over year")
     case("INTC__gross_margin", "Intel gross margin (SEC filings, as first reported)", "report_case_intc_gm.png", "%")
-    case("NVDA__gross_margin", "NVIDIA gross margin: an outlier quarter masks the 2023 rise", "report_case_nvda_gm.png", "%")
+    case("NVDA__gross_margin", "NVIDIA gross margin: after an outlier quarter, the 2023 rise is flagged three quarters late",
+         "report_case_nvda_gm.png", "%")
     case("CELH__revenue_yoy", "Celsius revenue growth (SEC filings)", "report_case_celh_revenue.png", "% year over year")
     case("MARKET__credit_spread_gz", "Gilchrist-Zakrajsek corporate credit spread (Federal Reserve)", "report_case_gz.png", "pp")
     case("SPY__realized_vol", "S&P 500 ETF weekly realised volatility (log variance, derived)", "report_case_spy_vol.png",

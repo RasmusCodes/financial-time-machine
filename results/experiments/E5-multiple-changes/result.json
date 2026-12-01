@@ -1,0 +1,96 @@
+{
+ "schema": "ftm.experiment/1",
+ "experiment_id": "E5-multiple-changes",
+ "title": "Multiple change points: precision, recall, F1",
+ "data_class": "synthetic",
+ "model_version": "ftm-0.1.0",
+ "package_version": "0.1.0",
+ "started_at": "2026-11-30T01:35:55Z",
+ "finished_at": "2026-11-30T01:35:55Z",
+ "code": {
+  "commit": "88c10d993780e0928475a212f56428fc173b73a3",
+  "dirty": false,
+  "source_sha256": "09bf3102a1096e3b4ba37a3ee2f4bcae2dcbe3536ccbe86ccc2d127351c18984"
+ },
+ "environment": {
+  "python": "3.12.10",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "numpy": "2.5.5",
+  "pandas": "3.1.1"
+ },
+ "seeds": {
+  "master": 6000000
+ },
+ "settings": {
+  "n": 1000,
+  "mean_regime": 120,
+  "min_regime": 30,
+  "shift_sd": 1.5,
+  "min_shift": 0.75,
+  "series": 200,
+  "online_max_delay": 60,
+  "offline_margin": 5
+ },
+ "data": [],
+ "hypotheses": [],
+ "verdicts": [
+  {
+   "id": "H8",
+   "statement": "Gaussian noise: PELT and Fearnhead MAP reach F1 >= 0.80; binary segmentation within 0.05 of PELT",
+   "result": "supported",
+   "evidence": "PELT 0.905, Fearnhead 0.880, BinSeg 0.859"
+  },
+  {
+   "id": "H9",
+   "statement": "Online: BOCPD F1 > two-window F1 under Gaussian noise",
+   "result": "supported",
+   "evidence": "BOCPD 0.805 vs two-window 0.541"
+  },
+  {
+   "id": "H9-post-hoc",
+   "statement": "(post hoc, w = 50) online BOCPD F1 > two-window F1 under Gaussian noise",
+   "result": "supported",
+   "evidence": "BOCPD w=50 0.920 vs two-window 0.541"
+  }
+ ],
+ "metrics": {
+  "f1": {
+   "gaussian.bocpd": 0.8052190560150279,
+   "gaussian.cusum_selfstart": 0.8171720234806843,
+   "gaussian.glr_selfstart": 0.15240023132903796,
+   "gaussian.two_window_mean": 0.5414868285976461,
+   "gaussian.bocpd_w50": 0.9204659503373651,
+   "gaussian.pelt_bic": 0.9046997551176781,
+   "gaussian.binseg_bic": 0.859056161919056,
+   "gaussian.fearnhead_map": 0.8802927088713243,
+   "gaussian.fearnhead_p50": 0.6001249769322524,
+   "t3.bocpd": 0.534813181803468,
+   "t3.cusum_selfstart": 0.6962616722050483,
+   "t3.glr_selfstart": 0.15407909743739773,
+   "t3.two_window_mean": 0.5292052657060968,
+   "t3.bocpd_w50": 0.6947606644355253,
+   "t3.pelt_bic": 0.7748266490478654,
+   "t3.binseg_bic": 0.8409744889277129,
+   "t3.fearnhead_map": 0.6305149109412936,
+   "t3.fearnhead_p50": 0.5869654811420763,
+   "ar_0.5.bocpd": 0.48128658550055575,
+   "ar_0.5.cusum_selfstart": 0.5211616525716842,
+   "ar_0.5.glr_selfstart": 0.1449628438272487,
+   "ar_0.5.two_window_mean": 0.36323673621190905,
+   "ar_0.5.bocpd_w50": 0.6281620215167624,
+   "ar_0.5.pelt_bic": 0.3206297572935719,
+   "ar_0.5.binseg_bic": 0.4592186872412832,
+   "ar_0.5.fearnhead_map": 0.5892257599907481,
+   "ar_0.5.fearnhead_p50": 0.5232606733833414
+  }
+ },
+ "tables": {
+  "precision_recall": {
+   "path": "precision_recall.csv",
+   "sha256": "e9975ea1cf6347f6e7b8fabfe75817b922f58aae3c90f5364f351d67002120e7",
+   "rows": 27
+  }
+ },
+ "notes": "",
+ "figures": {}
+}

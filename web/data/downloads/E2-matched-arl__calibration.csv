@@ -1,0 +1,10 @@
+detector,threshold,arl0_calibration,arl0_test_mean,arl0_test_median,arl0_test_se,censored_share,notes
+bocpd,0.293564,499.853,445.983,314,25.022,0.00666667,"BOCPD mean, hazard 1/250, alarm on P(r<10), prior fitted on first 50 obs"
+cusum_oracle,5.14969,499.78,524.907,324,30.0076,0.01,"tabular CUSUM, known pre-change mean and sd, k=0.5"
+shiryaev_roberts,5.75519,498.92,526.327,372.5,29.2456,0.01,"Shiryaev-Roberts, known pre/post means (design shift 1.0); threshold on log R"
+cusum_selfstart,5.11725,497.053,498.327,397,26.7832,0.00666667,"Hawkins self-starting CUSUM, k=0.5, baseline from first 50 obs, re-baselined after alarms"
+glr_selfstart,6.05603,499.827,492.583,372,26.4899,0,"window-limited GLR (unknown shift size), window 200, on self-starting scores"
+page_hinkley,8.68058,498.997,483.5,337.5,28.7766,0.0133333,"Page-Hinkley, tolerance delta=0.25, running mean, min_instances=50"
+rolling_z,3.27209,498.687,456.93,331,26.4456,0.00333333,|x_t - mean| / sd over the previous 50 obs
+two_window_mean,3.45438,497.573,486.993,334.5,27.4082,0.00666667,"two-window test, last 10 vs previous 50 obs"
+bocpd_w50,0.419144,498.83,533.127,321.5,30.1883,0.00666667,"BOCPD mean, hazard 1/250, alarm on P(r<50), prior fitted on first 50 obs"

@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Financial Time Machine</title>
+<meta name="description" content="Structural-change detection for financial time series: point-in-time replay of company fundamentals, industry and market series, detector lab, experiments and the mathematics behind them.">
+<script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}
+if(new URLSearchParams(location.search).get("embed")==="1")document.documentElement.classList.add("embed");</script>
+<link rel="stylesheet" href="css/terminal.css">
+</head>
+<body>
+<div class="app" id="app">
+  <header class="topbar">
+    <div class="brand">
+      <b>Financial Time Machine</b>
+      <span>Structural-change detection, replayed as of each publication date</span>
+    </div>
+    <div class="topbar-meta num" id="runinfo" aria-live="polite"></div>
+    <a class="toplink" href="https://github.com/RasmusCodes/financial-time-machine">Code</a>
+    <button class="iconbtn" type="button" id="theme-toggle" aria-label="Switch between light and dark theme" title="Light / dark">
+      <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><circle cx="8" cy="8" r="5.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M8 2.5a5.5 5.5 0 0 1 0 11z" fill="currentColor"/></svg>
+    </button>
+  </header>
+  <nav class="tabs" role="tablist" aria-label="Terminal sections" id="tabs"></nav>
+  <main id="panels"><p class="loading">Loading the terminal…</p></main>
+  <footer class="foot">
+    <span>Data classes: synthetic (simulated, truth known) · historical (real data replayed point in time) · backtest (historical simulation of a rule with costs) · hindsight (uses data after the date). Nothing here is a live signal or investment advice.</span>
+    <span><a href="https://github.com/RasmusCodes/financial-time-machine">GitHub</a> · <a href="https://github.com/RasmusCodes/financial-time-machine/blob/main/docs/tutorial/README.md">Tutorial</a></span>
+  </footer>
+</div>
+<script async id="plotly-js" src="https://cdn.jsdelivr.net/npm/plotly.js-dist-min@2.35.2/plotly.min.js" onerror="window.__plotlyFailed=true"></script>
+<script defer src="js/ftm-engine.js"></script>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

@@ -53,6 +53,23 @@ def test_monitor_finds_margin_drop_point_in_time():
     assert len(out["replay"]) == 40 - 8
 
 
+def test_out_of_order_publication_dates_are_respected():
+    """A quarter first published after later quarters delays everything that follows it (running maximum)."""
+    rng = np.random.default_rng(4)
+    vals = np.r_[rng.normal(45, 0.8, 20), rng.normal(39, 0.8, 12)]
+    d, k = _quarters(32)
+    k = k.to_series().reset_index(drop=True)
+    k.iloc[5] = pd.Timestamp("2013-06-30")          # quarter 5 (2011) first reported two years later
+    out = monitor_series(SeriesInput("TEST", "gross_margin", d, vals, pd.DatetimeIndex(k)), replay=False, lr_mc=100)
+    ka = pd.to_datetime(pd.Series(out["known_at"]))
+    assert ka.is_monotonic_increasing
+    assert ka.iloc[5] == pd.Timestamp("2013-06-30") and ka.iloc[6] >= pd.Timestamp("2013-06-30")
+    assert out["observations"][6]["known_at"] == str(k.iloc[6].date())   # the value's own date is kept
+    for a in out["alerts"]:
+        if a["decision_known_at"]:
+            assert a["decision_known_at"] >= a["alarm_known_at"]
+
+
 def test_monitor_quiet_on_stable_series():
     rng = np.random.default_rng(2)
     vals = rng.normal(20, 1.0, 60)

@@ -1,0 +1,121 @@
+{
+ "schema": "ftm.experiment/1",
+ "experiment_id": "E2-matched-arl",
+ "title": "Matched-ARL0 comparison across shift sizes",
+ "data_class": "synthetic",
+ "model_version": "ftm-0.1.0",
+ "package_version": "0.1.0",
+ "started_at": "2026-11-30T00:35:18Z",
+ "finished_at": "2026-11-30T00:46:16Z",
+ "code": {
+  "commit": "88c10d993780e0928475a212f56428fc173b73a3",
+  "dirty": false,
+  "source_sha256": "09bf3102a1096e3b4ba37a3ee2f4bcae2dcbe3536ccbe86ccc2d127351c18984"
+ },
+ "environment": {
+  "python": "3.12.10",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "numpy": "2.5.5",
+  "pandas": "3.1.1"
+ },
+ "seeds": {
+  "master": 1000000,
+  "calibration": 1000000,
+  "evaluation": 2000000
+ },
+ "settings": {
+  "arl0": 500.0,
+  "tau": 250,
+  "horizon": 400,
+  "deltas": [
+   0.25,
+   0.5,
+   0.75,
+   1.0,
+   1.5,
+   2.0,
+   3.0
+  ],
+  "calibration_paths": 300,
+  "replications": 300,
+  "noise": "gaussian iid"
+ },
+ "data": [],
+ "hypotheses": [],
+ "verdicts": [
+  {
+   "id": "H1",
+   "statement": "At delta = 1 both oracle procedures beat every non-oracle detector (mean SADD)",
+   "result": "supported",
+   "evidence": "oracle max 8.56 vs best non-oracle 9.96 (glr_selfstart)"
+  },
+  {
+   "id": "H2",
+   "statement": "At delta = 1 BOCPD's mean SADD is within 25% of the oracle CUSUM's",
+   "result": "not supported",
+   "evidence": "BOCPD 36.68 vs oracle CUSUM 8.56 (ratio 4.28)"
+  },
+  {
+   "id": "H3",
+   "statement": "Rolling-window baselines are slower than BOCPD at every delta >= 0.5",
+   "result": "not supported",
+   "evidence": "d=0.5: rolling 183.1, two-window 128.1, BOCPD 99.7; d=0.75: rolling 159.5, two-window 72.4, BOCPD 60.5; d=1.0: rolling 142.2, two-window 29.8, BOCPD 36.7; d=1.5: rolling 117.1, two-window 8.6, BOCPD 7.6; d=2.0: rolling 95.8, two-window 6.8, BOCPD 2.6; d=3.0: rolling 25.2, two-window 6.0, BOCPD 1.0"
+  },
+  {
+   "id": "H4",
+   "statement": "At delta = 0.5 the self-starting GLR beats the self-starting CUSUM",
+   "result": "supported",
+   "evidence": "GLR 41.1 vs CUSUM 62.8"
+  },
+  {
+   "id": "H2-post-hoc",
+   "statement": "(post hoc, w = 50) BOCPD's mean SADD at delta = 1 is within 25% of the oracle CUSUM's",
+   "result": "not supported",
+   "evidence": "BOCPD w=50 12.09 (detected 100%) vs oracle CUSUM 8.56; registered w=10: 36.68 (detected 87%)"
+  },
+  {
+   "id": "H3-post-hoc",
+   "statement": "(post hoc, w = 50) rolling-window baselines are slower than BOCPD at every delta >= 0.5",
+   "result": "supported",
+   "evidence": "d=0.5: BOCPD w=50 58.1; d=0.75: BOCPD w=50 19.9; d=1.0: BOCPD w=50 12.1; d=1.5: BOCPD w=50 6.3; d=2.0: BOCPD w=50 4.3; d=3.0: BOCPD w=50 3.2"
+  }
+ ],
+ "metrics": {
+  "sadd_mean_delta1": {
+   "bocpd": 36.676923076923075,
+   "bocpd_w50": 12.090301003344482,
+   "cusum_oracle": 8.56,
+   "cusum_selfstart": 11.776271186440677,
+   "glr_selfstart": 9.96,
+   "page_hinkley": 11.738983050847457,
+   "rolling_z": 142.15508021390374,
+   "shiryaev_roberts": 7.3133333333333335,
+   "two_window_mean": 29.83703703703704
+  },
+  "calibration": {
+   "bocpd": 0.293563574552536,
+   "cusum_oracle": 5.149686813354492,
+   "shiryaev_roberts": 5.755189895629883,
+   "cusum_selfstart": 5.117252349853516,
+   "glr_selfstart": 6.056026935577393,
+   "page_hinkley": 8.680577278137207,
+   "rolling_z": 3.272090196609497,
+   "two_window_mean": 3.4543755054473877,
+   "bocpd_w50": 0.41914379596710205
+  }
+ },
+ "tables": {
+  "delays": {
+   "path": "delays.csv",
+   "sha256": "6ef9ea7683ffbcfcbb1b87ee1254858df480163665e1b90e967de7b15d7ba5cc",
+   "rows": 63
+  },
+  "calibration": {
+   "path": "calibration.csv",
+   "sha256": "81a6e58657bafe160938dbdd1784d0aee33f892aff61a29a9ecc6ebd84256a5f",
+   "rows": 9
+  }
+ },
+ "notes": "",
+ "figures": {}
+}

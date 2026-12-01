@@ -1,0 +1,11 @@
+family,detector,threshold,arl0_calibration,note,start
+var,bocpd_var,0.187724,498.788,,50
+var,cusum_logsq,6.18971,496.416,,50
+var,two_window_var,2.80173,499.08,,80
+var,bocpd_var_w50,0.530545,498.66,,50
+corr,bocpd_corr,0.467579,498.684,,50
+corr,two_window_corr,2.59345,498.22,,120
+corr,bocpd_corr_w50,0.5561,498.888,,50
+beta,bocpd_beta,0.439793,498.28,,50
+beta,two_window_beta,2.67769,498.06,,120
+beta,bocpd_beta_w50,0.583493,496.888,,50

@@ -1,0 +1,13 @@
+experiment,family,detector,setting,threshold,reps,detected,fa_before_rate,sadd_mean,sadd_median,sadd_p90,sadd_mean_censored,post_hoc
+E6,var,bocpd_var,{'ratio': 0.5},0.187724,250,0.436,0.312,126.147,106,299.8,280.6,False
+E6,var,bocpd_var,{'ratio': 2.0},0.187724,250,0.904,0.344,106.137,77.5,264,134.348,False
+E6,var,bocpd_var,{'ratio': 4.0},0.187724,250,0.996,0.352,32.8193,7,110,34.288,False
+E6,var,cusum_logsq,{'ratio': 0.5},6.18971,250,0.784,0.296,126.592,92,284.5,185.648,False
+E6,var,cusum_logsq,{'ratio': 2.0},6.18971,250,0.412,0.336,158.495,124,333.8,300.5,False
+E6,var,cusum_logsq,{'ratio': 4.0},6.18971,250,0.872,0.336,46.7936,29.5,80.6,92.004,False
+E6,var,two_window_var,{'ratio': 0.5},2.80173,250,0.84,0.296,60.3,24,178.1,114.652,False
+E6,var,two_window_var,{'ratio': 2.0},2.80173,250,0.708,0.26,96.1808,29,266.2,184.896,False
+E6,var,two_window_var,{'ratio': 4.0},2.80173,250,0.996,0.324,16.0763,12,24.2,17.612,False
+E6,var,bocpd_var_w50,{'ratio': 0.5},0.530545,250,0.852,0.34,46.4554,28,86.6,98.78,True
+E6,var,bocpd_var_w50,{'ratio': 2.0},0.530545,250,0.852,0.384,60.9765,30,180.6,111.152,True
+E6,var,bocpd_var_w50,{'ratio': 4.0},0.530545,250,0.992,0.252,13.0081,9,24,16.104,True

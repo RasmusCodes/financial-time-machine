@@ -1,6 +1,7 @@
 """Table builders for docs/REPORT.md: every number is read from results/ (imported by write_report.py)."""
 from __future__ import annotations
 
+import ast
 import json
 from pathlib import Path
 
@@ -69,7 +70,23 @@ DET_LABEL = {"bocpd": "BOCPD (w = 10, registered)", "bocpd_w50": "BOCPD (w = 50,
              "cusum_logsq": "CUSUM on log squares", "two_window_var": "Two-window variance ratio",
              "bocpd_corr": "BOCPD Inverse-Wishart (w = 20)", "bocpd_corr_w50": "BOCPD Inverse-Wishart (w = 50, post hoc)",
              "two_window_corr": "Two-window correlation", "bocpd_beta": "BOCPD regression (w = 20)",
-             "bocpd_beta_w50": "BOCPD regression (w = 50, post hoc)", "two_window_beta": "Two-window beta"}
+             "bocpd_beta_w50": "BOCPD regression (w = 50, post hoc)", "two_window_beta": "Two-window beta",
+             "pelt_bic": "PELT (BIC penalty)", "binseg_bic": "Binary segmentation (BIC)", "fearnhead_map": "Fearnhead MAP",
+             "fearnhead_p50": "Fearnhead, P(change) > 0.5"}
+
+
+def setting_label(s: str) -> str:
+    try:
+        d = ast.literal_eval(s)                     # settings are written as Python dict literals by the experiments
+    except (ValueError, SyntaxError):
+        return s
+    if "ratio" in d:
+        return f"variance x{d['ratio']:g}"
+    if "rho0" in d:
+        return f"correlation {d['rho0']:g} -> {d['rho1']:g}"
+    if "b0" in d:
+        return f"beta {d['b0']:g} -> {d['b1']:g}"
+    return s
 
 
 def e2_table() -> pd.DataFrame:
@@ -136,8 +153,9 @@ def pair_table(eid) -> pd.DataFrame:
     t = t.copy()
     t["detector"] = t["detector"].map(lambda m: DET_LABEL.get(m, m))
     t["cell"] = [f"{s:.1f} ({d:.0%})" if np.isfinite(s) else f"- ({d:.0%})" for s, d in zip(t["sadd_mean"], t["detected"])]
-    piv = t.pivot(index="detector", columns="setting", values="cell")
-    return piv.reset_index()
+    t["setting"] = t["setting"].map(setting_label)
+    piv = t.pivot(index="detector", columns="setting", values="cell").fillna("")
+    return piv.reset_index().rename(columns={"detector": "Detector"})
 
 
 def monitor_summary() -> tuple[pd.DataFrame, pd.DataFrame]:

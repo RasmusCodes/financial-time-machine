@@ -1,0 +1,9 @@
+metric,hindsight_changes,detected_share,median_delay,mean_delay
+capex_to_revenue,42,0.809524,1,0.911765
+cash_conversion_cycle,34,0.911765,1,0.806452
+cfo_to_revenue,19,0.789474,0,0.533333
+gross_margin,52,0.807692,0,0.47619
+inventory_days,43,0.883721,0.5,0.657895
+operating_margin,40,0.775,1,0.677419
+revenue_yoy,71,0.802817,1,0.982456
+rpo_yoy,9,0.777778,2,1.42857

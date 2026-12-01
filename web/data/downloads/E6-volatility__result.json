@@ -1,0 +1,70 @@
+{
+ "schema": "ftm.experiment/1",
+ "experiment_id": "E6-volatility",
+ "title": "Variance (volatility) changes at matched ARL0",
+ "data_class": "synthetic",
+ "model_version": "ftm-0.1.0",
+ "package_version": "0.1.0",
+ "started_at": "2026-11-30T01:50:22Z",
+ "finished_at": "2026-11-30T01:50:22Z",
+ "code": {
+  "commit": "88c10d993780e0928475a212f56428fc173b73a3",
+  "dirty": false,
+  "source_sha256": "09bf3102a1096e3b4ba37a3ee2f4bcae2dcbe3536ccbe86ccc2d127351c18984"
+ },
+ "environment": {
+  "python": "3.12.10",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "numpy": "2.5.5",
+  "pandas": "3.1.1"
+ },
+ "seeds": {
+  "master": 7000000
+ },
+ "settings": {
+  "arl0": 500.0,
+  "ratios": [
+   0.5,
+   2,
+   4
+  ],
+  "tau": 250,
+  "reps": 250
+ },
+ "data": [],
+ "hypotheses": [],
+ "verdicts": [
+  {
+   "id": "H10",
+   "statement": "BOCPD (variance) beats the two-window variance ratio at every ratio",
+   "result": "not supported",
+   "evidence": "ratio 0.5: BOCPD 126.1 (detected 44%) vs two-window 60.3; ratio 2.0: BOCPD 106.1 (detected 90%) vs two-window 96.2; ratio 4.0: BOCPD 32.8 (detected 100%) vs two-window 16.1"
+  },
+  {
+   "id": "H10-post-hoc",
+   "statement": "(post hoc, w = 50) BOCPD (variance) beats the two-window variance ratio at every ratio",
+   "result": "supported",
+   "evidence": "ratio 0.5: BOCPD w=50 46.5 (detected 85%); ratio 2.0: BOCPD w=50 61.0 (detected 85%); ratio 4.0: BOCPD w=50 13.0 (detected 99%)"
+  }
+ ],
+ "metrics": {},
+ "tables": {
+  "delays": {
+   "path": "delays.csv",
+   "sha256": "8793c3aea8ade83dcd08e857508f5370e7a62f3310d584ba3722a646b0cf2f42",
+   "rows": 12
+  },
+  "garch_null": {
+   "path": "garch_null.csv",
+   "sha256": "f4d8fcac52f31f24c339d97835ed31de9d825510e0fbc3a5c512c504cbf04f3f",
+   "rows": 3
+  },
+  "calibration": {
+   "path": "calibration.csv",
+   "sha256": "7b3e11d9c41165053aad8c218b9cb40fe0f6b1aa7069c0702f86bcdf9e293611",
+   "rows": 10
+  }
+ },
+ "notes": "",
+ "figures": {}
+}

@@ -1,0 +1,6790 @@
+{
+"schema": "ftm.monitor-index/1",
+"run_id": "FTM-MON-2026-12-01",
+"generated_at": "2026-12-01T14:50:20Z",
+"model_version": "ftm-0.1.0",
+"thresholds_sha256": "e70eceee984fadb0f492c7ed00bcfaecbe41dcd25bdacd2db6c5e856e80f500b",
+"n_series": 130,
+"series": [
+{
+"file": "series/CAT__revenue_yoy.json",
+"entity": "CAT",
+"metric": "revenue_yoy",
+"label": "Revenue growth (year over year)",
+"family": "fundamentals",
+"freq": "quarterly",
+"unit": "%",
+"licence": "public-domain",
+"n": 70,
+"status": "ok",
+"first": "2009-06-30",
+"last": "2026-09-30",
+"n_alerts": 10,
+"n_meaningful": 9,
+"n_anomaly": 1,
+"n_pending": 0,
+"latest_alert": "Revenue growth changed: improved +16.7pp (from -3.0 to 13.8)",
+"latest_alert_date": "2025-09-30",
+"current": {
+"regime_start": "2025-09-30",
+"regime_length": 5,
+"p_change_recent": 0.41278,
+"as_of": "2026-11-04",
+"latest_alert": "CAT:revenue_yoy:2025-09-30",
+"latest_hindsight_change": {
+"date": "2025-09-30",
+"comparison": {
+"n_before": 7,
+"n_after": 5,
+"before": {
+"n": 7,
+"mean": -2.9866,
+"median": -3.6321,
+"sd": 4.0503,
+"min": -9.8107,
+"max": 2.8499
+},
+"after": {
+"n": 5,
+"mean": 18.194,
+"median": 17.996,
+"sd": 5.613,
+"min": 9.512,
+"max": 23.985
+},
+"welch_p": 0.00019,
+"mann_whitney_p": 0.002525,
+"levene_p": 0.6116,
+"change": 21.18,
+"ci": [
+14.912,
+27.449
+],
+"level": 0.9,
+"effect_size_noise_sd": 2.8917
+}
+}
+}
+},
+{
+"file": "series/CAT__gross_margin.json",
+"entity": "CAT",
+"metric": "gross_margin",
+"label": "Gross margin",
+"family": "fundamentals",
+"freq": "quarterly",
+"unit": "%",
+"licence": "public-domain",
+"n": 71,
+"status": "ok",
+"first": "2009-03-31",
+"last": "2026-09-30",
+"n_alerts": 8,
+"n_meaningful": 7,
+"n_anomaly": 1,
+"n_pending": 0,
+"latest_alert": "Gross margin changed: deteriorated -3.8pp (from 36.6 to 32.8)",
+"latest_alert_date": "2025-12-31",
+"current": {
+"regime_start": "2023-03-31",
+"regime_length": 15,
+"p_change_recent": 0.005122,
+"as_of": "2026-11-04",
+"latest_alert": "CAT:gross_margin:2025-12-31",
+"latest_hindsight_change": {
+"date": "2023-03-31",
+"comparison": {
+"n_before": 8,
+"n_after": 15,
+"before": {
+"n": 8,
+"mean": 30.414,
+"median": 30.257,
+"sd": 1.5589,
+"min": 27.504,
+"max": 32.599
+},
+"after": {
+"n": 15,
+"mean": 36.089,
+"median": 36.307,
+"sd": 2.1452,
+"min": 30.45,
+"max": 39.181
+},
+"welch_p": 1e-06,
+"mann_whitney_p": 4.9e-05,
+"levene_p": 0.52618,
+"change": 5.6742,
+"ci": [
+4.1939,
+7.1546
+],
+"level": 0.9,
+"effect_size_noise_sd": 3.5934
+}
+}
+}
+},
+{
+"file": "series/CAT__operating_margin.json",
+"entity": "CAT",
+"metric": "operating_margin",
+"label": "Operating margin",
+"family": "fundamentals",
+"freq": "quarterly",
+"unit": "%",
+"licence": "public-domain",
+"n": 71,
+"status": "ok",
+"first": "2009-03-31",
+"last": "2026-09-30",
+"n_alerts": 7,
+"n_meaningful": 7,
+"n_anomaly": 0,
+"n_pending": 0,
+"latest_alert": "Operating margin changed: improved +6.6pp (from 12.5 to 19.2)",
+"latest_alert_date": "2023-03-31",
+"current": {
+"regime_start": "2023-03-31",
+"regime_length": 15,
+"p_change_recent": 0.012841,
+"as_of": "2026-11-04",
+"latest_alert": "CAT:operating_margin:2023-03-31",
+"latest_hindsight_change": {
+"date": "2023-03-31",
+"comparison": {
+"n_before": 23,
+"n_after": 15,
+"before": {
+"n": 23,
+"mean": 13.366,
+"median": 13.651,
+"sd": 2.4527,
+"min": 7.8424,
+"max": 16.393
+},
+"after": {
+"n": 15,
+"mean": 18.897,
+"median": 18.36,
+"sd": 2.1611,
+"min": 13.903,
+"max": 22.274
+},
+"welch_p": 0.0,
+"mann_whitney_p": 1e-06,
+"levene_p": 0.77924,
+"change": 5.5314,
+"ci": [
+4.1983,
+6.8646
+],
+"level": 0.9,
+"effect_size_noise_sd": 1.902
+}
+}
+}
+},
+{
+"file": "series/CAT__capex_to_revenue.json",
+"entity": "CAT",
+"metric": "capex_to_revenue",
+"label": "Capex / revenue",
+"family": "fundamentals",
+"freq": "quarterly",
+"unit": "%",
+"licence": "public-domain",
+"n": 71,
+"status": "ok",
+"first": "2009-03-31",
+"last": "2026-09-30",
+"n_alerts": 2,
+"n_meaningful": 1,
+"n_anomaly": 1,
+"n_pending": 0,
+"latest_alert": "Capital intensity changed: shifted +2.0pp (from 2.7 to 4.7)",
+"latest_alert_date": "2024-12-31",
+"current": {
+"regime_start": "2024-12-31",
+"regime_length": 8,
+"p_change_recent": 0.090539,
+"as_of": "2026-11-04",
+"latest_alert": "CAT:capex_to_revenue:2024-12-31",
+"latest_hindsight_change": {
+"date": "2024-12-31",
+"comparison": {
+"n_before": 34,
+"n_after": 8,
+"before": {
+"n": 34,
+"mean": 2.2628,
+"median": 2.161,
+"sd": 0.54942,
+"min": 1.2957,
+"max": 3.204
+},
+"after": {
+"n": 8,
+"mean": 3.9375,
+"median": 3.9554,
+"sd": 0.73275,
+"min": 2.8574,
+"max": 4.9828
+},
+"welch_p": 0.00019,
+"mann_whitney_p": 1e-06,
+"levene_p": 0.22024,
+"change": 1.6747,
+"ci": [
+1.1524,
+2.197
+],
+"level": 0.9,
+"effect_size_noise_sd": 1.6115
+}
+}
+}
+},
+{
+"file": "series/CAT__cfo_to_revenue.json",
+"entity": "CAT",
+"metric": "cfo_to_revenue",
+"label": "Operating cash flow / revenue (cash conversion of sales)",
+"family": "fundamentals",
+"freq": "quarterly",
+"unit": "%",
+"licence": "public-domain",
+"n": 71,
+"status": "ok",
+"first": "2009-03-31",
+"last": "2026-09-30",
+"n_alerts": 2,
+"n_meaningful": 2,
+"n_anomaly": 0,
+"n_pending": 0,
+"latest_alert": "Cash conversion changed: improved +9.6pp (from 14.2 to 23.8)",
+"latest_alert_date": "2023-09-30",
+"current": {
+"regime_start": "2009-03-31",
+"regime_length": 71,
+"p_change_recent": 0.071009,
+"as_of": "2026-11-04",
+"latest_alert": "CAT:cfo_to_revenue:2023-09-30"
+}
+},
+{
+"file": "series/CAT__cash_conversion_cycle.json",
+"entity": "CAT",
+"metric": "cash_conversion_cycle",
+"label": "Cash conversion cycle (DSO + DIO - DPO)",
+"family": "fundamentals",
+"freq": "quarterly",
+"unit": "days",
+"licence": "public-domain",
+"n": 67,
+"status": "ok",
+"first": "2009-12-31",
+"last": "2026-09-30",
+"n_alerts": 4,
+"n_meaningful": 4,
+"n_anomaly": 0,
+"n_pending": 0,
+"latest_alert": "Cash conversion changed: improved -15.3 days (from 134.7 to 119.3)",
+"latest_alert_date": "2020-12-31",
+"current": {
+"regime_start": "2019-09-30",
+"regime_length": 29,
+"p_change_recent": 0.04054,
+"as_of": "2026-11-04",
+"latest_alert": "CAT:cash_conversion_cycle:2020-12-31",
+"latest_hindsight_change": {
+"date": "2019-09-30",
+"comparison": {
+"n_before": 11,
+"n_after": 29,
+"before": {
+"n": 11,
+"mean": 101.29,
+"median": 102.36,
+"sd": 6.8288,
+"min": 89.594,
+"max": 111.29
+},
+"after": {
+"n": 29,
+"mean": 130.09,
+"median": 129.71,
+"sd": 11.832,
+"min": 109.14,
+"max": 158.67
+},
+"welch_p": 0.0,
+"mann_whitney_p": 2e-06,
+"levene_p": 0.062623,
+"change": 28.793,
+"ci": [
+23.336,
+34.25
+],
+"level": 0.9,
+"effect_size_noise_sd": 2.7586
+}
+}
+}
+},
+{
+"file": "series/CAT__inventory_days.json",
+"entity": "CAT",
+"metric": "inventory_days",
+"label": "Inventory days (DIO)",
+"family": "fundamentals",
+"freq": "quarterly",
+"unit": "days",
+"licence": "public-domain",
+"n": 69,
+"status": "ok",
+"first": "2009-09-30",
+"last": "2026-09-30",
+"n_alerts": 2,
+"n_meaningful": 2,
+"n_anomaly": 0,
+"n_pending": 0,
+"latest_alert": "Inventory days changed: deteriorated +26.2 days (from 120.1 to 146.3)",
+"latest_alert_date": "2020-03-31",
+"current": {
+"regime_start": "2020-03-31",
+"regime_length": 27,
+"p_change_recent": 0.027436,
+"as_of": "2026-11-04",
+"latest_alert": "CAT:inventory_days:2020-03-31",
+"latest_hindsight_change": {
+"date": "2020-03-31",
+"comparison": {
+"n_before": 32,
+"n_after": 27,
+"before": {
+"n": 32,
+"mean": 120.11,
+"median": 120.71,
+"sd": 10.126,
+"min": 103.69,
+"max": 140.75
+},
+"after": {
+"n": 27,
+"mean": 147.06,
+"median": 147.13,
+"sd": 11.723,
+"min": 125.38,
+"max": 179.32
+},
+"welch_p": 0.0,
+"mann_whitney_p": 0.0,
+"levene_p": 0.78763,
+"change": 26.954,
+"ci": [
+22.042,
+31.866
+],
+"level": 0.9,
+"effect_size_noise_sd": 2.5759
+}
+}
+}
+},
+{
+"file": "series/CAT__rpo_yoy.json",
+"entity": "CAT",
+"metric": "rpo_yoy",
+"label": "Backlog (remaining performance obligations) growth, year over year",
+"family": "orders",
+"freq": "quarterly",
+"unit": "%",
+"licence": "public-domain",
+"n": 25,
+"status": "ok",
+"first": "2019-03-31",
+"last": "2026-09-30",
+"n_alerts": 5,
+"n_meaningful": 5,
+"n_anomaly": 0,
+"n_pending": 0,
+"latest_alert": "Order growth changed: improved +63.9pp (from 49.1 to 113.1)",
+"latest_alert_date": "2025-12-31",
+"current": {
+"regime_start": "2025-12-31",
+"regime_length": 4,
+"p_change_recent": 0.9582,
+"as_of": "2026-11-04",
+"latest_alert": "CAT:rpo_yoy:2025-12-31",
+"latest_hindsight_change": {
+"date": "2025-12-31",
+"comparison": {
+"n_before": 3,
+"n_after": 4,
+"before": {
+"n": 3,
+"mean": 49.13,
+"median": 47.015,
+"sd": 9.5642,
+"min": 40.8,
+"max": 59.574
+},
+"after": {
+"n": 4,
+"mean": 113.06,
+"median": 115.18,
+"sd": 11.401,
+"min": 98.026,
+"max": 123.86
+},
+"welch_p": 0.000546,
+"mann_whitney_p": 0.057143,
+"levene_p": 0.63121,
+"change": 63.929,
+"ci": [
+40.755,
+87.103
+],
+"level": 0.9,
+"effect_size_noise_sd": 4.7195
+}
+}
+}
+},
+{
+"file": "series/CAT__realized_vol.json",
+"entity": "CAT",
+"metric": "realized_vol",
+"label": "Realised volatility (weekly, log variance)",
+"family": "market",
+"freq": "weekly",
+"unit": "log variance",
+"licence": "vendor-derived-only",
+"n": 1925,
+"status": "ok",
+"first": "1990-01-05",
+"last": "2026-11-27",
+"n_alerts": 16,
+"n_meaningful": 15,
+"n_anomaly": 1,
+"n_pending": 0,
+"latest_alert": "Volatility regime shifted: deteriorated +1.14 (from -6.82 to -5.68)",
+"latest_alert_date": "2026-03-27",
+"current": {
+"regime_start": "2026-10-02",
+"regime_length": 9,
+"p_change_recent": 0.36457,
+"as_of": "2026-11-27",
+"latest_alert": "CAT:realized_vol:2026-03-27",
+"latest_hindsight_change": {
+"date": "2026-01-02",
+"comparison": {
+"n_before": 288,
+"n_after": 48,
+"before": {
+"n": 288,
+"mean": -6.8193,
+"median": -6.8037,
+"sd": 0.95775,
+"min": -9.71,
+"max": -4.3961
+},
+"after": {
+"n": 48,
+"mean": -5.9323,
+"median": -5.8639,
+"sd": 0.91596,
+"min": -8.1404,
+"max": -4.4285
+},
+"welch_p": 0.0,
+"mann_whitney_p": 0.0,
+"levene_p": 0.91554,
+"change": 0.88701,
+"ci": [
+0.64581,
+1.1282
+],
+"level": 0.9,
+"effect_size_noise_sd": 0.9498
+}
+}
+}
+},
+{
+"file": "series/CAT__abnormal_volume.json",
+"entity": "CAT",
+"metric": "abnormal_volume",
+"label": "Abnormal dollar volume (log vs trailing 52-week median)",
+"family": "market",
+"freq": "weekly",
+"unit": "log",
+"licence": "vendor-derived-only",
+"n": 1900,
+"status": "ok",
+"first": "1990-07-06",
+"last": "2026-11-27",
+"n_alerts": 18,
+"n_meaningful": 11,
+"n_anomaly": 7,
+"n_pending": 0,
+"latest_alert": "Trading activity shifted: shifted +0.36 (from 0.08 to 0.44)",
+"latest_alert_date": "2025-07-11",
+"current": {
+"regime_start": "2026-08-14",
+"regime_length": 16,
+"p_change_recent": 0.42484,
+"as_of": "2026-11-27",
+"latest_alert": "CAT:abnormal_volume:2025-07-11",
+"latest_hindsight_change": {
+"date": "2026-08-14",
+"comparison": {
+"n_before": 57,
+"n_after": 16,
+"before": {
+"n": 57,
+"mean": 0.43032,
+"median": 0.44953,
+"sd": 0.28761,
+"min": -0.39616,
+"max": 1.3641
+},
+"after": {
+"n": 16,
+"mean": 0.03642,
+"median": 0.03731,
+"sd": 0.22677,
+"min": -0.3805,
+"max": 0.37557
+},
+"welch_p": 3e-06,
+"mann_whitney_p": 4e-06,
+"levene_p": 0.62827,
+"change": -0.3939,
+"ci": [
+-0.51364,
+-0.27416
+],
+"level": 0.9,
+"effect_size_noise_sd": -1.1949
+}
+}
+}
+},
+{
+"file": "series/CAT__corr_benchmark.json",
+"entity": "CAT",
+"metric": "corr_benchmark",
+"label": "Correlation of CAT with SPY (weekly returns)",
+"family": "market",
+"freq": "weekly",
+"unit": "correlation",
+"licence": "vendor-derived-only",
+"n": 1765,
+"status": "ok",
+"first": "1993-02-05",
+"last": "2026-11-27",
+"n_alerts": 20,
+"n_meaningful": 13,
+"n_anomaly": 7,
+"n_pending": 0,
+"latest_alert": "Correlation structure broke: shifted +0.16 (from 0.21 to 0.37)",
+"latest_alert_date": "2026-08-28",
+"current": {
+"regime_start": "2020-04-24",
+"regime_length": 345,
+"p_change_recent": 0.57028,
+"as_of": "2026-11-27",
+"latest_alert": "CAT:corr_benchmark:2026-08-28"
+}
+},
+{
+"file": "series/CAT__beta_benchmark.json",
+"entity": "CAT",
+"metric": "beta_benchmark",
+"label": "Beta of CAT to SPY (weekly returns)",
+"family": "market",
+"freq": "weekly",
+"unit": "beta",
+"licence": "vendor-derived-only",
+"n": 1765,
+"status": "ok",
+"first": "1993-02-05",
+"last": "2026-11-27",
+"n_alerts": 18,
+"n_meaningful": 14,
+"n_anomaly": 4,
+"n_pending": 0,
+"latest_alert": "A previously stable relationship changed: shifted +1.02 (from 0.87 to 1.89)",
+"latest_alert_date": "2026-10-09",
+"current": {
+"regime_start": "2026-10-09",
+"regime_length": 8,
+"p_change_recent": 0.70908,
+"as_of": "2026-11-27",
+"latest_alert": "CAT:beta_benchmark:2026-10-09"
+}
+},
+{
+"file": "series/FTAI__revenue_yoy.json",
+"entity": "FTAI",
+"metric": "revenue_yoy",
+"label": "Revenue growth (year over year)",
+"family": "fundamentals",
+"freq": "quarterly",
+"unit": "%",
+"licence": "public-domain",
+"n": 47,
+"status": "ok",
+"first": "2015-03-31",
+"last": "2026-09-30",
+"n_alerts": 5,
+"n_meaningful": 5,
+"n_anomaly": 0,
+"n_pending": 0,
+"latest_alert": "Revenue growth changed: deteriorated -145.8pp (from 163.1 to 17.3)",
+"latest_alert_date": "2023-09-30",
+"current": {
+"regime_start": "2023-09-30",
+"regime_length": 13,
+"p_change_recent": 0.015582,
+"as_of": "2026-11-02",
+"latest_alert": "FTAI:revenue_yoy:2023-09-30",
+"latest_hindsight_change": {
+"date": "2024-06-30",
+"comparison": {
+"n_before": 3,
+"n_after": 10,
+"before": {
+"n": 3,
+"mean": 17.329,
+"median": 14.017,
+"sd": 7.916,
+"min": 11.607,
+"max": 26.363
+},
+"after": {
+"n": 10,
+"mean": 51.622,
+"median": 53.065,
+"sd": 10.53,
+"min": 32.719,
+"max": 65.451
+},
+"welch_p": 0.002705,
+"mann_whitney_p": 0.006993,
+"levene_p": 0.38786,
+"change": 34.293,
+"ci": [
+17.781,
+50.805
+],
+"level": 0.9,
+"effect_size_noise_sd": 1.1353
+}
+}
+}
+},
+{
+"file": "series/FTAI__capex_to_revenue.json",
+"entity": "FTAI",
+"metric": "capex_to_revenue",
+"label": "Capex / revenue",
+"family": "fundamentals",
+"freq": "quarterly",
+"unit": "%",
+"licence": "public-domain",
+"n": 51,
+"status": "ok",
+"first": "2014-03-31",
+"last": "2026-09-30",
+"n_alerts": 5,
+"n_meaningful": 5,
+"n_anomaly": 0,
+"n_pending": 0,
+"latest_alert": "Capital intensity changed: shifted -46.5pp (from 51.8 to 5.3)",
+"latest_alert_date": "2022-09-30",
+"current": {
+"regime_start": "2022-09-30",
+"regime_length": 17,
+"p_change_recent": 0.005711,
+"as_of": "2026-11-02",
+"latest_alert": "FTAI:capex_to_revenue:2022-09-30",
+"latest_hindsight_change": {
+"date": "2022-09-30",
+"comparison": {
+"n_before": 29,
+"n_after": 17,
+"before": {
+"n": 29,
+"mean": 52.213,
+"median": 49.519,
+"sd": 26.113,
+"min": 14.035,
+"max": 139.48
+},
+"after": {
+"n": 17,
+"mean": 1.5344,
+"median": 0.82776,
+"sd": 2.0945,
+"min": 0.1067,
+"max": 8.691
+},
+"welch_p": 0.0,
+"mann_whitney_p": 0.0,
+"levene_p": 0.000316,
+"change": -50.678,
+"ci": [
+-59.191,
+-42.166
+],
+"level": 0.9,
+"effect_size_noise_sd": -2.519
+}
+}
+}
+},
+{
+"file": "series/FTAI__cfo_to_revenue.json",
+"entity": "FTAI",
+"metric": "cfo_to_revenue",
+"label": "Operating cash flow / revenue (cash conversion of sales)",
+"family": "fundamentals",
+"freq": "quarterly",
+"unit": "%",
+"licence": "public-domain",
+"n": 51,
+"status": "ok",
+"first": "2014-03-31",
+"last": "2026-09-30",
+"n_alerts": 1,
+"n_meaningful": 1,
+"n_anomaly": 0,
+"n_pending": 0,
+"latest_alert": "Cash conversion changed: deteriorated -55.0pp (from 15.6 to -39.4)",
+"latest_alert_date": "2021-03-31",
+"current": {
+"regime_start": "2021-03-31",
+"regime_length": 23,
+"p_change_recent": 0.019909,
+"as_of": "2026-11-02",
+"latest_alert": "FTAI:cfo_to_revenue:2021-03-31",
+"latest_hindsight_change": {
+"date": "2021-06-30",
+"comparison": {
+"n_before": 1,
+"n_after": 22,
+"before": {
+"n": 1,
+"mean": -63.425,
+"median": -63.425,
+"sd": null,
+"min": -63.425,
+"max": -63.425
+},
+"after": {
+"n": 22,
+"mean": -3.7204,
+"median": -0.51104,
+"sd": 16.874,
+"min": -42.221,
+"max": 31.785
+},
+"change": 59.705,
+"ci": [
+27.141,
+92.269
+],
+"level": 0.9,
+"effect_size_noise_sd": 3.0836
+}
+}
+}
+},
+{
+"file": "series/FTAI__realized_vol.json",
+"entity": "FTAI",
+"metric": "realized_vol",
+"label": "Realised volatility (weekly, log variance)",
+"family": "market",
+"freq": "weekly",
+"unit": "log variance",
+"licence": "vendor-derived-only",
+"n": 602,
+"status": "ok",
+"first": "2015-05-22",
+"last": "2026-11-27",
+"n_alerts": 8,
+"n_meaningful": 8,
+"n_anomaly": 0,
+"n_pending": 0,
+"latest_alert": "Volatility regime shifted: deteriorated +1.02 (from -5.79 to -4.76)",
+"latest_alert_date": "2026-03-06",
+"current": {
+"regime_start": "2026-02-27",
+"regime_length": 40,
+"p_change_recent": 0.08142,
+"as_of": "2026-11-27",
+"latest_alert": "FTAI:realized_vol:2026-03-06",
+"latest_hindsight_change": {
+"date": "2026-02-27",
+"comparison": {
+"n_before": 41,
+"n_after": 40,
+"before": {
+"n": 41,
+"mean": -5.7131,
+"median": -5.8449,
+"sd": 0.98354,
+"min": -7.8369,
+"max": -2.8396
+},
+"after": {
+"n": 40,
+"mean": -4.7896,
+"median": -4.8668,
+"sd": 0.65011,
+"min": -6.0247,
+"max": -3.3109
+},
+"welch_p": 4e-06,
+"mann_whitney_p": 2e-06,
+"levene_p": 0.050745,
+"change": 0.92348,
+"ci": [
+0.61207,
+1.2349
+],
+"level": 0.9,
+"effect_size_noise_sd": 0.92183
+}
+}
+}
+},
+{
+"file": "series/FTAI__abnormal_volume.json",
+"entity": "FTAI",
+"metric": "abnormal_volume",
+"label": "Abnormal dollar volume (log vs trailing 52-week median)",
+"family": "market",
+"freq": "weekly",
+"unit": "log",
+"licence": "vendor-derived-only",
+"n": 577,
+"status": "ok",
+"first": "2015-11-13",
+"last": "2026-11-27",
+"n_alerts": 5,
+"n_meaningful": 4,
+"n_anomaly": 1,
+"n_pending": 0,
+"latest_alert": "Trading activity shifted: shifted +0.28 (from 0.11 to 0.39)",
+"latest_alert_date": "2026-03-06",
+"current": {
+"regime_start": "2026-11-27",
+"regime_length": 1,
+"p_change_recent": 0.30533,
+"as_of": "2026-11-27",
+"latest_alert": "FTAI:abnormal_volume:2026-03-06",
+"latest_hindsight_change": {
+"date": "2026-05-22",
+"comparison": {
+"n_before": 20,
+"n_after": 28,
+"before": {
+"n": 20,
+"mean": 0.78681,
+"median": 0.79392,
+"sd": 0.38334,
+"min": 0.25811,
+"max": 1.7402
+},
+"after": {
+"n": 28,
+"mean": 0.070014,
+"median": 0.050377,
+"sd": 0.30529,
+"min": -0.73743,
+"max": 0.81639
+},
+"welch_p": 0.0,
+"mann_whitney_p": 0.0,
+"levene_p": 0.17754,
+"change": -0.7168,
+"ci": [
+-0.89546,
+-0.53814
+],
+"level": 0.9,
+"effect_size_noise_sd": -1.5837
+}
+}
+}
+},
+{
+"file": "series/FTAI__corr_benchmark.json",
+"entity": "FTAI",
+"metric": "corr_benchmark",
+"label": "Correlation of FTAI with SPY (weekly returns)",
+"family": "market",
+"freq": "weekly",
+"unit": "correlation",
+"licence": "vendor-derived-only",
+"n": 602,
+"status": "ok",
+"first": "2015-05-22",
+"last": "2026-11-27",
+"n_alerts": 14,
+"n_meaningful": 9,
+"n_anomaly": 4,
+"n_pending": 1,
+"latest_alert": "Correlation structure broke: shifted +0.72 (from 0.26 to 0.98)",
+"latest_alert_date": "2026-11-06",
+"current": {
+"regime_start": "2026-11-06",
+"regime_length": 4,
+"p_change_recent": 0.99104,
+"as_of": "2026-11-27",
+"latest_alert": "FTAI:corr_benchmark:2026-11-06"
+}
+},
+{
+"file": "series/FTAI__beta_benchmark.json",
+"entity": "FTAI",
+"metric": "beta_benchmark",
+"label": "Beta of FTAI to SPY (weekly returns)",
+"family": "market",
+"freq": "weekly",
+"unit": "beta",
+"licence": "vendor-derived-only",
+"n": 602,
+"status": "ok",
+"first": "2015-05-22",
+"last": "2026-11-27",
+"n_alerts": 6,
+"n_meaningful": 5,
+"n_anomaly": 1,
+"n_pending": 0,
+"latest_alert": "A previously stable relationship changed: shifted +10.72 (from -8.88 to 1.84)",
+"latest_alert_date": "2025-02-28",
+"current": {
+"regime_start": "2025-02-28",
+"regime_length": 92,
+"p_change_recent": 0.045554,
+"as_of": "2026-11-27",
+"latest_alert": "FTAI:beta_benchmark:2025-02-28"
+}
+},
+{
+"file": "series/AAOI__revenue_yoy.json",
+"entity": "AAOI",
+"metric": "revenue_yoy",
+"label": "Revenue growth (year over year)",
+"family": "fundamentals",
+"freq": "quarterly",
+"unit": "%",
+"licence": "public-domain",
+"n": 55,
+"status": "ok",
+"first": "2013-03-31",
+"last": "2026-09-30",
+"n_alerts": 8,
+"n_meaningful": 7,
+"n_anomaly": 1,
+"n_pending": 0,
+"latest_alert": "Revenue growth changed: deteriorated -65.2pp (from 107.8 to 42.6)",
+"latest_alert_date": "2025-12-31",
+"current": {
+"regime_start": "2024-12-31",
+"regime_length": 8,
+"p_change_recent": 0.014204,
+"as_of": "2026-11-05",
+"latest_alert": "AAOI:revenue_yoy:2025-12-31",
+"latest_hindsight_change": {
+"date": "2024-12-31",
+"comparison": {
+"n_before": 16,
+"n_after": 8,
+"before": {
+"n": 16,
+"mean": -1.0872,
+"median": 3.9779,
+"sd": 14.487,
+"min": -30.468,
+"max": 22.819
+},
+"after": {
+"n": 8,
+"mean": 91.322,
+"median": 84.252,
+"sd": 41.521,
+"min": 33.911,
+"max": 145.52
+},
+"welch_p": 0.000306,
+"mann_whitney_p": 3e-06,
+"levene_p": 0.003366,
+"change": 92.409,
+"ci": [
+63.763,
+121.06
+],
+"level": 0.9,
+"effect_size_noise_sd": 4.1001
+}
+}
+}
+},
+{
+"file": "series/AAOI__gross_margin.json",
+"entity": "AAOI",
+"metric": "gross_margin",
+"label": "Gross margin",
+"family": "fundamentals",
+"freq": "quarterly",
+"unit": "%",
+"licence": "public-domain",
+"n": 59,
+"status": "ok",
+"first": "2012-03-31",
+"last": "2026-09-30",
+"n_alerts": 9,
+"n_meaningful": 9,
+"n_anomaly": 0,
+"n_pending": 0,
+"latest_alert": "Gross margin changed: improved +7.7pp (from 21.7 to 29.4)",
+"latest_alert_date": "2024-12-31",
+"current": {
+"regime_start": "2024-12-31",
+"regime_length": 8,
+"p_change_recent": 0.070098,
+"as_of": "2026-11-05",
+"latest_alert": "AAOI:gross_margin:2024-12-31",
+"latest_hindsight_change": {
+"date": "2024-12-31",
+"comparison": {
+"n_before": 3,
+"n_after": 8,
+"before": {
+"n": 3,
+"mean": 21.731,
+"median": 22.098,
+"sd": 2.9012,
+"min": 18.663,
+"max": 24.431
+},
+"after": {
+"n": 8,
+"mean": 29.223,
+"median": 28.854,
+"sd": 1.3108,
+"min": 27.723,
+"max": 31.238
+},
+"welch_p": 0.038177,
+"mann_whitney_p": 0.012121,
+"levene_p": 0.2644,
+"change": 7.4917,
+"ci": [
+2.4169,
+12.567
+],
+"level": 0.9,
+"effect_size_noise_sd": 3.1459
+}
+}
+}
+},
+{
+"file": "series/AAOI__operating_margin.json",
+"entity": "AAOI",
+"metric": "operating_margin",
+"label": "Operating margin",
+"family": "fundamentals",
+"freq": "quarterly",
+"unit": "%",
+"licence": "public-domain",
+"n": 59,
+"status": "ok",
+"first": "2012-03-31",
+"last": "2026-09-30",
+"n_alerts": 8,
+"n_meaningful": 7,
+"n_anomaly": 0,
+"n_pending": 1,
+"latest_alert": "Operating margin changed: improved +10.4pp (from -10.9 to -0.5)",
+"latest_alert_date": "2026-09-30",
+"current": {
+"regime_start": "2026-09-30",
+"regime_length": 1,
+"p_change_recent": 0.53076,
+"as_of": "2026-11-05",
+"latest_alert": "AAOI:operating_margin:2026-09-30",
+"latest_hindsight_change": {
+"date": "2024-09-30",
+"comparison": {
+"n_before": 2,
+"n_after": 9,
+"before": {
+"n": 2,
+"mean": -56.936,
+"median": -56.936,
+"sd": 5.2553,
+"min": -60.652,
+"max": -53.22
+},
+"after": {
+"n": 9,
+"mean": -11.359,
+"median": -8.9496,
+"sd": 7.0264,
+"min": -25.398,
+"max": -0.53432
+},
+"change": 45.577,
+"ci": [
+36.942,
+54.212
+],
+"level": 0.9,
+"effect_size_noise_sd": 6.7867
+}
+}
+}
+},
+{
+"file": "series/AAOI__capex_to_revenue.json",
+"entity": "AAOI",
+"metric": "capex_to_revenue",
+"label": "Capex / revenue",
+"family": "fundamentals",
+"freq": "quarterly",
+"unit": "%",
+"licence": "public-domain",
+"n": 49,
+"status": "ok",
+"first": "2014-09-30",
+"last": "2026-09-30",
+"n_alerts": 4,
+"n_meaningful": 4,
+"n_anomaly": 0,
+"n_pending": 0,
+"latest_alert": "Capital intensity changed: shifted +22.0pp (from 27.2 to 49.1)",
+"latest_alert_date": "2025-09-30",
+"current": {
+"regime_start": "2026-06-30",
+"regime_length": 2,
+"p_change_recent": 0.9995,
+"as_of": "2026-11-05",
+"latest_alert": "AAOI:capex_to_revenue:2025-09-30",
+"latest_hindsight_change": {
+"date": "2026-06-30",
+"comparison": {
+"n_before": 3,
+"n_after": 2,
+"before": {
+"n": 3,
+"mean": 45.586,
+"median": 42.354,
+"sd": 9.1197,
+"min": 38.523,
+"max": 55.882
+},
+"after": {
+"n": 2,
+"mean": 140.14,
+"median": 140.14,
+"sd": 5.859,
+"min": 136.0,
+"max": 144.28
+},
+"change": 94.552,
+"ci": [
+83.495,
+105.61
+],
+"level": 0.9,
+"effect_size_noise_sd": 12.841
+}
+}
+}
+},
+{
+"file": "series/AAOI__cfo_to_revenue.json",
+"entity": "AAOI",
+"metric": "cfo_to_revenue",
+"label": "Operating cash flow / revenue (cash conversion of sales)",
+"family": "fundamentals",
+"freq": "quarterly",
+"unit": "%",
+"licence": "public-domain",
+"n": 56,
+"status": "ok",
+"first": "2012-12-31",
+"last": "2026-09-30",
+"n_alerts": 7,
+"n_meaningful": 7,
+"n_anomaly": 0,
+"n_pending": 0,
+"latest_alert": "Cash conversion changed: improved +45.9pp (from -43.4 to 2.5)",
+"latest_alert_date": "2026-06-30",
+"current": {
+"regime_start": "2026-06-30",
+"regime_length": 2,
+"p_change_recent": 0.45066,
+"as_of": "2026-11-05",
+"latest_alert": "AAOI:cfo_to_revenue:2026-06-30",
+"latest_hindsight_change": {
+"date": "2024-03-31",
+"comparison": {
+"n_before": 45,
+"n_after": 11,
+"before": {
+"n": 45,
+"mean": -0.029546,
+"median": 0.95933,
+"sd": 18.625,
+"min": -45.637,
+"max": 36.665
+},
+"after": {
+"n": 11,
+"mean": -30.313,
+"median": -23.992,
+"sd": 26.158,
+"min": -70.024,
+"max": 6.0295
+},
+"welch_p": 0.003255,
+"mann_whitney_p": 0.000667,
+"levene_p": 0.19028,
+"change": -30.284,
+"ci": [
+-45.438,
+-15.129
+],
+"level": 0.9,
+"effect_size_noise_sd": -1.5105
+}
+}
+}
+},
+{
+"file": "series/AAOI__cash_conversion_cycle.json",
+"entity": "AAOI",
+"metric": "cash_conversion_cycle",
+"label": "Cash conversion cycle (DSO + DIO - DPO)",
+"family": "fundamentals",
+"freq": "quarterly",
+"unit": "days",
+"licence": "public-domain",
+"n": 54,
+"status": "ok",
+"first": "2012-12-31",
+"last": "2026-09-30",
+"n_alerts": 9,
+"n_meaningful": 8,
+"n_anomaly": 0,
+"n_pending": 1,
+"latest_alert": "Cash conversion changed: improved -82.4 days (from 168.2 to 85.8)",
+"latest_alert_date": "2026-09-30",
+"current": {
+"regime_start": "2026-09-30",
+"regime_length": 1,
+"p_change_recent": 0.40734,
+"as_of": "2026-11-05",
+"latest_alert": "AAOI:cash_conversion_cycle:2026-09-30",
+"latest_hindsight_change": {
+"date": "2017-09-30",
+"comparison": {
+"n_before": 4,
+"n_after": 37,
+"before": {
+"n": 4,
+"mean": 81.727,
+"median": 79.276,
+"sd": 14.972,
+"min": 66.246,
+"max": 102.11
+},
+"after": {
+"n": 37,
+"mean": 174.73,
+"median": 179.98,
+"sd": 42.217,
+"min": 85.519,
+"max": 271.15
+},
+"welch_p": 4e-06,
+"mann_whitney_p": 7.9e-05,
+"levene_p": 0.10613,
+"change": 93.005,
+"ci": [
+68.981,
+117.03
+],
+"level": 0.9,
+"effect_size_noise_sd": 2.6134
+}
+}
+}
+},
+{
+"file": "series/AAOI__inventory_days.json",
+"entity": "AAOI",
+"metric": "inventory_days",
+"label": "Inventory days (DIO)",
+"family": "fundamentals",
+"freq": "quarterly",
+"unit": "days",
+"licence": "public-domain",
+"n": 54,
+"status": "ok",
+"first": "2012-12-31",
+"last": "2026-09-30",
+"n_alerts": 7,
+"n_meaningful": 7,
+"n_anomaly": 0,
+"n_pending": 0,
+"latest_alert": "Inventory days changed: deteriorated +58.5 days (from 122.2 to 180.6)",
+"latest_alert_date": "2025-06-30",
+"current": {
+"regime_start": "2025-06-30",
+"regime_length": 6,
+"p_change_recent": 0.014785,
+"as_of": "2026-11-05",
+"latest_alert": "AAOI:inventory_days:2025-06-30",
+"latest_hindsight_change": {
+"date": "2025-06-30",
+"comparison": {
+"n_before": 10,
+"n_after": 6,
+"before": {
+"n": 10,
+"mean": 141.61,
+"median": 145.45,
+"sd": 18.33,
+"min": 113.34,
+"max": 179.0
+},
+"after": {
+"n": 6,
+"mean": 179.57,
+"median": 180.98,
+"sd": 4.21,
+"min": 173.11,
+"max": 183.44
+},
+"welch_p": 7.4e-05,
+"mann_whitney_p": 0.000999,
+"levene_p": 0.095373,
+"change": 37.96,
+"ci": [
+25.778,
+50.143
+],
+"level": 0.9,
+"effect_size_noise_sd": 2.0782
+}
+}
+}
+},
+{
+"file": "series/AAOI__customer_top1_share.json",
+"entity": "AAOI",
+"metric": "customer_top1_share",
+"label": "Largest customer, share of revenue (quarterly)",
+"family": "customers",
+"freq": "quarterly",
+"unit": "%",
+"licence": "public-domain",
+"n": 2,
+"status": "too short (2 observations; 11 needed)",
+"first": null,
+"last": null,
+"n_alerts": 0,
+"n_meaningful": 0,
+"n_anomaly": 0,
+"n_pending": 0,
+"latest_alert": null,
+"latest_alert_date": null,
+"current": null
+},
+{
+"file": "series/AAOI__customer_top1_share_annual.json",
+"entity": "AAOI",
+"metric": "customer_top1_share_annual",
+"label": "Largest customer, share of revenue (fiscal year)",
+"family": "customers",
+"freq": "annual",
+"unit": "%",
+"licence": "public-domain",
+"n": 11,
+"status": "ok",
+"first": "2015-12-31",
+"last": "2025-12-31",
+"n_alerts": 2,
+"n_meaningful": 0,
+"n_anomaly": 2,
+"n_pending": 0,
+"latest_alert": "Customer concentration changed: improved -3.2pp (from 47.0 to 43.7)",
+"latest_alert_date": "2024-12-31",
+"current": {
+"regime_start": "2025-12-31",
+"regime_length": 1,
+"p_change_recent": 0.8755,
+"as_of": "2026-02-26",
+"latest_alert": "AAOI:customer_top1_share_annual:2024-12-31",
+"latest_hindsight_change": {
+"date": "2022-12-31",
+"comparison": {
+"n_before": 5,
+"n_after": 4,
+"before": {
+"n": 5,
+"mean": 33.96,
+"median": 35.4,
+"sd": 5.3088,
+"min": 25.6,
+"max": 38.3
+},
+"after": {
+"n": 4,
+"mean": 47.675,
+"median": 46.95,
+"sd": 3.9382,
+"min": 43.7,
+"max": 53.1
+},
+"welch_p": 0.002997,
+"mann_whitney_p": 0.019451,
+"levene_p": 0.59266,
+"change": 13.715,
+"ci": [
+6.4561,
+20.974
+],
+"level": 0.9,
+"effect_size_noise_sd": 3.4132
+}
+}
+}
+},
+{
+"file": "series/AAOI__customer_group_share_annual.json",
+"entity": "AAOI",
+"metric": "customer_group_share_annual",
+"label": "Largest reported customer group, share of revenue (fiscal year)",
+"family": "customers",
+"freq": "annual",
+"unit": "%",
+"licence": "public-domain",
+"n": 13,
+"status": "ok",
+"first": "2013-12-31",
+"last": "2025-12-31",
+"n_alerts": 3,
+"n_meaningful": 1,
+"n_anomaly": 2,
+"n_pending": 0,
+"latest_alert": "Customer concentration changed: deteriorated +8.5pp (from 85.6 to 94.0)",
+"latest_alert_date": "2024-12-31",
+"current": {
+"regime_start": "2024-12-31",
+"regime_length": 2,
+"p_change_recent": 0.48174,
+"as_of": "2026-02-26",
+"latest_alert": "AAOI:customer_group_share_annual:2024-12-31",
+"latest_hindsight_change": {
+"date": "2023-12-31",
+"comparison": {
+"n_before": 3,
+"n_after": 3,
+"before": {
+"n": 3,
+"mean": 72.833,
+"median": 73.3,
+"sd": 5.6146,
+"min": 67.0,
+"max": 78.2
+},
+"after": {
+"n": 3,
+"mean": 91.233,
+"median": 92.9,
+"sd": 5.0123,
+"min": 85.6,
+"max": 95.2
+},
+"welch_p": 0.013687,
+"mann_whitney_p": 0.1,
+"levene_p": 0.86207,
+"change": 18.4,
+"ci": [
+5.7116,
+31.088
+],
+"level": 0.9,
+"effect_size_noise_sd": 4.1749
+}
+}
+}
+},
+{
+"file": "series/AAOI__realized_vol.json",
+"entity": "AAOI",
+"metric": "realized_vol",
+"label": "Realised volatility (weekly, log variance)",
+"family": "market",
+"freq": "weekly",
+"unit": "log variance",
+"licence": "vendor-derived-only",
+"n": 687,
+"status": "ok",
+"first": "2013-10-04",
+"last": "2026-11-27",
+"n_alerts": 4,
+"n_meaningful": 2,
+"n_anomaly": 2,
+"n_pending": 0,
+"latest_alert": "Volatility regime shifted: deteriorated +1.68 (from -4.89 to -3.20)",
+"latest_alert_date": "2023-05-26",
+"current": {
+"regime_start": "2023-06-02",
+"regime_length": 183,
+"p_change_recent": 0.095105,
+"as_of": "2026-11-27",
+"latest_alert": "AAOI:realized_vol:2023-05-26",
+"latest_hindsight_change": {
+"date": "2026-01-30",
+"comparison": {
+"n_before": 126,
+"n_after": 44,
+"before": {
+"n": 126,
+"mean": -4.0937,
+"median": -4.036,
+"sd": 0.99861,
+"min": -6.6767,
+"max": -1.5918
+},
+"after": {
+"n": 44,
+"mean": -3.4257,
+"median": -3.2623,
+"sd": 0.77776,
+"min": -5.3845,
+"max": -1.543
+},
+"welch_p": 1.6e-05,
+"mann_whitney_p": 3.2e-05,
+"levene_p": 0.039702,
+"change": 0.66807,
+"ci": [
+0.42065,
+0.91549
+],
+"level": 0.9,
+"effect_size_noise_sd": 0.65883
+}
+}
+}
+},
+{
+"file": "series/AAOI__abnormal_volume.json",
+"entity": "AAOI",
+"metric": "abnormal_volume",
+"label": "Abnormal dollar volume (log vs trailing 52-week median)",
+"family": "market",
+"freq": "weekly",
+"unit": "log",
+"licence": "vendor-derived-only",
+"n": 662,
+"status": "ok",
+"first": "2014-03-28",
+"last": "2026-11-27",
+"n_alerts": 14,
+"n_meaningful": 13,
+"n_anomaly": 1,
+"n_pending": 0,
+"latest_alert": "Trading activity shifted: shifted -2.07 (from 2.23 to 0.16)",
+"latest_alert_date": "2026-08-28",
+"current": {
+"regime_start": "2026-08-28",
+"regime_length": 14,
+"p_change_recent": 0.91894,
+"as_of": "2026-11-27",
+"latest_alert": "AAOI:abnormal_volume:2026-08-28",
+"latest_hindsight_change": {
+"date": "2026-08-28",
+"comparison": {
+"n_before": 8,
+"n_after": 14,
+"before": {
+"n": 8,
+"mean": 1.7049,
+"median": 1.6449,
+"sd": 0.29394,
+"min": 1.3614,
+"max": 2.2219
+},
+"after": {
+"n": 14,
+"mean": -0.025723,
+"median": -0.06186,
+"sd": 0.39431,
+"min": -0.85086,
+"max": 0.62667
+},
+"welch_p": 0.0,
+"mann_whitney_p": 6e-06,
+"levene_p": 0.45619,
+"change": -1.7306,
+"ci": [
+-2.011,
+-1.4502
+],
+"level": 0.9,
+"effect_size_noise_sd": -3.8763
+}
+}
+}
+},
+{
+"file": "series/AAOI__corr_benchmark.json",
+"entity": "AAOI",
+"metric": "corr_benchmark",
+"label": "Correlation of AAOI with SPY (weekly returns)",
+"family": "market",
+"freq": "weekly",
+"unit": "correlation",
+"licence": "vendor-derived-only",
+"n": 687,
+"status": "ok",
+"first": "2013-10-04",
+"last": "2026-11-27",
+"n_alerts": 13,
+"n_meaningful": 9,
+"n_anomaly": 4,
+"n_pending": 0,
+"latest_alert": "Correlation structure broke: shifted +0.26 (from 0.31 to 0.57)",
+"latest_alert_date": "2026-09-04",
+"current": {
+"regime_start": "2026-11-20",
+"regime_length": 2,
+"p_change_recent": 0.51038,
+"as_of": "2026-11-27",
+"latest_alert": "AAOI:corr_benchmark:2026-09-04"
+}
+},
+{
+"file": "series/AAOI__beta_benchmark.json",
+"entity": "AAOI",
+"metric": "beta_benchmark",
+"label": "Beta of AAOI to SPY (weekly returns)",
+"family": "market",
+"freq": "weekly",
+"unit": "beta",
+"licence": "vendor-derived-only",
+"n": 687,
+"status": "ok",
+"first": "2013-10-04",
+"last": "2026-11-27",
+"n_alerts": 8,
+"n_meaningful": 8,
+"n_anomaly": 0,
+"n_pending": 0,
+"latest_alert": "A previously stable relationship changed: shifted +1.57 (from 2.81 to 4.38)",
+"latest_alert_date": "2025-06-27",
+"current": {
+"regime_start": "2022-08-05",
+"regime_length": 226,
+"p_change_recent": 0.071519,
+"as_of": "2026-11-27",
+"latest_alert": "AAOI:beta_benchmark:2025-06-27"
+}
+},
+{
+"file": "series/COHR__revenue_yoy.json",
+"entity": "COHR",
+"metric": "revenue_yoy",
+"label": "Revenue growth (year over year)",
+"family": "fundamentals",
+"freq": "quarterly",
+"unit": "%",
+"licence": "public-domain",
+"n": 65,
+"status": "ok",
+"first": "2010-09-30",
+"last": "2026-09-30",
+"n_alerts": 11,
+"n_meaningful": 10,
+"n_anomaly": 1,
+"n_pending": 0,
+"latest_alert": "Revenue growth changed: improved +20.3pp (from 21.5 to 41.8)",
+"latest_alert_date": "2026-06-30",
+"current": {
+"regime_start": "2026-06-30",
+"regime_length": 2,
+"p_change_recent": 0.9114,
+"as_of": "2026-11-04",
+"latest_alert": "COHR:revenue_yoy:2026-06-30",
+"latest_hindsight_change": {
+"date": "2026-06-30",
+"comparison": {
+"n_before": 8,
+"n_after": 2,
+"before": {
+"n": 8,
+"mean": 19.938,
+"median": 19.02,
+"sd": 6.2376,
+"min": 9.0711,
+"max": 28.018
+},
+"after": {
+"n": 2,
+"mean": 41.817,
+"median": 41.817,
+"sd": 11.417,
+"min": 33.744,
+"max": 49.89
+},
+"change": 21.879,
+"ci": [
+11.166,
+32.591
+],
+"level": 0.9,
+"effect_size_noise_sd": 2.6557
+}
+}
+}
+},
+{
+"file": "series/COHR__gross_margin.json",
+"entity": "COHR",
+"metric": "gross_margin",
+"label": "Gross margin",
+"family": "fundamentals",
+"freq": "quarterly",
+"unit": "%",
+"licence": "public-domain",
+"n": 69,
+"status": "ok",
+"first": "2009-09-30",
+"last": "2026-09-30",
+"n_alerts": 10,
+"n_meaningful": 9,
+"n_anomaly": 1,
+"n_pending": 0,
+"latest_alert": "Gross margin changed: improved +2.3pp (from 35.1 to 37.4)",
+"latest_alert_date": "2025-09-30",
+"current": {
+"regime_start": "2026-03-31",
+"regime_length": 3,
+"p_change_recent": 0.71373,
+"as_of": "2026-11-04",
+"latest_alert": "COHR:gross_margin:2025-09-30",
+"latest_hindsight_change": {
+"date": "2026-03-31",
+"comparison": {
+"n_before": 5,
+"n_after": 3,
+"before": {
+"n": 5,
+"mean": 36.003,
+"median": 35.709,
+"sd": 0.74467,
+"min": 35.229,
+"max": 36.949
+},
+"after": {
+"n": 3,
+"mean": 38.425,
+"median": 38.478,
+"sd": 0.74347,
+"min": 37.657,
+"max": 39.141
+},
+"welch_p": 0.009247,
+"mann_whitney_p": 0.035714,
+"levene_p": 0.84188,
+"change": 2.4218,
+"ci": [
+0.83542,
+4.0082
+],
+"level": 0.9,
+"effect_size_noise_sd": 1.7934
+}
+}
+}
+},
+{
+"file": "series/COHR__operating_margin.json",
+"entity": "COHR",
+"metric": "operating_margin",
+"label": "Operating margin",
+"family": "fundamentals",
+"freq": "quarterly",
+"unit": "%",
+"licence": "public-domain",
+"n": 46,
+"status": "ok",
+"first": "2013-03-31",
+"last": "2024-06-30",
+"n_alerts": 4,
+"n_meaningful": 4,
+"n_anomaly": 0,
+"n_pending": 0,
+"latest_alert": "Operating margin changed: deteriorated -10.5pp (from 3.1 to -7.5)",
+"latest_alert_date": "2023-06-30",
+"current": {
+"regime_start": "2022-09-30",
+"regime_length": 8,
+"p_change_recent": 0.28937,
+"as_of": "2024-08-16",
+"latest_alert": "COHR:operating_margin:2023-06-30",
+"latest_hindsight_change": {
+"date": "2022-09-30",
+"comparison": {
+"n_before": 10,
+"n_after": 8,
+"before": {
+"n": 10,
+"mean": 12.184,
+"median": 12.101,
+"sd": 1.6809,
+"min": 9.0442,
+"max": 15.093
+},
+"after": {
+"n": 8,
+"mean": 0.47053,
+"median": 2.3317,
+"sd": 5.8873,
+"min": -12.882,
+"max": 5.4337
+},
+"welch_p": 0.000629,
+"mann_whitney_p": 4.6e-05,
+"levene_p": 0.15233,
+"change": -11.713,
+"ci": [
+-15.783,
+-7.6431
+],
+"level": 0.9,
+"effect_size_noise_sd": -4.3982
+}
+}
+}
+},
+{
+"file": "series/COHR__capex_to_revenue.json",
+"entity": "COHR",
+"metric": "capex_to_revenue",
+"label": "Capex / revenue",
+"family": "fundamentals",
+"freq": "quarterly",
+"unit": "%",
+"licence": "public-domain",
+"n": 69,
+"status": "ok",
+"first": "2009-09-30",
+"last": "2026-09-30",
+"n_alerts": 10,
+"n_meaningful": 10,
+"n_anomaly": 0,
+"n_pending": 0,
+"latest_alert": "Capital intensity changed: shifted +14.0pp (from 7.6 to 21.6)",
+"latest_alert_date": "2026-03-31",
+"current": {
+"regime_start": "2026-03-31",
+"regime_length": 3,
+"p_change_recent": 0.9992,
+"as_of": "2026-11-04",
+"latest_alert": "COHR:capex_to_revenue:2026-03-31",
+"latest_hindsight_change": {
+"date": "2026-03-31",
+"comparison": {
+"n_before": 13,
+"n_after": 3,
+"before": {
+"n": 13,
+"mean": 7.5837,
+"median": 7.7135,
+"sd": 0.82744,
+"min": 5.9062,
+"max": 9.1122
+},
+"after": {
+"n": 3,
+"mean": 25.309,
+"median": 27.166,
+"sd": 8.4914,
+"min": 16.043,
+"max": 32.719
+},
+"welch_p": 0.068394,
+"mann_whitney_p": 0.003571,
+"levene_p": 0.002983,
+"change": 17.726,
+"ci": [
+3.3946,
+32.057
+],
+"level": 0.9,
+"effect_size_noise_sd": 9.6805
+}
+}
+}
+},
+{
+"file": "series/COHR__cfo_to_revenue.json",
+"entity": "COHR",
+"metric": "cfo_to_revenue",
+"label": "Operating cash flow / revenue (cash conversion of sales)",
+"family": "fundamentals",
+"freq": "quarterly",
+"unit": "%",
+"licence": "public-domain",
+"n": 69,
+"status": "ok",
+"first": "2009-09-30",
+"last": "2026-09-30",
+"n_alerts": 2,
+"n_meaningful": 2,
+"n_anomaly": 0,
+"n_pending": 0,
+"latest_alert": "Cash conversion changed: deteriorated -9.4pp (from 12.6 to 3.2)",
+"latest_alert_date": "2025-09-30",
+"current": {
+"regime_start": "2025-09-30",
+"regime_length": 5,
+"p_change_recent": 0.197,
+"as_of": "2026-11-04",
+"latest_alert": "COHR:cfo_to_revenue:2025-09-30",
+"latest_hindsight_change": {
+"date": "2025-09-30",
+"comparison": {
+"n_before": 64,
+"n_after": 5,
+"before": {
+"n": 64,
+"mean": 14.546,
+"median": 14.884,
+"sd": 7.1406,
+"min": -7.5248,
+"max": 30.02
+},
+"after": {
+"n": 5,
+"mean": 0.12634,
+"median": 2.906,
+"sd": 4.3002,
+"min": -5.1947,
+"max": 3.4349
+},
+"welch_p": 0.000535,
+"mann_whitney_p": 1.1e-05,
+"levene_p": 0.18903,
+"change": -14.42,
+"ci": [
+-18.939,
+-9.8997
+],
+"level": 0.9,
+"effect_size_noise_sd": -2.0742
+}
+}
+}
+},
+{
+"file": "series/COHR__cash_conversion_cycle.json",
+"entity": "COHR",
+"metric": "cash_conversion_cycle",
+"label": "Cash conversion cycle (DSO + DIO - DPO)",
+"family": "fundamentals",
+"freq": "quarterly",
+"unit": "days",
+"licence": "public-domain",
+"n": 66,
+"status": "ok",
+"first": "2010-06-30",
+"last": "2026-09-30",
+"n_alerts": 7,
+"n_meaningful": 6,
+"n_anomaly": 1,
+"n_pending": 0,
+"latest_alert": "Cash conversion changed: improved -35.7 days (from 162.9 to 127.2)",
+"latest_alert_date": "2024-06-30",
+"current": {
+"regime_start": "2024-06-30",
+"regime_length": 10,
+"p_change_recent": 0.011552,
+"as_of": "2026-11-04",
+"latest_alert": "COHR:cash_conversion_cycle:2024-06-30",
+"latest_hindsight_change": {
+"date": "2024-06-30",
+"comparison": {
+"n_before": 18,
+"n_after": 10,
+"before": {
+"n": 18,
+"mean": 156.11,
+"median": 154.79,
+"sd": 9.9285,
+"min": 144.4,
+"max": 173.02
+},
+"after": {
+"n": 10,
+"mean": 119.51,
+"median": 121.27,
+"sd": 6.0984,
+"min": 108.62,
+"max": 128.1
+},
+"welch_p": 0.0,
+"mann_whitney_p": 1.8e-05,
+"levene_p": 0.071067,
+"change": -36.598,
+"ci": [
+-42.156,
+-31.039
+],
+"level": 0.9,
+"effect_size_noise_sd": -4.4054
+}
+}
+}
+},
+{
+"file": "series/COHR__inventory_days.json",
+"entity": "COHR",
+"metric": "inventory_days",
+"label": "Inventory days (DIO)",
+"family": "fundamentals",
+"freq": "quarterly",
+"unit": "days",
+"licence": "public-domain",
+"n": 66,
+"status": "ok",
+"first": "2010-06-30",
+"last": "2026-09-30",
+"n_alerts": 7,
+"n_meaningful": 5,
+"n_anomaly": 2,
+"n_pending": 0,
+"latest_alert": "Inventory days changed: deteriorated +22.3 days (from 142.7 to 165.0)",
+"latest_alert_date": "2025-12-31",
+"current": {
+"regime_start": "2026-03-31",
+"regime_length": 3,
+"p_change_recent": 0.9346,
+"as_of": "2026-11-04",
+"latest_alert": "COHR:inventory_days:2025-12-31",
+"latest_hindsight_change": {
+"date": "2026-03-31",
+"comparison": {
+"n_before": 25,
+"n_after": 3,
+"before": {
+"n": 25,
+"mean": 139.85,
+"median": 137.53,
+"sd": 11.71,
+"min": 117.75,
+"max": 159.96
+},
+"after": {
+"n": 3,
+"mean": 189.93,
+"median": 186.64,
+"sd": 21.716,
+"min": 170.04,
+"max": 213.1
+},
+"welch_p": 0.052888,
+"mann_whitney_p": 0.000611,
+"levene_p": 0.32006,
+"change": 50.075,
+"ci": [
+12.831,
+87.318
+],
+"level": 0.9,
+"effect_size_noise_sd": 4.2068
+}
+}
+}
+},
+{
+"file": "series/COHR__customer_top1_share_annual.json",
+"entity": "COHR",
+"metric": "customer_top1_share_annual",
+"label": "Largest customer, share of revenue (fiscal year)",
+"family": "customers",
+"freq": "annual",
+"unit": "%",
+"licence": "public-domain",
+"n": 4,
+"status": "too short (4 observations; 7 needed)",
+"first": null,
+"last": null,
+"n_alerts": 0,
+"n_meaningful": 0,
+"n_anomaly": 0,
+"n_pending": 0,
+"latest_alert": null,
+"latest_alert_date": null,
+"current": null
+},
+{
+"file": "series/COHR__realized_vol.json",
+"entity": "COHR",
+"metric": "realized_vol",
+"label": "Realised volatility (weekly, log variance)",
+"family": "market",
+"freq": "weekly",
+"unit": "log variance",
+"licence": "vendor-derived-only",
+"n": 1925,
+"status": "ok",
+"first": "1990-01-05",
+"last": "2026-11-27",
+"n_alerts": 11,
+"n_meaningful": 5,
+"n_anomaly": 6,
+"n_pending": 0,
+"latest_alert": "Volatility regime shifted: deteriorated +0.91 (from -6.04 to -5.13)",
+"latest_alert_date": "2025-03-28",
+"current": {
+"regime_start": "2026-01-02",
+"regime_length": 48,
+"p_change_recent": 0.019186,
+"as_of": "2026-11-27",
+"latest_alert": "COHR:realized_vol:2025-03-28",
+"latest_hindsight_change": {
+"date": "2025-10-10",
+"comparison": {
+"n_before": 447,
+"n_after": 60,
+"before": {
+"n": 447,
+"mean": -5.6941,
+"median": -5.665,
+"sd": 1.066,
+"min": -8.6876,
+"max": -2.0414
+},
+"after": {
+"n": 60,
+"mean": -4.4005,
+"median": -4.2694,
+"sd": 0.86583,
+"min": -6.9343,
+"max": -2.8439
+},
+"welch_p": 0.0,
+"mann_whitney_p": 0.0,
+"levene_p": 0.26555,
+"change": 1.2937,
+"ci": [
+1.0887,
+1.4986
+],
+"level": 0.9,
+"effect_size_noise_sd": 0.6215
+}
+}
+}
+},
+{
+"file": "series/COHR__abnormal_volume.json",
+"entity": "COHR",
+"metric": "abnormal_volume",
+"label": "Abnormal dollar volume (log vs trailing 52-week median)",
+"family": "market",
+"freq": "weekly",
+"unit": "log",
+"licence": "vendor-derived-only",
+"n": 1899,
+"status": "ok",
+"first": "1990-07-06",
+"last": "2026-11-27",
+"n_alerts": 19,
+"n_meaningful": 15,
+"n_anomaly": 4,
+"n_pending": 0,
+"latest_alert": "Trading activity shifted: shifted +1.01 (from 0.41 to 1.42)",
+"latest_alert_date": "2026-01-09",
+"current": {
+"regime_start": "2023-05-12",
+"regime_length": 186,
+"p_change_recent": 0.15356,
+"as_of": "2026-11-27",
+"latest_alert": "COHR:abnormal_volume:2026-01-09",
+"latest_hindsight_change": {
+"date": "2026-07-03",
+"comparison": {
+"n_before": 22,
+"n_after": 22,
+"before": {
+"n": 22,
+"mean": 1.4232,
+"median": 1.464,
+"sd": 0.38814,
+"min": 0.82311,
+"max": 2.4598
+},
+"after": {
+"n": 22,
+"mean": 0.33554,
+"median": 0.31063,
+"sd": 0.30551,
+"min": -0.17796,
+"max": 1.1287
+},
+"welch_p": 0.0,
+"mann_whitney_p": 0.0,
+"levene_p": 0.27405,
+"change": -1.0877,
+"ci": [
+-1.2689,
+-0.90644
+],
+"level": 0.9,
+"effect_size_noise_sd": -1.6273
+}
+}
+}
+},
+{
+"file": "series/COHR__corr_benchmark.json",
+"entity": "COHR",
+"metric": "corr_benchmark",
+"label": "Correlation of COHR with SPY (weekly returns)",
+"family": "market",
+"freq": "weekly",
+"unit": "correlation",
+"licence": "vendor-derived-only",
+"n": 1765,
+"status": "ok",
+"first": "1993-02-05",
+"last": "2026-11-27",
+"n_alerts": 27,
+"n_meaningful": 17,
+"n_anomaly": 10,
+"n_pending": 0,
+"latest_alert": "Correlation structure broke: shifted -0.05 (from 0.37 to 0.31)",
+"latest_alert_date": "2026-08-28",
+"current": {
+"regime_start": "2026-11-06",
+"regime_length": 4,
+"p_change_recent": 0.87494,
+"as_of": "2026-11-27",
+"latest_alert": "COHR:corr_benchmark:2026-08-28"
+}
+},
+{
+"file": "series/COHR__beta_benchmark.json",
+"entity": "COHR",
+"metric": "beta_benchmark",
+"label": "Beta of COHR to SPY (weekly returns)",
+"family": "market",
+"freq": "weekly",
+"unit": "beta",
+"licence": "vendor-derived-only",
+"n": 1765,
+"status": "ok",
+"first": "1993-02-05",
+"last": "2026-11-27",
+"n_alerts": 25,
+"n_meaningful": 23,
+"n_anomaly": 2,
+"n_pending": 0,
+"latest_alert": "A previously stable relationship changed: shifted -3.43 (from 1.73 to -1.70)",
+"latest_alert_date": "2026-05-22",
+"current": {
+"regime_start": "2026-07-03",
+"regime_length": 22,
+"p_change_recent": 0.33556,
+"as_of": "2026-11-27",
+"latest_alert": "COHR:beta_benchmark:2026-05-22"
+}
+},
+{
+"file": "series/LITE__revenue_yoy.json",
+"entity": "LITE",
+"metric": "revenue_yoy",
+"label": "Revenue growth (year over year)",
+"family": "fundamentals",
+"freq": "quarterly",
+"unit": "%",
+"licence": "public-domain",
+"n": 49,
+"status": "ok",
+"first": "2014-09-27",
+"last": "2026-09-26",
+"n_alerts": 9,
+"n_meaningful": 8,
+"n_anomaly": 1,
+"n_pending": 0,
+"latest_alert": "Revenue growth changed: improved +49.4pp (from 10.6 to 59.9)",
+"latest_alert_date": "2025-06-28",
+"current": {
+"regime_start": "2026-03-28",
+"regime_length": 3,
+"p_change_recent": 0.64169,
+"as_of": "2026-11-03",
+"latest_alert": "LITE:revenue_yoy:2025-06-28",
+"latest_hindsight_change": {
+"date": "2026-03-28",
+"comparison": {
+"n_before": 3,
+"n_after": 3,
+"before": {
+"n": 3,
+"mean": 59.943,
+"median": 58.445,
+"sd": 4.946,
+"min": 55.92,
+"max": 65.465
+},
+"after": {
+"n": 3,
+"mean": 112.0,
+"median": 109.34,
+"sd": 23.318,
+"min": 90.122,
+"max": 136.53
+},
+"welch_p": 0.055272,
+"mann_whitney_p": 0.1,
+"levene_p": 0.21407,
+"change": 52.055,
+"ci": [
+11.869,
+92.24
+],
+"level": 0.9,
+"effect_size_noise_sd": 4.9336
+}
+}
+}
+},
+{
+"file": "series/LITE__gross_margin.json",
+"entity": "LITE",
+"metric": "gross_margin",
+"label": "Gross margin",
+"family": "fundamentals",
+"freq": "quarterly",
+"unit": "%",
+"licence": "public-domain",
+"n": 53,
+"status": "ok",
+"first": "2013-09-28",
+"last": "2026-09-26",
+"n_alerts": 6,
+"n_meaningful": 5,
+"n_anomaly": 1,
+"n_pending": 0,
+"latest_alert": "Gross margin changed: improved +12.5pp (from 21.2 to 33.6)",
+"latest_alert_date": "2025-06-28",
+"current": {
+"regime_start": "2017-12-30",
+"regime_length": 36,
+"p_change_recent": 0.000831,
+"as_of": "2026-11-03",
+"latest_alert": "LITE:gross_margin:2025-06-28",
+"latest_hindsight_change": {
+"date": "2026-03-28",
+"comparison": {
+"n_before": 3,
+"n_after": 3,
+"before": {
+"n": 3,
+"mean": 34.448,
+"median": 34.001,
+"sd": 1.4592,
+"min": 33.264,
+"max": 36.078
+},
+"after": {
+"n": 3,
+"mean": 47.533,
+"median": 47.431,
+"sd": 3.4234,
+"min": 44.161,
+"max": 51.006
+},
+"welch_p": 0.01193,
+"mann_whitney_p": 0.1,
+"levene_p": 0.35832,
+"change": 13.085,
+"ci": [
+6.8111,
+19.359
+],
+"level": 0.9,
+"effect_size_noise_sd": 3.8997
+}
+}
+}
+},
+{
+"file": "series/LITE__operating_margin.json",
+"entity": "LITE",
+"metric": "operating_margin",
+"label": "Operating margin",
+"family": "fundamentals",
+"freq": "quarterly",
+"unit": "%",
+"licence": "public-domain",
+"n": 53,
+"status": "ok",
+"first": "2013-09-28",
+"last": "2026-09-26",
+"n_alerts": 6,
+"n_meaningful": 6,
+"n_anomaly": 0,
+"n_pending": 0,
+"latest_alert": "Operating margin changed: improved +24.7pp (from -25.0 to -0.2)",
+"latest_alert_date": "2025-06-28",
+"current": {
+"regime_start": "2017-12-30",
+"regime_length": 36,
+"p_change_recent": 0.057163,
+"as_of": "2026-11-03",
+"latest_alert": "LITE:operating_margin:2025-06-28",
+"latest_hindsight_change": {
+"date": "2026-03-28",
+"comparison": {
+"n_before": 3,
+"n_after": 3,
+"before": {
+"n": 3,
+"mean": 3.0565,
+"median": 1.2552,
+"sd": 5.9141,
+"min": -1.7475,
+"max": 9.6619
+},
+"after": {
+"n": 3,
+"mean": 25.946,
+"median": 27.755,
+"sd": 3.7941,
+"min": 21.586,
+"max": 28.497
+},
+"welch_p": 0.007749,
+"mann_whitney_p": 0.1,
+"levene_p": 0.65745,
+"change": 22.889,
+"ci": [
+11.044,
+34.735
+],
+"level": 0.9,
+"effect_size_noise_sd": 2.097
+}
+}
+}
+},
+{
+"file": "series/LITE__capex_to_revenue.json",
+"entity": "LITE",
+"metric": "capex_to_revenue",
+"label": "Capex / revenue",
+"family": "fundamentals",
+"freq": "quarterly",
+"unit": "%",
+"licence": "public-domain",
+"n": 49,
+"status": "ok",
+"first": "2014-09-27",
+"last": "2026-09-26",
+"n_alerts": 6,
+"n_meaningful": 5,
+"n_anomaly": 1,
+"n_pending": 0,
+"latest_alert": "Capital intensity changed: shifted -3.6pp (from 10.9 to 7.3)",
+"latest_alert_date": "2023-12-30",
+"current": {
+"regime_start": "2023-07-01",
+"regime_length": 14,
+"p_change_recent": 0.20255,
+"as_of": "2026-11-03",
+"latest_alert": "LITE:capex_to_revenue:2023-12-30",
+"latest_hindsight_change": {
+"date": "2022-12-31",
+"comparison": {
+"n_before": 13,
+"n_after": 16,
+"before": {
+"n": 13,
+"mean": 5.0537,
+"median": 4.8233,
+"sd": 0.85428,
+"min": 3.7902,
+"max": 6.7756
+},
+"after": {
+"n": 16,
+"mean": 12.521,
+"median": 11.887,
+"sd": 4.7363,
+"min": 5.3479,
+"max": 21.995
+},
+"welch_p": 1.2e-05,
+"mann_whitney_p": 1.6e-05,
+"levene_p": 5.7e-05,
+"change": 7.4671,
+"ci": [
+5.3149,
+9.6193
+],
+"level": 0.9,
+"effect_size_noise_sd": 2.5245
+}
+}
+}
+},
+{
+"file": "series/LITE__cfo_to_revenue.json",
+"entity": "LITE",
+"metric": "cfo_to_revenue",
+"label": "Operating cash flow / revenue (cash conversion of sales)",
+"family": "fundamentals",
+"freq": "quarterly",
+"unit": "%",
+"licence": "public-domain",
+"n": 49,
+"status": "ok",
+"first": "2014-09-27",
+"last": "2026-09-26",
+"n_alerts": 5,
+"n_meaningful": 5,
+"n_anomaly": 0,
+"n_pending": 0,
+"latest_alert": "Cash conversion changed: improved +15.2pp (from 6.9 to 22.1)",
+"latest_alert_date": "2025-12-27",
+"current": {
+"regime_start": "2025-12-27",
+"regime_length": 4,
+"p_change_recent": 0.70405,
+"as_of": "2026-11-03",
+"latest_alert": "LITE:cfo_to_revenue:2025-12-27",
+"latest_hindsight_change": {
+"date": "2025-12-27",
+"comparison": {
+"n_before": 13,
+"n_after": 4,
+"before": {
+"n": 13,
+"mean": 6.9282,
+"median": 6.0418,
+"sd": 6.7231,
+"min": -1.91,
+"max": 18.755
+},
+"after": {
+"n": 4,
+"mean": 25.381,
+"median": 23.206,
+"sd": 7.5726,
+"min": 19.038,
+"max": 36.073
+},
+"welch_p": 0.008882,
+"mann_whitney_p": 0.00084,
+"levene_p": 0.81483,
+"change": 18.453,
+"ci": [
+8.5202,
+28.385
+],
+"level": 0.9,
+"effect_size_noise_sd": 2.4075
+}
+}
+}
+},
+{
+"file": "series/LITE__cash_conversion_cycle.json",
+"entity": "LITE",
+"metric": "cash_conversion_cycle",
+"label": "Cash conversion cycle (DSO + DIO - DPO)",
+"family": "fundamentals",
+"freq": "quarterly",
+"unit": "days",
+"licence": "public-domain",
+"n": 16,
+"status": "ok",
+"first": "2014-06-28",
+"last": "2026-09-26",
+"n_alerts": 2,
+"n_meaningful": 2,
+"n_anomaly": 0,
+"n_pending": 0,
+"latest_alert": "Cash conversion changed: improved -54.8 days (from 74.8 to 20.0)",
+"latest_alert_date": "2026-06-27",
+"current": {
+"regime_start": "2026-06-27",
+"regime_length": 2,
+"p_change_recent": 0.99909,
+"as_of": "2026-11-03",
+"latest_alert": "LITE:cash_conversion_cycle:2026-06-27",
+"latest_hindsight_change": {
+"date": "2026-06-27",
+"comparison": {
+"n_before": 14,
+"n_after": 2,
+"before": {
+"n": 14,
+"mean": 69.876,
+"median": 70.556,
+"sd": 10.05,
+"min": 52.805,
+"max": 85.756
+},
+"after": {
+"n": 2,
+"mean": 20.047,
+"median": 20.047,
+"sd": 3.0023,
+"min": 17.924,
+"max": 22.17
+},
+"change": -49.829,
+"ci": [
+-61.503,
+-38.156
+],
+"level": 0.9,
+"effect_size_noise_sd": -5.3075
+}
+}
+}
+},
+{
+"file": "series/LITE__inventory_days.json",
+"entity": "LITE",
+"metric": "inventory_days",
+"label": "Inventory days (DIO)",
+"family": "fundamentals",
+"freq": "quarterly",
+"unit": "days",
+"licence": "public-domain",
+"n": 47,
+"status": "ok",
+"first": "2014-06-28",
+"last": "2026-09-26",
+"n_alerts": 4,
+"n_meaningful": 1,
+"n_anomaly": 3,
+"n_pending": 0,
+"latest_alert": "Inventory days changed: deteriorated +46.3 days (from 82.0 to 128.2)",
+"latest_alert_date": "2022-10-01",
+"current": {
+"regime_start": "2022-10-01",
+"regime_length": 17,
+"p_change_recent": 0.002624,
+"as_of": "2026-11-03",
+"latest_alert": "LITE:inventory_days:2022-10-01",
+"latest_hindsight_change": {
+"date": "2023-04-01",
+"comparison": {
+"n_before": 3,
+"n_after": 15,
+"before": {
+"n": 3,
+"mean": 108.37,
+"median": 105.96,
+"sd": 8.5973,
+"min": 101.24,
+"max": 117.92
+},
+"after": {
+"n": 15,
+"mean": 141.38,
+"median": 141.27,
+"sd": 14.091,
+"min": 122.6,
+"max": 174.73
+},
+"welch_p": 0.004049,
+"mann_whitney_p": 0.002451,
+"levene_p": 0.30909,
+"change": 33.001,
+"ci": [
+15.031,
+50.972
+],
+"level": 0.9,
+"effect_size_noise_sd": 3.4123
+}
+}
+}
+},
+{
+"file": "series/LITE__rpo_yoy.json",
+"entity": "LITE",
+"metric": "rpo_yoy",
+"label": "Backlog (remaining performance obligations) growth, year over year",
+"family": "orders",
+"freq": "quarterly",
+"unit": "%",
+"licence": "public-domain",
+"n": 7,
+"status": "too short (7 observations; 11 needed)",
+"first": null,
+"last": null,
+"n_alerts": 0,
+"n_meaningful": 0,
+"n_anomaly": 0,
+"n_pending": 0,
+"latest_alert": null,
+"latest_alert_date": null,
+"current": null
+},
+{
+"file": "series/LITE__customer_top1_share.json",
+"entity": "LITE",
+"metric": "customer_top1_share",
+"label": "Largest customer, share of revenue (quarterly)",
+"family": "customers",
+"freq": "quarterly",
+"unit": "%",
+"licence": "public-domain",
+"n": 14,
+"status": "ok",
+"first": "2020-09-26",
+"last": "2026-09-26",
+"n_alerts": 1,
+"n_meaningful": 0,
+"n_anomaly": 0,
+"n_pending": 1,
+"latest_alert": "Customer concentration changed: deteriorated +13.0pp (from 24.0 to 37.0)",
+"latest_alert_date": "2026-09-26",
+"current": {
+"regime_start": "2026-09-26",
+"regime_length": 1,
+"p_change_recent": 0.52347,
+"as_of": "2026-11-03",
+"latest_alert": "LITE:customer_top1_share:2026-09-26",
+"latest_hindsight_change": {
+"date": "2026-09-26",
+"comparison": {
+"n_before": 10,
+"n_after": 1,
+"before": {
+"n": 10,
+"mean": 20.55,
+"median": 20.5,
+"sd": 4.833,
+"min": 15.0,
+"max": 28.5
+},
+"after": {
+"n": 1,
+"mean": 37.0,
+"median": 37.0,
+"sd": null,
+"min": 37.0,
+"max": 37.0
+},
+"change": 16.45,
+"ci": [
+8.7217,
+24.178
+],
+"level": 0.9,
+"effect_size_noise_sd": 3.672
+}
+}
+}
+},
+{
+"file": "series/LITE__customer_top1_share_annual.json",
+"entity": "LITE",
+"metric": "customer_top1_share_annual",
+"label": "Largest customer, share of revenue (fiscal year)",
+"family": "customers",
+"freq": "annual",
+"unit": "%",
+"licence": "public-domain",
+"n": 8,
+"status": "ok",
+"first": "2019-06-29",
+"last": "2026-06-27",
+"n_alerts": 2,
+"n_meaningful": 1,
+"n_anomaly": 1,
+"n_pending": 0,
+"latest_alert": "Customer concentration changed: deteriorated +9.9pp (from 16.7 to 26.6)",
+"latest_alert_date": "2026-06-27",
+"current": {
+"regime_start": "2026-06-27",
+"regime_length": 1,
+"p_change_recent": 0.96411,
+"as_of": "2026-08-17",
+"latest_alert": "LITE:customer_top1_share_annual:2026-06-27"
+}
+},
+{
+"file": "series/LITE__realized_vol.json",
+"entity": "LITE",
+"metric": "realized_vol",
+"label": "Realised volatility (weekly, log variance)",
+"family": "market",
+"freq": "weekly",
+"unit": "log variance",
+"licence": "vendor-derived-only",
+"n": 592,
+"status": "ok",
+"first": "2015-07-31",
+"last": "2026-11-27",
+"n_alerts": 6,
+"n_meaningful": 4,
+"n_anomaly": 2,
+"n_pending": 0,
+"latest_alert": "Volatility regime shifted: improved -0.04 (from -4.22 to -4.26)",
+"latest_alert_date": "2026-09-25",
+"current": {
+"regime_start": "2025-08-29",
+"regime_length": 66,
+"p_change_recent": 0.040146,
+"as_of": "2026-11-27",
+"latest_alert": "LITE:realized_vol:2026-09-25",
+"latest_hindsight_change": {
+"date": "2025-10-24",
+"comparison": {
+"n_before": 64,
+"n_after": 58,
+"before": {
+"n": 64,
+"mean": -5.3047,
+"median": -5.3675,
+"sd": 1.0322,
+"min": -8.0165,
+"max": -2.6205
+},
+"after": {
+"n": 58,
+"mean": -4.0865,
+"median": -4.0249,
+"sd": 0.75432,
+"min": -6.8577,
+"max": -2.3559
+},
+"welch_p": 0.0,
+"mann_whitney_p": 0.0,
+"levene_p": 0.055148,
+"change": 1.2182,
+"ci": [
+0.94621,
+1.4902
+],
+"level": 0.9,
+"effect_size_noise_sd": 1.25
+}
+}
+}
+},
+{
+"file": "series/LITE__abnormal_volume.json",
+"entity": "LITE",
+"metric": "abnormal_volume",
+"label": "Abnormal dollar volume (log vs trailing 52-week median)",
+"family": "market",
+"freq": "weekly",
+"unit": "log",
+"licence": "vendor-derived-only",
+"n": 567,
+"status": "ok",
+"first": "2016-01-22",
+"last": "2026-11-27",
+"n_alerts": 5,
+"n_meaningful": 5,
+"n_anomaly": 0,
+"n_pending": 0,
+"latest_alert": "Trading activity shifted: shifted -0.86 (from 1.74 to 0.88)",
+"latest_alert_date": "2026-06-12",
+"current": {
+"regime_start": "2026-06-12",
+"regime_length": 25,
+"p_change_recent": 0.69082,
+"as_of": "2026-11-27",
+"latest_alert": "LITE:abnormal_volume:2026-06-12",
+"latest_hindsight_change": {
+"date": "2026-11-13",
+"comparison": {
+"n_before": 12,
+"n_after": 3,
+"before": {
+"n": 12,
+"mean": 0.25761,
+"median": 0.29575,
+"sd": 0.19022,
+"min": -0.060706,
+"max": 0.46167
+},
+"after": {
+"n": 3,
+"mean": -0.43415,
+"median": -0.46212,
+"sd": 0.23566,
+"min": -0.65458,
+"max": -0.18574
+},
+"welch_p": 0.022945,
+"mann_whitney_p": 0.004396,
+"levene_p": 0.94514,
+"change": -0.69176,
+"ci": [
+-1.1202,
+-0.26332
+],
+"level": 0.9,
+"effect_size_noise_sd": -1.7096
+}
+}
+}
+},
+{
+"file": "series/LITE__corr_benchmark.json",
+"entity": "LITE",
+"metric": "corr_benchmark",
+"label": "Correlation of LITE with SPY (weekly returns)",
+"family": "market",
+"freq": "weekly",
+"unit": "correlation",
+"licence": "vendor-derived-only",
+"n": 592,
+"status": "ok",
+"first": "2015-07-31",
+"last": "2026-11-27",
+"n_alerts": 12,
+"n_meaningful": 10,
+"n_anomaly": 2,
+"n_pending": 0,
+"latest_alert": "Correlation structure broke: shifted -0.01 (from 0.21 to 0.21)",
+"latest_alert_date": "2026-08-14",
+"current": {
+"regime_start": "2026-11-13",
+"regime_length": 3,
+"p_change_recent": 0.97234,
+"as_of": "2026-11-27",
+"latest_alert": "LITE:corr_benchmark:2026-08-14"
+}
+},
+{
+"file": "series/LITE__beta_benchmark.json",
+"entity": "LITE",
+"metric": "beta_benchmark",
+"label": "Beta of LITE to SPY (weekly returns)",
+"family": "market",
+"freq": "weekly",
+"unit": "beta",
+"licence": "vendor-derived-only",
+"n": 592,
+"status": "ok",
+"first": "2015-07-31",
+"last": "2026-11-27",
+"n_alerts": 6,
+"n_meaningful": 3,
+"n_anomaly": 3,
+"n_pending": 0,
+"latest_alert": "A previously stable relationship changed: shifted -0.22 (from 2.37 to 2.16)",
+"latest_alert_date": "2025-10-31",
+"current": {
+"regime_start": "2025-10-31",
+"regime_length": 57,
+"p_change_recent": 0.044188,
+"as_of": "2026-11-27",
+"latest_alert": "LITE:beta_benchmark:2025-10-31"
+}
+},
+{
+"file": "series/NVDA__revenue_yoy.json",
+"entity": "NVDA",
+"metric": "revenue_yoy",
+"label": "Revenue growth (year over year)",
+"family": "fundamentals",
+"freq": "quarterly",
+"unit": "%",
+"licence": "public-domain",
+"n": 69,
+"status": "ok",
+"first": "2009-07-26",
+"last": "2026-07-26",
+"n_alerts": 8,
+"n_meaningful": 8,
+"n_anomaly": 0,
+"n_pending": 0,
+"latest_alert": "Revenue growth changed: deteriorated -41.7pp (from 108.0 to 66.3)",
+"latest_alert_date": "2025-01-26",
+"current": {
+"regime_start": "2024-10-27",
+"regime_length": 8,
+"p_change_recent": 0.082484,
+"as_of": "2026-08-26",
+"latest_alert": "NVDA:revenue_yoy:2025-01-26",
+"latest_hindsight_change": {
+"date": "2024-10-27",
+"comparison": {
+"n_before": 5,
+"n_after": 8,
+"before": {
+"n": 5,
+"mean": 191.36,
+"median": 205.51,
+"sd": 76.658,
+"min": 101.48,
+"max": 265.28
+},
+"after": {
+"n": 8,
+"mean": 77.891,
+"median": 75.579,
+"sd": 16.537,
+"min": 55.603,
+"max": 105.85
+},
+"welch_p": 0.02853,
+"mann_whitney_p": 0.003108,
+"levene_p": 0.005948,
+"change": -113.47,
+"ci": [
+-187.61,
+-39.328
+],
+"level": 0.9,
+"effect_size_noise_sd": -5.1033
+}
+}
+}
+},
+{
+"file": "series/NVDA__gross_margin.json",
+"entity": "NVDA",
+"metric": "gross_margin",
+"label": "Gross margin",
+"family": "fundamentals",
+"freq": "quarterly",
+"unit": "%",
+"licence": "public-domain",
+"n": 71,
+"status": "ok",
+"first": "2009-01-25",
+"last": "2026-07-26",
+"n_alerts": 3,
+"n_meaningful": 3,
+"n_anomaly": 0,
+"n_pending": 0,
+"latest_alert": "Gross margin changed: improved +18.3pp (from 56.3 to 74.6)",
+"latest_alert_date": "2023-07-30",
+"current": {
+"regime_start": "2023-07-30",
+"regime_length": 13,
+"p_change_recent": 0.012016,
+"as_of": "2026-08-26",
+"latest_alert": "NVDA:gross_margin:2023-07-30",
+"latest_hindsight_change": {
+"date": "2023-07-30",
+"comparison": {
+"n_before": 2,
+"n_after": 13,
+"before": {
+"n": 2,
+"mean": 63.986,
+"median": 63.986,
+"sd": 0.90684,
+"min": 63.345,
+"max": 64.627
+},
+"after": {
+"n": 13,
+"mean": 73.255,
+"median": 74.557,
+"sd": 4.2915,
+"min": 60.524,
+"max": 78.352
+},
+"change": 9.2692,
+"ci": [
+3.3762,
+15.162
+],
+"level": 0.9,
+"effect_size_noise_sd": 1.9651
+}
+}
+}
+},
+{
+"file": "series/NVDA__operating_margin.json",
+"entity": "NVDA",
+"metric": "operating_margin",
+"label": "Operating margin",
+"family": "fundamentals",
+"freq": "quarterly",
+"unit": "%",
+"licence": "public-domain",
+"n": 71,
+"status": "ok",
+"first": "2009-01-25",
+"last": "2026-07-26",
+"n_alerts": 3,
+"n_meaningful": 3,
+"n_anomaly": 0,
+"n_pending": 0,
+"latest_alert": "Operating margin changed: improved +36.9pp (from 17.0 to 53.9)",
+"latest_alert_date": "2023-07-30",
+"current": {
+"regime_start": "2023-07-30",
+"regime_length": 13,
+"p_change_recent": 0.010623,
+"as_of": "2026-08-26",
+"latest_alert": "NVDA:operating_margin:2023-07-30",
+"latest_hindsight_change": {
+"date": "2023-07-30",
+"comparison": {
+"n_before": 28,
+"n_after": 13,
+"before": {
+"n": 28,
+"mean": 28.23,
+"median": 30.804,
+"sd": 9.0171,
+"min": 7.4433,
+"max": 40.38
+},
+"after": {
+"n": 13,
+"mean": 60.756,
+"median": 62.057,
+"sd": 5.4364,
+"min": 49.108,
+"max": 66.237
+},
+"welch_p": 0.0,
+"mann_whitney_p": 0.0,
+"levene_p": 0.10934,
+"change": 32.526,
+"ci": [
+28.471,
+36.581
+],
+"level": 0.9,
+"effect_size_noise_sd": 4.8122
+}
+}
+}
+},
+{
+"file": "series/NVDA__capex_to_revenue.json",
+"entity": "NVDA",
+"metric": "capex_to_revenue",
+"label": "Capex / revenue",
+"family": "fundamentals",
+"freq": "quarterly",
+"unit": "%",
+"licence": "public-domain",
+"n": 50,
+"status": "ok",
+"first": "2011-05-01",
+"last": "2026-07-26",
+"n_alerts": 4,
+"n_meaningful": 3,
+"n_anomaly": 1,
+"n_pending": 0,
+"latest_alert": "Capital intensity changed: shifted -3.6pp (from 5.2 to 1.6)",
+"latest_alert_date": "2023-07-30",
+"current": {
+"regime_start": "2023-04-30",
+"regime_length": 14,
+"p_change_recent": 0.019882,
+"as_of": "2026-08-26",
+"latest_alert": "NVDA:capex_to_revenue:2023-07-30",
+"latest_hindsight_change": {
+"date": "2023-04-30",
+"comparison": {
+"n_before": 13,
+"n_after": 14,
+"before": {
+"n": 13,
+"mean": 5.0962,
+"median": 4.7155,
+"sd": 2.0757,
+"min": 2.8124,
+"max": 10.008
+},
+"after": {
+"n": 14,
+"mean": 2.466,
+"median": 2.5279,
+"sd": 0.82329,
+"min": 1.1492,
+"max": 4.0541
+},
+"welch_p": 0.000633,
+"mann_whitney_p": 9.4e-05,
+"levene_p": 0.077996,
+"change": -2.6302,
+"ci": [
+-3.7286,
+-1.5317
+],
+"level": 0.9,
+"effect_size_noise_sd": -2.0745
+}
+}
+}
+},
+{
+"file": "series/NVDA__cfo_to_revenue.json",
+"entity": "NVDA",
+"metric": "cfo_to_revenue",
+"label": "Operating cash flow / revenue (cash conversion of sales)",
+"family": "fundamentals",
+"freq": "quarterly",
+"unit": "%",
+"licence": "public-domain",
+"n": 71,
+"status": "ok",
+"first": "2009-01-25",
+"last": "2026-07-26",
+"n_alerts": 3,
+"n_meaningful": 3,
+"n_anomaly": 0,
+"n_pending": 0,
+"latest_alert": "Cash conversion changed: deteriorated -17.0pp (from 36.9 to 19.9)",
+"latest_alert_date": "2022-05-01",
+"current": {
+"regime_start": "2023-01-29",
+"regime_length": 15,
+"p_change_recent": 0.20849,
+"as_of": "2026-08-26",
+"latest_alert": "NVDA:cfo_to_revenue:2022-05-01",
+"latest_hindsight_change": {
+"date": "2017-07-30",
+"comparison": {
+"n_before": 34,
+"n_after": 37,
+"before": {
+"n": 34,
+"mean": 19.237,
+"median": 17.748,
+"sd": 12.585,
+"min": -4.1246,
+"max": 49.039
+},
+"after": {
+"n": 37,
+"mean": 38.822,
+"median": 40.533,
+"sd": 12.814,
+"min": 6.6093,
+"max": 62.217
+},
+"welch_p": 0.0,
+"mann_whitney_p": 0.0,
+"levene_p": 0.83815,
+"change": 19.585,
+"ci": [
+14.481,
+24.689
+],
+"level": 0.9,
+"effect_size_noise_sd": 1.5527
+}
+}
+}
+},
+{
+"file": "series/NVDA__cash_conversion_cycle.json",
+"entity": "NVDA",
+"metric": "cash_conversion_cycle",
+"label": "Cash conversion cycle (DSO + DIO - DPO)",
+"family": "fundamentals",
+"freq": "quarterly",
+"unit": "days",
+"licence": "public-domain",
+"n": 70,
+"status": "ok",
+"first": "2009-01-25",
+"last": "2026-07-26",
+"n_alerts": 10,
+"n_meaningful": 10,
+"n_anomaly": 0,
+"n_pending": 0,
+"latest_alert": "Cash conversion changed: deteriorated +37.4 days (from 79.4 to 116.8)",
+"latest_alert_date": "2025-10-26",
+"current": {
+"regime_start": "2025-10-26",
+"regime_length": 4,
+"p_change_recent": 0.5681,
+"as_of": "2026-08-26",
+"latest_alert": "NVDA:cash_conversion_cycle:2025-10-26",
+"latest_hindsight_change": {
+"date": "2025-10-26",
+"comparison": {
+"n_before": 9,
+"n_after": 4,
+"before": {
+"n": 9,
+"mean": 85.066,
+"median": 85.706,
+"sd": 11.669,
+"min": 66.646,
+"max": 101.37
+},
+"after": {
+"n": 4,
+"mean": 114.39,
+"median": 116.8,
+"sd": 9.1536,
+"min": 101.88,
+"max": 122.06
+},
+"welch_p": 0.001503,
+"mann_whitney_p": 0.002797,
+"levene_p": 0.64461,
+"change": 29.32,
+"ci": [
+15.185,
+43.455
+],
+"level": 0.9,
+"effect_size_noise_sd": 2.6096
+}
+}
+}
+},
+{
+"file": "series/NVDA__inventory_days.json",
+"entity": "NVDA",
+"metric": "inventory_days",
+"label": "Inventory days (DIO)",
+"family": "fundamentals",
+"freq": "quarterly",
+"unit": "days",
+"licence": "public-domain",
+"n": 70,
+"status": "ok",
+"first": "2009-01-25",
+"last": "2026-07-26",
+"n_alerts": 7,
+"n_meaningful": 4,
+"n_anomaly": 3,
+"n_pending": 0,
+"latest_alert": "Inventory days changed: deteriorated +54.1 days (from 59.3 to 113.4)",
+"latest_alert_date": "2025-07-27",
+"current": {
+"regime_start": "2025-07-27",
+"regime_length": 5,
+"p_change_recent": 0.1556,
+"as_of": "2026-08-26",
+"latest_alert": "NVDA:inventory_days:2025-07-27",
+"latest_hindsight_change": {
+"date": "2025-07-27",
+"comparison": {
+"n_before": 1,
+"n_after": 5,
+"before": {
+"n": 1,
+"mean": 59.291,
+"median": 59.291,
+"sd": null,
+"min": 59.291,
+"max": 59.291
+},
+"after": {
+"n": 5,
+"mean": 114.57,
+"median": 114.75,
+"sd": 5.4868,
+"min": 105.63,
+"max": 119.33
+},
+"change": 55.274,
+"ci": [
+38.518,
+72.031
+],
+"level": 0.9,
+"effect_size_noise_sd": 5.9437
+}
+}
+}
+},
+{
+"file": "series/NVDA__rpo_yoy.json",
+"entity": "NVDA",
+"metric": "rpo_yoy",
+"label": "Backlog (remaining performance obligations) growth, year over year",
+"family": "orders",
+"freq": "quarterly",
+"unit": "%",
+"licence": "public-domain",
+"n": 27,
+"status": "ok",
+"first": "2020-01-26",
+"last": "2026-07-26",
+"n_alerts": 4,
+"n_meaningful": 4,
+"n_anomaly": 0,
+"n_pending": 0,
+"latest_alert": "Order growth changed: deteriorated -34.2pp (from 83.0 to 48.9)",
+"latest_alert_date": "2025-01-26",
+"current": {
+"regime_start": "2025-01-26",
+"regime_length": 7,
+"p_change_recent": 0.081362,
+"as_of": "2026-08-26",
+"latest_alert": "NVDA:rpo_yoy:2025-01-26",
+"latest_hindsight_change": {
+"date": "2023-10-29",
+"comparison": {
+"n_before": 9,
+"n_after": 12,
+"before": {
+"n": 9,
+"mean": -0.18748,
+"median": -1.9939,
+"sd": 7.2899,
+"min": -8.6892,
+"max": 11.163
+},
+"after": {
+"n": 12,
+"mean": 58.932,
+"median": 55.398,
+"sd": 21.699,
+"min": 31.571,
+"max": 103.44
+},
+"welch_p": 0.0,
+"mann_whitney_p": 0.000143,
+"levene_p": 0.017978,
+"change": 59.119,
+"ci": [
+46.625,
+71.613
+],
+"level": 0.9,
+"effect_size_noise_sd": 3.8701
+}
+}
+}
+},
+{
+"file": "series/NVDA__realized_vol.json",
+"entity": "NVDA",
+"metric": "realized_vol",
+"label": "Realised volatility (weekly, log variance)",
+"family": "market",
+"freq": "weekly",
+"unit": "log variance",
+"licence": "vendor-derived-only",
+"n": 1452,
+"status": "ok",
+"first": "1999-01-29",
+"last": "2026-11-27",
+"n_alerts": 16,
+"n_meaningful": 13,
+"n_anomaly": 2,
+"n_pending": 1,
+"latest_alert": "Volatility regime shifted: deteriorated +2.50 (from -6.29 to -3.79)",
+"latest_alert_date": "2026-11-06",
+"current": {
+"regime_start": "2026-11-06",
+"regime_length": 4,
+"p_change_recent": 0.9969,
+"as_of": "2026-11-27",
+"latest_alert": "NVDA:realized_vol:2026-11-06",
+"latest_hindsight_change": {
+"date": "2026-11-06",
+"comparison": {
+"n_before": 79,
+"n_after": 4,
+"before": {
+"n": 79,
+"mean": -6.2898,
+"median": -6.3404,
+"sd": 0.77168,
+"min": -8.5006,
+"max": -4.5275
+},
+"after": {
+"n": 4,
+"mean": -3.7891,
+"median": -4.0297,
+"sd": 1.1063,
+"min": -4.7972,
+"max": -2.2999
+},
+"welch_p": 0.018852,
+"mann_whitney_p": 8e-06,
+"levene_p": 0.37586,
+"change": 2.5007,
+"ci": [
+1.183,
+3.8184
+],
+"level": 0.9,
+"effect_size_noise_sd": 2.7535
+}
+}
+}
+},
+{
+"file": "series/NVDA__abnormal_volume.json",
+"entity": "NVDA",
+"metric": "abnormal_volume",
+"label": "Abnormal dollar volume (log vs trailing 52-week median)",
+"family": "market",
+"freq": "weekly",
+"unit": "log",
+"licence": "vendor-derived-only",
+"n": 1428,
+"status": "ok",
+"first": "1999-07-23",
+"last": "2026-11-27",
+"n_alerts": 15,
+"n_meaningful": 14,
+"n_anomaly": 0,
+"n_pending": 1,
+"latest_alert": "Trading activity shifted: shifted +0.60 (from 0.15 to 0.75)",
+"latest_alert_date": "2026-11-13",
+"current": {
+"regime_start": "2026-11-13",
+"regime_length": 3,
+"p_change_recent": 0.55631,
+"as_of": "2026-11-27",
+"latest_alert": "NVDA:abnormal_volume:2026-11-13",
+"latest_hindsight_change": {
+"date": "2026-11-13",
+"comparison": {
+"n_before": 114,
+"n_after": 3,
+"before": {
+"n": 114,
+"mean": -0.081631,
+"median": -0.079501,
+"sd": 0.24833,
+"min": -0.82566,
+"max": 0.58946
+},
+"after": {
+"n": 3,
+"mean": 0.75329,
+"median": 0.68041,
+"sd": 0.20068,
+"min": 0.59923,
+"max": 0.98023
+},
+"welch_p": 0.015685,
+"mann_whitney_p": 8e-06,
+"levene_p": 0.43756,
+"change": 0.83492,
+"ci": [
+0.48985,
+1.18
+],
+"level": 0.9,
+"effect_size_noise_sd": 2.5255
+}
+}
+}
+},
+{
+"file": "series/NVDA__corr_benchmark.json",
+"entity": "NVDA",
+"metric": "corr_benchmark",
+"label": "Correlation of NVDA with SPY (weekly returns)",
+"family": "market",
+"freq": "weekly",
+"unit": "correlation",
+"licence": "vendor-derived-only",
+"n": 1453,
+"status": "ok",
+"first": "1999-01-29",
+"last": "2026-11-27",
+"n_alerts": 29,
+"n_meaningful": 21,
+"n_anomaly": 7,
+"n_pending": 1,
+"latest_alert": "Correlation structure broke: shifted +0.18 (from 0.65 to 0.84)",
+"latest_alert_date": "2026-11-13",
+"current": {
+"regime_start": "2026-11-06",
+"regime_length": 4,
+"p_change_recent": 0.99999,
+"as_of": "2026-11-27",
+"latest_alert": "NVDA:corr_benchmark:2026-11-13"
+}
+},
+{
+"file": "series/NVDA__beta_benchmark.json",
+"entity": "NVDA",
+"metric": "beta_benchmark",
+"label": "Beta of NVDA to SPY (weekly returns)",
+"family": "market",
+"freq": "weekly",
+"unit": "beta",
+"licence": "vendor-derived-only",
+"n": 1453,
+"status": "ok",
+"first": "1999-01-29",
+"last": "2026-11-27",
+"n_alerts": 21,
+"n_meaningful": 18,
+"n_anomaly": 2,
+"n_pending": 1,
+"latest_alert": "A previously stable relationship changed: shifted +0.37 (from 2.13 to 2.50)",
+"latest_alert_date": "2026-11-13",
+"current": {
+"regime_start": "2026-11-13",
+"regime_length": 3,
+"p_change_recent": 0.88857,
+"as_of": "2026-11-27",
+"latest_alert": "NVDA:beta_benchmark:2026-11-13"
+}
+},
+{
+"file": "series/INTC__revenue_yoy.json",
+"entity": "INTC",
+"metric": "revenue_yoy",
+"label": "Revenue growth (year over year)",
+"family": "fundamentals",
+"freq": "quarterly",
+"unit": "%",
+"licence": "public-domain",
+"n": 70,
+"status": "ok",
+"first": "2009-06-27",
+"last": "2026-09-26",
+"n_alerts": 5,
+"n_meaningful": 5,
+"n_anomaly": 0,
+"n_pending": 0,
+"latest_alert": "Revenue growth changed: improved +22.2pp (from 0.9 to 23.2)",
+"latest_alert_date": "2026-06-27",
+"current": {
+"regime_start": "2026-06-27",
+"regime_length": 2,
+"p_change_recent": 0.51105,
+"as_of": "2026-10-30",
+"latest_alert": "INTC:revenue_yoy:2026-06-27",
+"latest_hindsight_change": {
+"date": "2026-06-27",
+"comparison": {
+"n_before": 11,
+"n_after": 2,
+"before": {
+"n": 11,
+"mean": 0.15751,
+"median": -0.44797,
+"sd": 6.3099,
+"min": -7.6933,
+"max": 9.7137
+},
+"after": {
+"n": 2,
+"mean": 23.185,
+"median": 23.185,
+"sd": 3.1637,
+"min": 20.948,
+"max": 25.422
+},
+"change": 23.027,
+"ci": [
+15.529,
+30.526
+],
+"level": 0.9,
+"effect_size_noise_sd": 3.8828
+}
+}
+}
+},
+{
+"file": "series/INTC__gross_margin.json",
+"entity": "INTC",
+"metric": "gross_margin",
+"label": "Gross margin",
+"family": "fundamentals",
+"freq": "quarterly",
+"unit": "%",
+"licence": "public-domain",
+"n": 71,
+"status": "ok",
+"first": "2009-03-28",
+"last": "2026-09-26",
+"n_alerts": 4,
+"n_meaningful": 4,
+"n_anomaly": 0,
+"n_pending": 0,
+"latest_alert": "Gross margin changed: deteriorated -12.1pp (from 39.2 to 27.1)",
+"latest_alert_date": "2024-09-28",
+"current": {
+"regime_start": "2022-07-02",
+"regime_length": 18,
+"p_change_recent": 0.07483,
+"as_of": "2026-10-30",
+"latest_alert": "INTC:gross_margin:2024-09-28",
+"latest_hindsight_change": {
+"date": "2022-07-02",
+"comparison": {
+"n_before": 8,
+"n_after": 18,
+"before": {
+"n": 8,
+"mean": 54.43,
+"median": 54.401,
+"sd": 2.2631,
+"min": 50.368,
+"max": 57.083
+},
+"after": {
+"n": 18,
+"mean": 37.147,
+"median": 38.689,
+"sd": 6.8679,
+"min": 15.033,
+"max": 45.742
+},
+"welch_p": 0.0,
+"mann_whitney_p": 1e-06,
+"levene_p": 0.22819,
+"change": -17.283,
+"ci": [
+-20.704,
+-13.861
+],
+"level": 0.9,
+"effect_size_noise_sd": -4.2813
+}
+}
+}
+},
+{
+"file": "series/INTC__operating_margin.json",
+"entity": "INTC",
+"metric": "operating_margin",
+"label": "Operating margin",
+"family": "fundamentals",
+"freq": "quarterly",
+"unit": "%",
+"licence": "public-domain",
+"n": 71,
+"status": "ok",
+"first": "2009-03-28",
+"last": "2026-09-26",
+"n_alerts": 8,
+"n_meaningful": 7,
+"n_anomaly": 1,
+"n_pending": 0,
+"latest_alert": "Operating margin changed: improved +24.5pp (from -11.3 to 13.2)",
+"latest_alert_date": "2026-06-27",
+"current": {
+"regime_start": "2022-07-02",
+"regime_length": 18,
+"p_change_recent": 0.37552,
+"as_of": "2026-10-30",
+"latest_alert": "INTC:operating_margin:2026-06-27",
+"latest_hindsight_change": {
+"date": "2022-07-02",
+"comparison": {
+"n_before": 51,
+"n_after": 18,
+"before": {
+"n": 51,
+"mean": 28.01,
+"median": 28.28,
+"sd": 5.5222,
+"min": 9.7392,
+"max": 38.35
+},
+"after": {
+"n": 18,
+"mean": -6.719,
+"median": -3.4726,
+"sd": 19.229,
+"min": -68.18,
+"max": 16.779
+},
+"welch_p": 1e-06,
+"mann_whitney_p": 0.0,
+"levene_p": 0.00033,
+"change": -34.729,
+"ci": [
+-42.727,
+-26.73
+],
+"level": 0.9,
+"effect_size_noise_sd": -3.2789
+}
+}
+}
+},
+{
+"file": "series/INTC__capex_to_revenue.json",
+"entity": "INTC",
+"metric": "capex_to_revenue",
+"label": "Capex / revenue",
+"family": "fundamentals",
+"freq": "quarterly",
+"unit": "%",
+"licence": "public-domain",
+"n": 71,
+"status": "ok",
+"first": "2009-03-28",
+"last": "2026-09-26",
+"n_alerts": 4,
+"n_meaningful": 4,
+"n_anomaly": 0,
+"n_pending": 0,
+"latest_alert": "Capital intensity changed: shifted -20.9pp (from 42.5 to 21.6)",
+"latest_alert_date": "2025-09-27",
+"current": {
+"regime_start": "2025-06-28",
+"regime_length": 6,
+"p_change_recent": 0.035339,
+"as_of": "2026-10-30",
+"latest_alert": "INTC:capex_to_revenue:2025-09-27",
+"latest_hindsight_change": {
+"date": "2025-06-28",
+"comparison": {
+"n_before": 14,
+"n_after": 6,
+"before": {
+"n": 14,
+"mean": 43.562,
+"median": 43.87,
+"sd": 8.359,
+"min": 25.086,
+"max": 63.278
+},
+"after": {
+"n": 6,
+"mean": 22.979,
+"median": 24.938,
+"sd": 4.9451,
+"min": 15.848,
+"max": 27.607
+},
+"welch_p": 4e-06,
+"mann_whitney_p": 0.000361,
+"levene_p": 0.5034,
+"change": -20.583,
+"ci": [
+-26.65,
+-14.515
+],
+"level": 0.9,
+"effect_size_noise_sd": -4.7231
+}
+}
+}
+},
+{
+"file": "series/INTC__cfo_to_revenue.json",
+"entity": "INTC",
+"metric": "cfo_to_revenue",
+"label": "Operating cash flow / revenue (cash conversion of sales)",
+"family": "fundamentals",
+"freq": "quarterly",
+"unit": "%",
+"licence": "public-domain",
+"n": 71,
+"status": "ok",
+"first": "2009-03-28",
+"last": "2026-09-26",
+"n_alerts": 2,
+"n_meaningful": 2,
+"n_anomaly": 0,
+"n_pending": 0,
+"latest_alert": "Cash conversion changed: deteriorated -36.8pp (from 42.8 to 6.0)",
+"latest_alert_date": "2022-07-02",
+"current": {
+"regime_start": "2021-12-25",
+"regime_length": 20,
+"p_change_recent": 0.10554,
+"as_of": "2026-10-30",
+"latest_alert": "INTC:cfo_to_revenue:2022-07-02",
+"latest_hindsight_change": {
+"date": "2022-07-02",
+"comparison": {
+"n_before": 52,
+"n_after": 18,
+"before": {
+"n": 52,
+"mean": 38.488,
+"median": 38.951,
+"sd": 8.0088,
+"min": 23.028,
+"max": 56.554
+},
+"after": {
+"n": 18,
+"mean": 20.004,
+"median": 20.166,
+"sd": 18.046,
+"min": -15.237,
+"max": 54.857
+},
+"welch_p": 0.000463,
+"mann_whitney_p": 2.8e-05,
+"levene_p": 0.000133,
+"change": -18.484,
+"ci": [
+-26.132,
+-10.837
+],
+"level": 0.9,
+"effect_size_noise_sd": -1.6479
+}
+}
+}
+},
+{
+"file": "series/INTC__cash_conversion_cycle.json",
+"entity": "INTC",
+"metric": "cash_conversion_cycle",
+"label": "Cash conversion cycle (DSO + DIO - DPO)",
+"family": "fundamentals",
+"freq": "quarterly",
+"unit": "days",
+"licence": "public-domain",
+"n": 70,
+"status": "ok",
+"first": "2009-06-27",
+"last": "2026-09-26",
+"n_alerts": 7,
+"n_meaningful": 5,
+"n_anomaly": 2,
+"n_pending": 0,
+"latest_alert": "Cash conversion changed: deteriorated +39.3 days (from 32.5 to 71.8)",
+"latest_alert_date": "2026-03-28",
+"current": {
+"regime_start": "2026-03-28",
+"regime_length": 3,
+"p_change_recent": 0.90587,
+"as_of": "2026-10-30",
+"latest_alert": "INTC:cash_conversion_cycle:2026-03-28",
+"latest_hindsight_change": {
+"date": "2026-03-28",
+"comparison": {
+"n_before": 7,
+"n_after": 3,
+"before": {
+"n": 7,
+"mean": 32.489,
+"median": 34.515,
+"sd": 9.1217,
+"min": 18.44,
+"max": 43.642
+},
+"after": {
+"n": 3,
+"mean": 69.03,
+"median": 63.499,
+"sd": 14.508,
+"min": 58.1,
+"max": 85.49
+},
+"welch_p": 0.033101,
+"mann_whitney_p": 0.016667,
+"levene_p": 0.70656,
+"change": 36.541,
+"ci": [
+10.091,
+62.991
+],
+"level": 0.9,
+"effect_size_noise_sd": 4.1565
+}
+}
+}
+},
+{
+"file": "series/INTC__inventory_days.json",
+"entity": "INTC",
+"metric": "inventory_days",
+"label": "Inventory days (DIO)",
+"family": "fundamentals",
+"freq": "quarterly",
+"unit": "days",
+"licence": "public-domain",
+"n": 70,
+"status": "ok",
+"first": "2009-06-27",
+"last": "2026-09-26",
+"n_alerts": 7,
+"n_meaningful": 1,
+"n_anomaly": 6,
+"n_pending": 0,
+"latest_alert": "Inventory days changed: improved -18.7 days (from 131.2 to 112.6)",
+"latest_alert_date": "2024-09-28",
+"current": {
+"regime_start": "2022-04-02",
+"regime_length": 19,
+"p_change_recent": 0.004097,
+"as_of": "2026-10-30",
+"latest_alert": "INTC:inventory_days:2024-09-28",
+"latest_hindsight_change": {
+"date": "2022-04-02",
+"comparison": {
+"n_before": 25,
+"n_after": 19,
+"before": {
+"n": 25,
+"mean": 97.543,
+"median": 98.999,
+"sd": 8.1755,
+"min": 80.607,
+"max": 119.41
+},
+"after": {
+"n": 19,
+"mean": 127.13,
+"median": 127.94,
+"sd": 12.579,
+"min": 97.248,
+"max": 153.41
+},
+"welch_p": 0.0,
+"mann_whitney_p": 0.0,
+"levene_p": 0.16608,
+"change": 29.588,
+"ci": [
+23.836,
+35.339
+],
+"level": 0.9,
+"effect_size_noise_sd": 3.0578
+}
+}
+}
+},
+{
+"file": "series/INTC__rpo_yoy.json",
+"entity": "INTC",
+"metric": "rpo_yoy",
+"label": "Backlog (remaining performance obligations) growth, year over year",
+"family": "orders",
+"freq": "quarterly",
+"unit": "%",
+"licence": "public-domain",
+"n": 1,
+"status": "too short (1 observations; 11 needed)",
+"first": null,
+"last": null,
+"n_alerts": 0,
+"n_meaningful": 0,
+"n_anomaly": 0,
+"n_pending": 0,
+"latest_alert": null,
+"latest_alert_date": null,
+"current": null
+},
+{
+"file": "series/INTC__realized_vol.json",
+"entity": "INTC",
+"metric": "realized_vol",
+"label": "Realised volatility (weekly, log variance)",
+"family": "market",
+"freq": "weekly",
+"unit": "log variance",
+"licence": "vendor-derived-only",
+"n": 1925,
+"status": "ok",
+"first": "1990-01-05",
+"last": "2026-11-27",
+"n_alerts": 20,
+"n_meaningful": 15,
+"n_anomaly": 5,
+"n_pending": 0,
+"latest_alert": "Volatility regime shifted: deteriorated +1.41 (from -5.79 to -4.38)",
+"latest_alert_date": "2026-02-27",
+"current": {
+"regime_start": "2026-01-02",
+"regime_length": 48,
+"p_change_recent": 0.021365,
+"as_of": "2026-11-27",
+"latest_alert": "INTC:realized_vol:2026-02-27",
+"latest_hindsight_change": {
+"date": "2026-03-06",
+"comparison": {
+"n_before": 83,
+"n_after": 39,
+"before": {
+"n": 83,
+"mean": -5.3856,
+"median": -5.4279,
+"sd": 1.1067,
+"min": -8.3983,
+"max": -2.3481
+},
+"after": {
+"n": 39,
+"mean": -4.4346,
+"median": -4.4584,
+"sd": 0.77933,
+"min": -6.0148,
+"max": -2.1387
+},
+"welch_p": 0.0,
+"mann_whitney_p": 2e-06,
+"levene_p": 0.020154,
+"change": 0.95103,
+"ci": [
+0.65742,
+1.2446
+],
+"level": 0.9,
+"effect_size_noise_sd": 1.0366
+}
+}
+}
+},
+{
+"file": "series/INTC__abnormal_volume.json",
+"entity": "INTC",
+"metric": "abnormal_volume",
+"label": "Abnormal dollar volume (log vs trailing 52-week median)",
+"family": "market",
+"freq": "weekly",
+"unit": "log",
+"licence": "vendor-derived-only",
+"n": 1900,
+"status": "ok",
+"first": "1990-07-06",
+"last": "2026-11-27",
+"n_alerts": 25,
+"n_meaningful": 17,
+"n_anomaly": 8,
+"n_pending": 0,
+"latest_alert": "Trading activity shifted: shifted +0.72 (from 0.61 to 1.33)",
+"latest_alert_date": "2026-04-10",
+"current": {
+"regime_start": "2026-01-16",
+"regime_length": 46,
+"p_change_recent": 0.28871,
+"as_of": "2026-11-27",
+"latest_alert": "INTC:abnormal_volume:2026-04-10",
+"latest_hindsight_change": {
+"date": "2025-08-15",
+"comparison": {
+"n_before": 199,
+"n_after": 68,
+"before": {
+"n": 199,
+"mean": 0.059624,
+"median": 0.043637,
+"sd": 0.33911,
+"min": -0.94096,
+"max": 0.96939
+},
+"after": {
+"n": 68,
+"mean": 0.67739,
+"median": 0.75767,
+"sd": 0.53214,
+"min": -0.66191,
+"max": 1.724
+},
+"welch_p": 0.0,
+"mann_whitney_p": 0.0,
+"levene_p": 1e-06,
+"change": 0.61777,
+"ci": [
+0.50291,
+0.73262
+],
+"level": 0.9,
+"effect_size_noise_sd": 1.8086
+}
+}
+}
+},
+{
+"file": "series/INTC__corr_benchmark.json",
+"entity": "INTC",
+"metric": "corr_benchmark",
+"label": "Correlation of INTC with SPY (weekly returns)",
+"family": "market",
+"freq": "weekly",
+"unit": "correlation",
+"licence": "vendor-derived-only",
+"n": 1765,
+"status": "ok",
+"first": "1993-02-05",
+"last": "2026-11-27",
+"n_alerts": 25,
+"n_meaningful": 13,
+"n_anomaly": 12,
+"n_pending": 0,
+"latest_alert": "Correlation structure broke: shifted +0.32 (from 0.52 to 0.84)",
+"latest_alert_date": "2025-04-04",
+"current": {
+"regime_start": "2026-11-13",
+"regime_length": 3,
+"p_change_recent": 0.39614,
+"as_of": "2026-11-27",
+"latest_alert": "INTC:corr_benchmark:2025-04-04"
+}
+},
+{
+"file": "series/INTC__beta_benchmark.json",
+"entity": "INTC",
+"metric": "beta_benchmark",
+"label": "Beta of INTC to SPY (weekly returns)",
+"family": "market",
+"freq": "weekly",
+"unit": "beta",
+"licence": "vendor-derived-only",
+"n": 1765,
+"status": "ok",
+"first": "1993-02-05",
+"last": "2026-11-27",
+"n_alerts": 19,
+"n_meaningful": 12,
+"n_anomaly": 7,
+"n_pending": 0,
+"latest_alert": "A previously stable relationship changed: shifted +nan",
+"latest_alert_date": "2024-08-16",
+"current": {
+"regime_start": "2024-08-02",
+"regime_length": 122,
+"p_change_recent": 0.041069,
+"as_of": "2026-11-27",
+"latest_alert": "INTC:beta_benchmark:2024-08-16"
+}
+},
+{
+"file": "series/NFLX__revenue_yoy.json",
+"entity": "NFLX",
+"metric": "revenue_yoy",
+"label": "Revenue growth (year over year)",
+"family": "fundamentals",
+"freq": "quarterly",
+"unit": "%",
+"licence": "public-domain",
+"n": 70,
+"status": "ok",
+"first": "2009-06-30",
+"last": "2026-09-30",
+"n_alerts": 11,
+"n_meaningful": 4,
+"n_anomaly": 7,
+"n_pending": 0,
+"latest_alert": "Revenue growth changed: deteriorated -10.7pp (from 17.2 to 6.5)",
+"latest_alert_date": "2022-03-31",
+"current": {
+"regime_start": "2023-12-31",
+"regime_length": 12,
+"p_change_recent": 0.004073,
+"as_of": "2026-10-21",
+"latest_alert": "NFLX:revenue_yoy:2022-03-31",
+"latest_hindsight_change": {
+"date": "2023-12-31",
+"comparison": {
+"n_before": 7,
+"n_after": 12,
+"before": {
+"n": 7,
+"mean": 5.7692,
+"median": 5.908,
+"sd": 3.0851,
+"min": 1.8515,
+"max": 9.8347
+},
+"after": {
+"n": 12,
+"mean": 14.972,
+"median": 15.46,
+"sd": 1.9748,
+"min": 11.849,
+"max": 17.608
+},
+"welch_p": 5.9e-05,
+"mann_whitney_p": 4e-05,
+"levene_p": 0.13275,
+"change": 9.2031,
+"ci": [
+6.681,
+11.725
+],
+"level": 0.9,
+"effect_size_noise_sd": 3.2664
+}
+}
+}
+},
+{
+"file": "series/NFLX__gross_margin.json",
+"entity": "NFLX",
+"metric": "gross_margin",
+"label": "Gross margin",
+"family": "fundamentals",
+"freq": "quarterly",
+"unit": "%",
+"licence": "public-domain",
+"n": 71,
+"status": "ok",
+"first": "2009-03-31",
+"last": "2026-09-30",
+"n_alerts": 9,
+"n_meaningful": 8,
+"n_anomaly": 1,
+"n_pending": 0,
+"latest_alert": "Gross margin changed: improved +6.4pp (from 40.5 to 46.9)",
+"latest_alert_date": "2024-03-31",
+"current": {
+"regime_start": "2024-03-31",
+"regime_length": 11,
+"p_change_recent": 0.11329,
+"as_of": "2026-10-21",
+"latest_alert": "NFLX:gross_margin:2024-03-31",
+"latest_hindsight_change": {
+"date": "2024-03-31",
+"comparison": {
+"n_before": 12,
+"n_after": 11,
+"before": {
+"n": 12,
+"mean": 40.898,
+"median": 41.71,
+"sd": 4.8327,
+"min": 31.175,
+"max": 45.995
+},
+"after": {
+"n": 11,
+"mean": 48.667,
+"median": 47.888,
+"sd": 3.1589,
+"min": 43.714,
+"max": 52.781
+},
+"welch_p": 0.000194,
+"mann_whitney_p": 0.00025,
+"levene_p": 0.54805,
+"change": 7.769,
+"ci": [
+4.7074,
+10.831
+],
+"level": 0.9,
+"effect_size_noise_sd": 2.8898
+}
+}
+}
+},
+{
+"file": "series/NFLX__operating_margin.json",
+"entity": "NFLX",
+"metric": "operating_margin",
+"label": "Operating margin",
+"family": "fundamentals",
+"freq": "quarterly",
+"unit": "%",
+"licence": "public-domain",
+"n": 71,
+"status": "ok",
+"first": "2009-03-31",
+"last": "2026-09-30",
+"n_alerts": 8,
+"n_meaningful": 8,
+"n_anomaly": 0,
+"n_pending": 0,
+"latest_alert": "Operating margin changed: improved +8.5pp (from 19.8 to 28.3)",
+"latest_alert_date": "2024-03-31",
+"current": {
+"regime_start": "2024-03-31",
+"regime_length": 11,
+"p_change_recent": 0.023489,
+"as_of": "2026-10-21",
+"latest_alert": "NFLX:operating_margin:2024-03-31",
+"latest_hindsight_change": {
+"date": "2024-03-31",
+"comparison": {
+"n_before": 21,
+"n_after": 11,
+"before": {
+"n": 21,
+"mean": 17.538,
+"median": 19.343,
+"sd": 6.5393,
+"min": 5.1535,
+"max": 27.36
+},
+"after": {
+"n": 11,
+"mean": 29.637,
+"median": 29.614,
+"sd": 4.0248,
+"min": 22.181,
+"max": 34.632
+},
+"welch_p": 0.0,
+"mann_whitney_p": 3.1e-05,
+"levene_p": 0.16331,
+"change": 12.098,
+"ci": [
+8.7033,
+15.494
+],
+"level": 0.9,
+"effect_size_noise_sd": 2.9255
+}
+}
+}
+},
+{
+"file": "series/NFLX__capex_to_revenue.json",
+"entity": "NFLX",
+"metric": "capex_to_revenue",
+"label": "Capex / revenue",
+"family": "fundamentals",
+"freq": "quarterly",
+"unit": "%",
+"licence": "public-domain",
+"n": 71,
+"status": "ok",
+"first": "2009-03-31",
+"last": "2026-09-30",
+"n_alerts": 6,
+"n_meaningful": 0,
+"n_anomaly": 6,
+"n_pending": 0,
+"latest_alert": "Capital intensity changed: shifted +0.4pp (from 1.4 to 1.9)",
+"latest_alert_date": "2025-12-31",
+"current": {
+"regime_start": "2025-12-31",
+"regime_length": 4,
+"p_change_recent": 0.33787,
+"as_of": "2026-10-21",
+"latest_alert": "NFLX:capex_to_revenue:2025-12-31",
+"latest_hindsight_change": {
+"date": "2010-03-31",
+"comparison": {
+"n_before": 1,
+"n_after": 67,
+"before": {
+"n": 1,
+"mean": 5.0463,
+"median": 5.0463,
+"sd": null,
+"min": 5.0463,
+"max": 5.0463
+},
+"after": {
+"n": 67,
+"mean": 1.3827,
+"median": 1.295,
+"sd": 0.54157,
+"min": 0.40982,
+"max": 2.4641
+},
+"change": -3.6636,
+"ci": [
+-4.542,
+-2.7853
+],
+"level": 0.9,
+"effect_size_noise_sd": -6.912
+}
+}
+}
+},
+{
+"file": "series/NFLX__cfo_to_revenue.json",
+"entity": "NFLX",
+"metric": "cfo_to_revenue",
+"label": "Operating cash flow / revenue (cash conversion of sales)",
+"family": "fundamentals",
+"freq": "quarterly",
+"unit": "%",
+"licence": "public-domain",
+"n": 71,
+"status": "ok",
+"first": "2009-03-31",
+"last": "2026-09-30",
+"n_alerts": 6,
+"n_meaningful": 6,
+"n_anomaly": 0,
+"n_pending": 0,
+"latest_alert": "Cash conversion changed: improved +7.5pp (from 21.0 to 28.5)",
+"latest_alert_date": "2026-03-31",
+"current": {
+"regime_start": "2023-03-31",
+"regime_length": 15,
+"p_change_recent": 0.22366,
+"as_of": "2026-10-21",
+"latest_alert": "NFLX:cfo_to_revenue:2026-03-31",
+"latest_hindsight_change": {
+"date": "2023-03-31",
+"comparison": {
+"n_before": 12,
+"n_after": 15,
+"before": {
+"n": 12,
+"mean": 5.8794,
+"median": 5.0796,
+"sd": 7.6855,
+"min": -5.231,
+"max": 19.637
+},
+"after": {
+"n": 15,
+"mean": 22.28,
+"median": 23.325,
+"sd": 7.3009,
+"min": 13.504,
+"max": 43.186
+},
+"welch_p": 1e-05,
+"mann_whitney_p": 8.6e-05,
+"levene_p": 0.55961,
+"change": 16.401,
+"ci": [
+11.173,
+21.629
+],
+"level": 0.9,
+"effect_size_noise_sd": 2.778
+}
+}
+}
+},
+{
+"file": "series/NFLX__realized_vol.json",
+"entity": "NFLX",
+"metric": "realized_vol",
+"label": "Realised volatility (weekly, log variance)",
+"family": "market",
+"freq": "weekly",
+"unit": "log variance",
+"licence": "vendor-derived-only",
+"n": 1279,
+"status": "ok",
+"first": "2002-05-31",
+"last": "2026-11-27",
+"n_alerts": 12,
+"n_meaningful": 9,
+"n_anomaly": 3,
+"n_pending": 0,
+"latest_alert": "Volatility regime shifted: deteriorated +0.30 (from -6.17 to -5.87)",
+"latest_alert_date": "2025-02-07",
+"current": {
+"regime_start": "2023-01-27",
+"regime_length": 201,
+"p_change_recent": 0.075938,
+"as_of": "2026-11-27",
+"latest_alert": "NFLX:realized_vol:2025-02-07",
+"latest_hindsight_change": {
+"date": "2023-01-27",
+"comparison": {
+"n_before": 53,
+"n_after": 201,
+"before": {
+"n": 53,
+"mean": -5.2133,
+"median": -5.152,
+"sd": 0.99389,
+"min": -6.8577,
+"max": -1.6626
+},
+"after": {
+"n": 201,
+"mean": -6.5876,
+"median": -6.613,
+"sd": 0.96747,
+"min": -10.105,
+"max": -3.7585
+},
+"welch_p": 0.0,
+"mann_whitney_p": 0.0,
+"levene_p": 0.89664,
+"change": -1.3743,
+"ci": [
+-1.6299,
+-1.1187
+],
+"level": 0.9,
+"effect_size_noise_sd": -1.3159
+}
+}
+}
+},
+{
+"file": "series/NFLX__abnormal_volume.json",
+"entity": "NFLX",
+"metric": "abnormal_volume",
+"label": "Abnormal dollar volume (log vs trailing 52-week median)",
+"family": "market",
+"freq": "weekly",
+"unit": "log",
+"licence": "vendor-derived-only",
+"n": 1254,
+"status": "ok",
+"first": "2002-11-22",
+"last": "2026-11-27",
+"n_alerts": 12,
+"n_meaningful": 10,
+"n_anomaly": 2,
+"n_pending": 0,
+"latest_alert": "Trading activity shifted: shifted +0.65 (from 0.07 to 0.72)",
+"latest_alert_date": "2025-01-17",
+"current": {
+"regime_start": "2022-04-29",
+"regime_length": 240,
+"p_change_recent": 0.038412,
+"as_of": "2026-11-27",
+"latest_alert": "NFLX:abnormal_volume:2025-01-17",
+"latest_hindsight_change": {
+"date": "2026-05-01",
+"comparison": {
+"n_before": 49,
+"n_after": 31,
+"before": {
+"n": 49,
+"mean": 0.10257,
+"median": 0.12503,
+"sd": 0.33746,
+"min": -0.74637,
+"max": 0.92447
+},
+"after": {
+"n": 31,
+"mean": -0.26027,
+"median": -0.26437,
+"sd": 0.23408,
+"min": -0.86132,
+"max": 0.20886
+},
+"welch_p": 0.0,
+"mann_whitney_p": 1e-06,
+"levene_p": 0.10362,
+"change": -0.36284,
+"ci": [
+-0.4714,
+-0.25427
+],
+"level": 0.9,
+"effect_size_noise_sd": -0.84987
+}
+}
+}
+},
+{
+"file": "series/NFLX__corr_benchmark.json",
+"entity": "NFLX",
+"metric": "corr_benchmark",
+"label": "Correlation of NFLX with SPY (weekly returns)",
+"family": "market",
+"freq": "weekly",
+"unit": "correlation",
+"licence": "vendor-derived-only",
+"n": 1279,
+"status": "ok",
+"first": "2002-05-31",
+"last": "2026-11-27",
+"n_alerts": 24,
+"n_meaningful": 14,
+"n_anomaly": 9,
+"n_pending": 1,
+"latest_alert": "Correlation structure broke: shifted +nan",
+"latest_alert_date": "2026-11-20",
+"current": {
+"regime_start": "2026-11-20",
+"regime_length": 2,
+"p_change_recent": 0.97869,
+"as_of": "2026-11-27",
+"latest_alert": "NFLX:corr_benchmark:2026-11-20"
+}
+},
+{
+"file": "series/NFLX__beta_benchmark.json",
+"entity": "NFLX",
+"metric": "beta_benchmark",
+"label": "Beta of NFLX to SPY (weekly returns)",
+"family": "market",
+"freq": "weekly",
+"unit": "beta",
+"licence": "vendor-derived-only",
+"n": 1279,
+"status": "ok",
+"first": "2002-05-31",
+"last": "2026-11-27",
+"n_alerts": 15,
+"n_meaningful": 15,
+"n_anomaly": 0,
+"n_pending": 0,
+"latest_alert": "A previously stable relationship changed: shifted -2.47 (from 1.32 to -1.16)",
+"latest_alert_date": "2025-10-03",
+"current": {
+"regime_start": "2025-07-04",
+"regime_length": 74,
+"p_change_recent": 0.026269,
+"as_of": "2026-11-27",
+"latest_alert": "NFLX:beta_benchmark:2025-10-03"
+}
+},
+{
+"file": "series/CELH__revenue_yoy.json",
+"entity": "CELH",
+"metric": "revenue_yoy",
+"label": "Revenue growth (year over year)",
+"family": "fundamentals",
+"freq": "quarterly",
+"unit": "%",
+"licence": "public-domain",
+"n": 41,
+"status": "ok",
+"first": "2016-09-30",
+"last": "2026-09-30",
+"n_alerts": 7,
+"n_meaningful": 7,
+"n_anomaly": 0,
+"n_pending": 0,
+"latest_alert": "Revenue growth changed: improved +142.2pp (from -14.2 to 127.9)",
+"latest_alert_date": "2025-06-30",
+"current": {
+"regime_start": "2026-06-30",
+"regime_length": 2,
+"p_change_recent": 0.93879,
+"as_of": "2026-11-05",
+"latest_alert": "CELH:revenue_yoy:2025-06-30",
+"latest_hindsight_change": {
+"date": "2026-06-30",
+"comparison": {
+"n_before": 4,
+"n_after": 2,
+"before": {
+"n": 4,
+"mean": 127.92,
+"median": 127.45,
+"sd": 37.264,
+"min": 83.906,
+"max": 172.85
+},
+"after": {
+"n": 2,
+"mean": 13.742,
+"median": 13.742,
+"sd": 4.3846,
+"min": 10.641,
+"max": 16.842
+},
+"change": -114.18,
+"ci": [
+-149.55,
+-78.804
+],
+"level": 0.9,
+"effect_size_noise_sd": -4.5982
+}
+}
+}
+},
+{
+"file": "series/CELH__gross_margin.json",
+"entity": "CELH",
+"metric": "gross_margin",
+"label": "Gross margin",
+"family": "fundamentals",
+"freq": "quarterly",
+"unit": "%",
+"licence": "public-domain",
+"n": 45,
+"status": "ok",
+"first": "2015-09-30",
+"last": "2026-09-30",
+"n_alerts": 3,
+"n_meaningful": 3,
+"n_anomaly": 0,
+"n_pending": 0,
+"latest_alert": "Gross margin changed: improved +8.4pp (from 41.2 to 49.6)",
+"latest_alert_date": "2023-06-30",
+"current": {
+"regime_start": "2023-06-30",
+"regime_length": 14,
+"p_change_recent": 0.2598,
+"as_of": "2026-11-05",
+"latest_alert": "CELH:gross_margin:2023-06-30",
+"latest_hindsight_change": {
+"date": "2023-06-30",
+"comparison": {
+"n_before": 31,
+"n_after": 14,
+"before": {
+"n": 31,
+"mean": 42.132,
+"median": 41.783,
+"sd": 2.6119,
+"min": 37.087,
+"max": 48.858
+},
+"after": {
+"n": 14,
+"mean": 49.448,
+"median": 49.481,
+"sd": 2.0938,
+"min": 45.994,
+"max": 52.349
+},
+"welch_p": 0.0,
+"mann_whitney_p": 0.0,
+"levene_p": 0.76071,
+"change": 7.3162,
+"ci": [
+6.023,
+8.6094
+],
+"level": 0.9,
+"effect_size_noise_sd": 3.0002
+}
+}
+}
+},
+{
+"file": "series/CELH__operating_margin.json",
+"entity": "CELH",
+"metric": "operating_margin",
+"label": "Operating margin",
+"family": "fundamentals",
+"freq": "quarterly",
+"unit": "%",
+"licence": "public-domain",
+"n": 45,
+"status": "ok",
+"first": "2015-09-30",
+"last": "2026-09-30",
+"n_alerts": 5,
+"n_meaningful": 5,
+"n_anomaly": 0,
+"n_pending": 0,
+"latest_alert": "Operating margin changed: deteriorated -24.4pp (from 21.1 to -3.4)",
+"latest_alert_date": "2024-09-30",
+"current": {
+"regime_start": "2022-12-31",
+"regime_length": 16,
+"p_change_recent": 0.051706,
+"as_of": "2026-11-05",
+"latest_alert": "CELH:operating_margin:2024-09-30",
+"latest_hindsight_change": {
+"date": "2022-12-31",
+"comparison": {
+"n_before": 1,
+"n_after": 16,
+"before": {
+"n": 1,
+"mean": -78.413,
+"median": -78.413,
+"sd": null,
+"min": -78.413,
+"max": -78.413
+},
+"after": {
+"n": 16,
+"mean": 11.011,
+"median": 17.122,
+"sd": 13.48,
+"min": -18.4,
+"max": 25.392
+},
+"change": 89.423,
+"ci": [
+68.861,
+109.99
+],
+"level": 0.9,
+"effect_size_noise_sd": 7.3733
+}
+}
+}
+},
+{
+"file": "series/CELH__capex_to_revenue.json",
+"entity": "CELH",
+"metric": "capex_to_revenue",
+"label": "Capex / revenue",
+"family": "fundamentals",
+"freq": "quarterly",
+"unit": "%",
+"licence": "public-domain",
+"n": 42,
+"status": "ok",
+"first": "2015-12-31",
+"last": "2026-09-30",
+"n_alerts": 4,
+"n_meaningful": 0,
+"n_anomaly": 4,
+"n_pending": 0,
+"latest_alert": "Capital intensity changed: shifted +1.0pp (from 0.7 to 1.8)",
+"latest_alert_date": "2022-12-31",
+"current": {
+"regime_start": "2021-03-31",
+"regime_length": 23,
+"p_change_recent": 0.00335,
+"as_of": "2026-11-05",
+"latest_alert": "CELH:capex_to_revenue:2022-12-31",
+"latest_hindsight_change": {
+"date": "2022-12-31",
+"comparison": {
+"n_before": 10,
+"n_after": 16,
+"before": {
+"n": 10,
+"mean": 0.77775,
+"median": 0.70904,
+"sd": 0.36382,
+"min": 0.27388,
+"max": 1.3947
+},
+"after": {
+"n": 16,
+"mean": 1.6838,
+"median": 1.4932,
+"sd": 0.61448,
+"min": 0.86674,
+"max": 3.0955
+},
+"welch_p": 8.5e-05,
+"mann_whitney_p": 0.000249,
+"levene_p": 0.29032,
+"change": 0.90608,
+"ci": [
+0.55426,
+1.2579
+],
+"level": 0.9,
+"effect_size_noise_sd": 2.154
+}
+}
+}
+},
+{
+"file": "series/CELH__cfo_to_revenue.json",
+"entity": "CELH",
+"metric": "cfo_to_revenue",
+"label": "Operating cash flow / revenue (cash conversion of sales)",
+"family": "fundamentals",
+"freq": "quarterly",
+"unit": "%",
+"licence": "public-domain",
+"n": 44,
+"status": "ok",
+"first": "2015-12-31",
+"last": "2026-09-30",
+"n_alerts": 4,
+"n_meaningful": 4,
+"n_anomaly": 0,
+"n_pending": 0,
+"latest_alert": "Cash conversion changed: deteriorated -32.9pp (from 6.5 to -26.4)",
+"latest_alert_date": "2021-03-31",
+"current": {
+"regime_start": "2023-06-30",
+"regime_length": 14,
+"p_change_recent": 0.077126,
+"as_of": "2026-11-05",
+"latest_alert": "CELH:cfo_to_revenue:2021-03-31",
+"latest_hindsight_change": {
+"date": "2023-06-30",
+"comparison": {
+"n_before": 30,
+"n_after": 14,
+"before": {
+"n": 30,
+"mean": -11.871,
+"median": -13.949,
+"sd": 32.153,
+"min": -108.07,
+"max": 68.357
+},
+"after": {
+"n": 14,
+"mean": 17.135,
+"median": 18.142,
+"sd": 16.166,
+"min": -16.551,
+"max": 45.759
+},
+"welch_p": 0.00027,
+"mann_whitney_p": 0.000583,
+"levene_p": 0.076091,
+"change": 29.006,
+"ci": [
+16.098,
+41.914
+],
+"level": 0.9,
+"effect_size_noise_sd": 1.0411
+}
+}
+}
+},
+{
+"file": "series/CELH__cash_conversion_cycle.json",
+"entity": "CELH",
+"metric": "cash_conversion_cycle",
+"label": "Cash conversion cycle (DSO + DIO - DPO)",
+"family": "fundamentals",
+"freq": "quarterly",
+"unit": "days",
+"licence": "public-domain",
+"n": 39,
+"status": "ok",
+"first": "2015-12-31",
+"last": "2026-09-30",
+"n_alerts": 5,
+"n_meaningful": 5,
+"n_anomaly": 0,
+"n_pending": 0,
+"latest_alert": "Cash conversion changed: improved -37.0 days (from 137.7 to 100.7)",
+"latest_alert_date": "2025-06-30",
+"current": {
+"regime_start": "2024-12-31",
+"regime_length": 8,
+"p_change_recent": 0.092646,
+"as_of": "2026-11-05",
+"latest_alert": "CELH:cash_conversion_cycle:2025-06-30",
+"latest_hindsight_change": {
+"date": "2024-12-31",
+"comparison": {
+"n_before": 12,
+"n_after": 8,
+"before": {
+"n": 12,
+"mean": 167.28,
+"median": 161.69,
+"sd": 36.69,
+"min": 122.39,
+"max": 262.55
+},
+"after": {
+"n": 8,
+"mean": 118.8,
+"median": 119.14,
+"sd": 16.892,
+"min": 88.062,
+"max": 144.71
+},
+"welch_p": 0.001007,
+"mann_whitney_p": 0.000476,
+"levene_p": 0.25994,
+"change": -48.472,
+"ci": [
+-71.509,
+-25.436
+],
+"level": 0.9,
+"effect_size_noise_sd": -1.8367
+}
+}
+}
+},
+{
+"file": "series/CELH__inventory_days.json",
+"entity": "CELH",
+"metric": "inventory_days",
+"label": "Inventory days (DIO)",
+"family": "fundamentals",
+"freq": "quarterly",
+"unit": "days",
+"licence": "public-domain",
+"n": 42,
+"status": "ok",
+"first": "2015-12-31",
+"last": "2026-09-30",
+"n_alerts": 5,
+"n_meaningful": 5,
+"n_anomaly": 0,
+"n_pending": 0,
+"latest_alert": "Inventory days changed: improved -30.1 days (from 100.9 to 70.8)",
+"latest_alert_date": "2024-12-31",
+"current": {
+"regime_start": "2024-12-31",
+"regime_length": 8,
+"p_change_recent": 0.070164,
+"as_of": "2026-11-05",
+"latest_alert": "CELH:inventory_days:2024-12-31",
+"latest_hindsight_change": {
+"date": "2024-12-31",
+"comparison": {
+"n_before": 7,
+"n_after": 8,
+"before": {
+"n": 7,
+"mean": 100.85,
+"median": 95.874,
+"sd": 15.969,
+"min": 83.179,
+"max": 126.65
+},
+"after": {
+"n": 8,
+"mean": 76.05,
+"median": 78.41,
+"sd": 8.1816,
+"min": 58.409,
+"max": 83.785
+},
+"welch_p": 0.005193,
+"mann_whitney_p": 0.000622,
+"levene_p": 0.19601,
+"change": -24.804,
+"ci": [
+-37.809,
+-11.798
+],
+"level": 0.9,
+"effect_size_noise_sd": -1.0156
+}
+}
+}
+},
+{
+"file": "series/CELH__realized_vol.json",
+"entity": "CELH",
+"metric": "realized_vol",
+"label": "Realised volatility (weekly, log variance)",
+"family": "market",
+"freq": "weekly",
+"unit": "log variance",
+"licence": "vendor-derived-only",
+"n": 1036,
+"status": "ok",
+"first": "2007-01-26",
+"last": "2026-11-27",
+"n_alerts": 14,
+"n_meaningful": 10,
+"n_anomaly": 4,
+"n_pending": 0,
+"latest_alert": "Volatility regime shifted: improved -1.35 (from -4.89 to -6.24)",
+"latest_alert_date": "2023-03-31",
+"current": {
+"regime_start": "2022-12-23",
+"regime_length": 206,
+"p_change_recent": 0.007216,
+"as_of": "2026-11-27",
+"latest_alert": "CELH:realized_vol:2023-03-31",
+"latest_hindsight_change": {
+"date": "2022-12-23",
+"comparison": {
+"n_before": 147,
+"n_after": 206,
+"before": {
+"n": 147,
+"mean": -4.6354,
+"median": -4.6586,
+"sd": 0.89015,
+"min": -7.1982,
+"max": -1.0993
+},
+"after": {
+"n": 206,
+"mean": -5.5024,
+"median": -5.4312,
+"sd": 1.0175,
+"min": -8.3185,
+"max": -2.3059
+},
+"welch_p": 0.0,
+"mann_whitney_p": 0.0,
+"levene_p": 0.17084,
+"change": -0.86698,
+"ci": [
+-1.0359,
+-0.69803
+],
+"level": 0.9,
+"effect_size_noise_sd": -0.45844
+}
+}
+}
+},
+{
+"file": "series/CELH__abnormal_volume.json",
+"entity": "CELH",
+"metric": "abnormal_volume",
+"label": "Abnormal dollar volume (log vs trailing 52-week median)",
+"family": "market",
+"freq": "weekly",
+"unit": "log",
+"licence": "vendor-derived-only",
+"n": 1010,
+"status": "ok",
+"first": "2007-07-27",
+"last": "2026-11-27",
+"n_alerts": 12,
+"n_meaningful": 11,
+"n_anomaly": 1,
+"n_pending": 0,
+"latest_alert": "Trading activity shifted: shifted -0.79 (from 0.51 to -0.27)",
+"latest_alert_date": "2021-11-26",
+"current": {
+"regime_start": "2024-06-21",
+"regime_length": 128,
+"p_change_recent": 0.17095,
+"as_of": "2026-11-27",
+"latest_alert": "CELH:abnormal_volume:2021-11-26",
+"latest_hindsight_change": {
+"date": "2024-07-05",
+"comparison": {
+"n_before": 61,
+"n_after": 126,
+"before": {
+"n": 61,
+"mean": 0.53548,
+"median": 0.43639,
+"sd": 0.40011,
+"min": -0.18657,
+"max": 1.7434
+},
+"after": {
+"n": 126,
+"mean": -0.028885,
+"median": -0.075077,
+"sd": 0.37106,
+"min": -0.84869,
+"max": 1.0804
+},
+"welch_p": 0.0,
+"mann_whitney_p": 0.0,
+"levene_p": 0.98626,
+"change": -0.56437,
+"ci": [
+-0.66622,
+-0.46251
+],
+"level": 0.9,
+"effect_size_noise_sd": -0.95066
+}
+}
+}
+},
+{
+"file": "series/CELH__corr_benchmark.json",
+"entity": "CELH",
+"metric": "corr_benchmark",
+"label": "Correlation of CELH with SPY (weekly returns)",
+"family": "market",
+"freq": "weekly",
+"unit": "correlation",
+"licence": "vendor-derived-only",
+"n": 1035,
+"status": "ok",
+"first": "2007-02-02",
+"last": "2026-11-27",
+"n_alerts": 21,
+"n_meaningful": 17,
+"n_anomaly": 3,
+"n_pending": 1,
+"latest_alert": "Correlation structure broke: shifted +0.23 (from 0.44 to 0.67)",
+"latest_alert_date": "2026-11-06",
+"current": {
+"regime_start": "2026-11-06",
+"regime_length": 4,
+"p_change_recent": 0.95923,
+"as_of": "2026-11-27",
+"latest_alert": "CELH:corr_benchmark:2026-11-06"
+}
+},
+{
+"file": "series/CELH__beta_benchmark.json",
+"entity": "CELH",
+"metric": "beta_benchmark",
+"label": "Beta of CELH to SPY (weekly returns)",
+"family": "market",
+"freq": "weekly",
+"unit": "beta",
+"licence": "vendor-derived-only",
+"n": 1035,
+"status": "ok",
+"first": "2007-02-02",
+"last": "2026-11-27",
+"n_alerts": 14,
+"n_meaningful": 13,
+"n_anomaly": 1,
+"n_pending": 0,
+"latest_alert": "A previously stable relationship changed: shifted +5.00 (from 0.23 to 5.23)",
+"latest_alert_date": "2025-11-07",
+"current": {
+"regime_start": "2025-04-11",
+"regime_length": 86,
+"p_change_recent": 0.042871,
+"as_of": "2026-11-27",
+"latest_alert": "CELH:beta_benchmark:2025-11-07"
+}
+},
+{
+"file": "series/AXON__revenue_yoy.json",
+"entity": "AXON",
+"metric": "revenue_yoy",
+"label": "Revenue growth (year over year)",
+"family": "fundamentals",
+"freq": "quarterly",
+"unit": "%",
+"licence": "public-domain",
+"n": 58,
+"status": "ok",
+"first": "2012-06-30",
+"last": "2026-09-30",
+"n_alerts": 4,
+"n_meaningful": 4,
+"n_anomaly": 0,
+"n_pending": 0,
+"latest_alert": "Revenue growth changed: improved +14.8pp (from 32.3 to 47.1)",
+"latest_alert_date": "2021-06-30",
+"current": {
+"regime_start": "2023-03-31",
+"regime_length": 15,
+"p_change_recent": 0.023155,
+"as_of": "2026-11-06",
+"latest_alert": "AXON:revenue_yoy:2021-06-30",
+"latest_hindsight_change": {
+"date": "2023-03-31",
+"comparison": {
+"n_before": 43,
+"n_after": 15,
+"before": {
+"n": 43,
+"mean": 27.371,
+"median": 25.657,
+"sd": 12.316,
+"min": -3.7862,
+"max": 54.889
+},
+"after": {
+"n": 15,
+"mean": 32.697,
+"median": 32.848,
+"sd": 2.6793,
+"min": 27.85,
+"max": 38.526
+},
+"welch_p": 0.010377,
+"mann_whitney_p": 0.00773,
+"levene_p": 0.002426,
+"change": 5.3259,
+"ci": [
+1.8005,
+8.8513
+],
+"level": 0.9,
+"effect_size_noise_sd": 0.49983
+}
+}
+}
+},
+{
+"file": "series/AXON__gross_margin.json",
+"entity": "AXON",
+"metric": "gross_margin",
+"label": "Gross margin",
+"family": "fundamentals",
+"freq": "quarterly",
+"unit": "%",
+"licence": "public-domain",
+"n": 62,
+"status": "ok",
+"first": "2011-06-30",
+"last": "2026-09-30",
+"n_alerts": 4,
+"n_meaningful": 4,
+"n_anomaly": 0,
+"n_pending": 0,
+"latest_alert": "Gross margin changed: deteriorated -2.3pp (from 60.7 to 58.3)",
+"latest_alert_date": "2024-03-31",
+"current": {
+"regime_start": "2024-03-31",
+"regime_length": 11,
+"p_change_recent": 0.25163,
+"as_of": "2026-11-06",
+"latest_alert": "AXON:gross_margin:2024-03-31",
+"latest_hindsight_change": {
+"date": "2024-03-31",
+"comparison": {
+"n_before": 13,
+"n_after": 11,
+"before": {
+"n": 13,
+"mean": 61.711,
+"median": 61.964,
+"sd": 1.0235,
+"min": 59.497,
+"max": 63.252
+},
+"after": {
+"n": 11,
+"mean": 59.348,
+"median": 60.136,
+"sd": 1.5991,
+"min": 56.441,
+"max": 60.768
+},
+"welch_p": 0.00061,
+"mann_whitney_p": 0.000262,
+"levene_p": 0.45162,
+"change": -2.3621,
+"ci": [
+-3.3762,
+-1.3481
+],
+"level": 0.9,
+"effect_size_noise_sd": -0.92049
+}
+}
+}
+},
+{
+"file": "series/AXON__operating_margin.json",
+"entity": "AXON",
+"metric": "operating_margin",
+"label": "Operating margin",
+"family": "fundamentals",
+"freq": "quarterly",
+"unit": "%",
+"licence": "public-domain",
+"n": 62,
+"status": "ok",
+"first": "2011-06-30",
+"last": "2026-09-30",
+"n_alerts": 6,
+"n_meaningful": 5,
+"n_anomaly": 1,
+"n_pending": 0,
+"latest_alert": "Operating margin changed: deteriorated -9.8pp (from 7.7 to -2.1)",
+"latest_alert_date": "2024-12-31",
+"current": {
+"regime_start": "2024-12-31",
+"regime_length": 8,
+"p_change_recent": 0.13276,
+"as_of": "2026-11-06",
+"latest_alert": "AXON:operating_margin:2024-12-31",
+"latest_hindsight_change": {
+"date": "2024-12-31",
+"comparison": {
+"n_before": 11,
+"n_after": 8,
+"before": {
+"n": 11,
+"mean": 7.6823,
+"median": 6.7058,
+"sd": 3.0367,
+"min": 3.5335,
+"max": 13.325
+},
+"after": {
+"n": 8,
+"mean": 0.31062,
+"median": -0.22728,
+"sd": 3.9616,
+"min": -6.2905,
+"max": 5.1723
+},
+"welch_p": 0.000758,
+"mann_whitney_p": 0.000794,
+"levene_p": 0.52315,
+"change": -7.3717,
+"ci": [
+-10.542,
+-4.2014
+],
+"level": 0.9,
+"effect_size_noise_sd": -1.0203
+}
+}
+}
+},
+{
+"file": "series/AXON__capex_to_revenue.json",
+"entity": "AXON",
+"metric": "capex_to_revenue",
+"label": "Capex / revenue",
+"family": "fundamentals",
+"freq": "quarterly",
+"unit": "%",
+"licence": "public-domain",
+"n": 62,
+"status": "ok",
+"first": "2011-06-30",
+"last": "2026-09-30",
+"n_alerts": 8,
+"n_meaningful": 4,
+"n_anomaly": 4,
+"n_pending": 0,
+"latest_alert": "Capital intensity changed: shifted -1.4pp (from 4.0 to 2.6)",
+"latest_alert_date": "2026-03-31",
+"current": {
+"regime_start": "2020-12-31",
+"regime_length": 24,
+"p_change_recent": 0.02271,
+"as_of": "2026-11-06",
+"latest_alert": "AXON:capex_to_revenue:2026-03-31",
+"latest_hindsight_change": {
+"date": "2020-12-31",
+"comparison": {
+"n_before": 1,
+"n_after": 24,
+"before": {
+"n": 1,
+"mean": 35.131,
+"median": 35.131,
+"sd": null,
+"min": 35.131,
+"max": 35.131
+},
+"after": {
+"n": 24,
+"mean": 4.3151,
+"median": 4.183,
+"sd": 1.4472,
+"min": 2.2452,
+"max": 7.7578
+},
+"change": -30.816,
+"ci": [
+-32.707,
+-28.924
+],
+"level": 0.9,
+"effect_size_noise_sd": -27.343
+}
+}
+}
+},
+{
+"file": "series/AXON__cfo_to_revenue.json",
+"entity": "AXON",
+"metric": "cfo_to_revenue",
+"label": "Operating cash flow / revenue (cash conversion of sales)",
+"family": "fundamentals",
+"freq": "quarterly",
+"unit": "%",
+"licence": "public-domain",
+"n": 62,
+"status": "ok",
+"first": "2011-06-30",
+"last": "2026-09-30",
+"n_alerts": 3,
+"n_meaningful": 3,
+"n_anomaly": 0,
+"n_pending": 0,
+"latest_alert": "Cash conversion changed: improved +25.1pp (from -3.3 to 21.8)",
+"latest_alert_date": "2017-12-31",
+"current": {
+"regime_start": "2011-06-30",
+"regime_length": 62,
+"p_change_recent": 0.28217,
+"as_of": "2026-11-06",
+"latest_alert": "AXON:cfo_to_revenue:2017-12-31"
+}
+},
+{
+"file": "series/AXON__cash_conversion_cycle.json",
+"entity": "AXON",
+"metric": "cash_conversion_cycle",
+"label": "Cash conversion cycle (DSO + DIO - DPO)",
+"family": "fundamentals",
+"freq": "quarterly",
+"unit": "days",
+"licence": "public-domain",
+"n": 62,
+"status": "ok",
+"first": "2011-06-30",
+"last": "2026-09-30",
+"n_alerts": 5,
+"n_meaningful": 4,
+"n_anomaly": 1,
+"n_pending": 0,
+"latest_alert": "Cash conversion changed: improved -28.7 days (from 190.5 to 161.7)",
+"latest_alert_date": "2024-06-30",
+"current": {
+"regime_start": "2024-06-30",
+"regime_length": 10,
+"p_change_recent": 0.071555,
+"as_of": "2026-11-06",
+"latest_alert": "AXON:cash_conversion_cycle:2024-06-30",
+"latest_hindsight_change": {
+"date": "2024-06-30",
+"comparison": {
+"n_before": 16,
+"n_after": 10,
+"before": {
+"n": 16,
+"mean": 190.46,
+"median": 192.55,
+"sd": 16.563,
+"min": 164.62,
+"max": 220.91
+},
+"after": {
+"n": 10,
+"mean": 152.93,
+"median": 153.7,
+"sd": 12.097,
+"min": 132.41,
+"max": 171.41
+},
+"welch_p": 1e-06,
+"mann_whitney_p": 5.5e-05,
+"levene_p": 0.24676,
+"change": -37.534,
+"ci": [
+-47.868,
+-27.2
+],
+"level": 0.9,
+"effect_size_noise_sd": -2.6979
+}
+}
+}
+},
+{
+"file": "series/AXON__inventory_days.json",
+"entity": "AXON",
+"metric": "inventory_days",
+"label": "Inventory days (DIO)",
+"family": "fundamentals",
+"freq": "quarterly",
+"unit": "days",
+"licence": "public-domain",
+"n": 62,
+"status": "ok",
+"first": "2011-06-30",
+"last": "2026-09-30",
+"n_alerts": 9,
+"n_meaningful": 9,
+"n_anomaly": 0,
+"n_pending": 0,
+"latest_alert": "Inventory days changed: improved -21.2 days (from 143.4 to 122.2)",
+"latest_alert_date": "2024-03-31",
+"current": {
+"regime_start": "2024-03-31",
+"regime_length": 11,
+"p_change_recent": 0.29336,
+"as_of": "2026-11-06",
+"latest_alert": "AXON:inventory_days:2024-03-31",
+"latest_hindsight_change": {
+"date": "2024-03-31",
+"comparison": {
+"n_before": 6,
+"n_after": 11,
+"before": {
+"n": 6,
+"mean": 146.34,
+"median": 145.17,
+"sd": 8.5796,
+"min": 134.35,
+"max": 159.52
+},
+"after": {
+"n": 11,
+"mean": 113.82,
+"median": 111.26,
+"sd": 12.311,
+"min": 93.75,
+"max": 135.4
+},
+"welch_p": 1.8e-05,
+"mann_whitney_p": 0.000323,
+"levene_p": 0.27809,
+"change": -32.522,
+"ci": [
+-42.806,
+-22.238
+],
+"level": 0.9,
+"effect_size_noise_sd": -2.9092
+}
+}
+}
+},
+{
+"file": "series/AXON__rpo_yoy.json",
+"entity": "AXON",
+"metric": "rpo_yoy",
+"label": "Backlog (remaining performance obligations) growth, year over year",
+"family": "orders",
+"freq": "quarterly",
+"unit": "%",
+"licence": "public-domain",
+"n": 12,
+"status": "ok",
+"first": "2021-03-31",
+"last": "2024-09-30",
+"n_alerts": 1,
+"n_meaningful": 0,
+"n_anomaly": 1,
+"n_pending": 0,
+"latest_alert": "Order growth changed: deteriorated -12.6pp (from 56.7 to 44.1)",
+"latest_alert_date": "2024-03-31",
+"current": {
+"regime_start": "2024-03-31",
+"regime_length": 3,
+"p_change_recent": 0.87101,
+"as_of": "2024-11-08",
+"latest_alert": "AXON:rpo_yoy:2024-03-31",
+"latest_hindsight_change": {
+"date": "2024-03-31",
+"comparison": {
+"n_before": 8,
+"n_after": 3,
+"before": {
+"n": 8,
+"mean": 58.626,
+"median": 57.217,
+"sd": 4.5791,
+"min": 52.239,
+"max": 65.922
+},
+"after": {
+"n": 3,
+"mean": 40.3,
+"median": 42.308,
+"sd": 6.7647,
+"min": 32.759,
+"max": 45.833
+},
+"welch_p": 0.027526,
+"mann_whitney_p": 0.012121,
+"levene_p": 0.76045,
+"change": -18.326,
+"ci": [
+-30.671,
+-5.9811
+],
+"level": 0.9,
+"effect_size_noise_sd": -3.9374
+}
+}
+}
+},
+{
+"file": "series/AXON__realized_vol.json",
+"entity": "AXON",
+"metric": "realized_vol",
+"label": "Realised volatility (weekly, log variance)",
+"family": "market",
+"freq": "weekly",
+"unit": "log variance",
+"licence": "vendor-derived-only",
+"n": 1327,
+"status": "ok",
+"first": "2001-06-22",
+"last": "2026-11-27",
+"n_alerts": 15,
+"n_meaningful": 12,
+"n_anomaly": 3,
+"n_pending": 0,
+"latest_alert": "Volatility regime shifted: deteriorated +1.79 (from -6.38 to -4.59)",
+"latest_alert_date": "2025-02-21",
+"current": {
+"regime_start": "2024-11-08",
+"regime_length": 108,
+"p_change_recent": 0.051937,
+"as_of": "2026-11-27",
+"latest_alert": "AXON:realized_vol:2025-02-21",
+"latest_hindsight_change": {
+"date": "2024-11-08",
+"comparison": {
+"n_before": 102,
+"n_after": 108,
+"before": {
+"n": 102,
+"mean": -6.8665,
+"median": -6.8884,
+"sd": 1.1521,
+"min": -10.148,
+"max": -3.4163
+},
+"after": {
+"n": 108,
+"mean": -5.6838,
+"median": -5.7117,
+"sd": 1.2712,
+"min": -8.5003,
+"max": -2.7135
+},
+"welch_p": 0.0,
+"mann_whitney_p": 0.0,
+"levene_p": 0.045819,
+"change": 1.1827,
+"ci": [
+0.90502,
+1.4603
+],
+"level": 0.9,
+"effect_size_noise_sd": 1.0318
+}
+}
+}
+},
+{
+"file": "series/AXON__abnormal_volume.json",
+"entity": "AXON",
+"metric": "abnormal_volume",
+"label": "Abnormal dollar volume (log vs trailing 52-week median)",
+"family": "market",
+"freq": "weekly",
+"unit": "log",
+"licence": "vendor-derived-only",
+"n": 1302,
+"status": "ok",
+"first": "2001-12-21",
+"last": "2026-11-27",
+"n_alerts": 17,
+"n_meaningful": 17,
+"n_anomaly": 0,
+"n_pending": 0,
+"latest_alert": "Trading activity shifted: shifted +1.19 (from 0.14 to 1.33)",
+"latest_alert_date": "2024-11-08",
+"current": {
+"regime_start": "2025-03-21",
+"regime_length": 89,
+"p_change_recent": 0.012974,
+"as_of": "2026-11-27",
+"latest_alert": "AXON:abnormal_volume:2024-11-08",
+"latest_hindsight_change": {
+"date": "2025-03-21",
+"comparison": {
+"n_before": 19,
+"n_after": 89,
+"before": {
+"n": 19,
+"mean": 1.0334,
+"median": 1.0014,
+"sd": 0.55971,
+"min": 0.068859,
+"max": 2.3599
+},
+"after": {
+"n": 89,
+"mean": 0.171,
+"median": 0.15712,
+"sd": 0.3532,
+"min": -0.61179,
+"max": 1.1167
+},
+"welch_p": 2e-06,
+"mann_whitney_p": 0.0,
+"levene_p": 0.01204,
+"change": -0.8624,
+"ci": [
+-1.0943,
+-0.63046
+],
+"level": 0.9,
+"effect_size_noise_sd": -1.8111
+}
+}
+}
+},
+{
+"file": "series/AXON__corr_benchmark.json",
+"entity": "AXON",
+"metric": "corr_benchmark",
+"label": "Correlation of AXON with SPY (weekly returns)",
+"family": "market",
+"freq": "weekly",
+"unit": "correlation",
+"licence": "vendor-derived-only",
+"n": 1327,
+"status": "ok",
+"first": "2001-06-29",
+"last": "2026-11-27",
+"n_alerts": 26,
+"n_meaningful": 14,
+"n_anomaly": 11,
+"n_pending": 1,
+"latest_alert": "Correlation structure broke: shifted +0.61 (from 0.24 to 0.84)",
+"latest_alert_date": "2026-11-13",
+"current": {
+"regime_start": "2026-11-06",
+"regime_length": 4,
+"p_change_recent": 0.9791,
+"as_of": "2026-11-27",
+"latest_alert": "AXON:corr_benchmark:2026-11-13"
+}
+},
+{
+"file": "series/AXON__beta_benchmark.json",
+"entity": "AXON",
+"metric": "beta_benchmark",
+"label": "Beta of AXON to SPY (weekly returns)",
+"family": "market",
+"freq": "weekly",
+"unit": "beta",
+"licence": "vendor-derived-only",
+"n": 1327,
+"status": "ok",
+"first": "2001-06-29",
+"last": "2026-11-27",
+"n_alerts": 24,
+"n_meaningful": 23,
+"n_anomaly": 1,
+"n_pending": 0,
+"latest_alert": "A previously stable relationship changed: shifted -4.23 (from 1.28 to -2.95)",
+"latest_alert_date": "2026-01-30",
+"current": {
+"regime_start": "2026-01-30",
+"regime_length": 44,
+"p_change_recent": 0.039934,
+"as_of": "2026-11-27",
+"latest_alert": "AXON:beta_benchmark:2026-01-30"
+}
+},
+{
+"file": "series/FRED_A33CNO__industry_orders_yoy.json",
+"entity": "FRED:A33CNO",
+"metric": "industry_orders_yoy",
+"label": "US new orders, construction machinery (Census M3), year over year",
+"family": "orders",
+"freq": "monthly",
+"unit": "%",
+"licence": "public-domain",
+"n": 404,
+"status": "ok",
+"first": "1993-02-01",
+"last": "2026-09-01",
+"n_alerts": 13,
+"n_meaningful": 12,
+"n_anomaly": 1,
+"n_pending": 0,
+"latest_alert": "Order growth changed: improved +31.4pp (from 4.1 to 35.5)",
+"latest_alert_date": "2025-07-01",
+"current": {
+"regime_start": "2022-09-01",
+"regime_length": 49,
+"p_change_recent": 0.17226,
+"as_of": "2026-11-04",
+"latest_alert": "FRED:A33CNO:industry_orders_yoy:2025-07-01",
+"latest_hindsight_change": {
+"date": "2025-07-01",
+"comparison": {
+"n_before": 30,
+"n_after": 15,
+"before": {
+"n": 30,
+"mean": 0.18919,
+"median": 0.6271,
+"sd": 7.2684,
+"min": -12.254,
+"max": 17.464
+},
+"after": {
+"n": 15,
+"mean": 21.0,
+"median": 20.284,
+"sd": 13.189,
+"min": 1.0735,
+"max": 47.241
+},
+"welch_p": 2e-05,
+"mann_whitney_p": 7e-06,
+"levene_p": 0.031138,
+"change": 20.811,
+"ci": [
+14.373,
+27.248
+],
+"level": 0.9,
+"effect_size_noise_sd": 0.97381
+}
+}
+}
+},
+{
+"file": "series/FRED_A33CVS__industry_shipments_yoy.json",
+"entity": "FRED:A33CVS",
+"metric": "industry_shipments_yoy",
+"label": "US shipments, construction machinery (Census M3), year over year",
+"family": "shipments",
+"freq": "monthly",
+"unit": "%",
+"licence": "public-domain",
+"n": 405,
+"status": "ok",
+"first": "1993-01-01",
+"last": "2026-09-01",
+"n_alerts": 5,
+"n_meaningful": 4,
+"n_anomaly": 1,
+"n_pending": 0,
+"latest_alert": "Shipments changed: improved +5.0pp (from 6.5 to 11.5)",
+"latest_alert_date": "2023-02-01",
+"current": {
+"regime_start": "2023-03-01",
+"regime_length": 43,
+"p_change_recent": 0.090083,
+"as_of": "2026-11-04",
+"latest_alert": "FRED:A33CVS:industry_shipments_yoy:2023-02-01",
+"latest_hindsight_change": {
+"date": "2026-08-01",
+"comparison": {
+"n_before": 12,
+"n_after": 2,
+"before": {
+"n": 12,
+"mean": 15.199,
+"median": 14.828,
+"sd": 2.7154,
+"min": 10.748,
+"max": 21.346
+},
+"after": {
+"n": 2,
+"mean": 4.5427,
+"median": 4.5427,
+"sd": 4.174,
+"min": 1.5912,
+"max": 7.4941
+},
+"change": -10.656,
+"ci": [
+-17.69,
+-3.6225
+],
+"level": 0.9,
+"effect_size_noise_sd": -1.9033
+}
+}
+}
+},
+{
+"file": "series/FRED_PCU333120333120__industry_ppi_yoy.json",
+"entity": "FRED:PCU333120333120",
+"metric": "industry_ppi_yoy",
+"label": "PPI, construction machinery (BLS), year over year",
+"family": "pricing",
+"freq": "monthly",
+"unit": "%",
+"licence": "public-domain",
+"n": 587,
+"status": "ok",
+"first": "1977-12-01",
+"last": "2026-10-01",
+"n_alerts": 10,
+"n_meaningful": 3,
+"n_anomaly": 7,
+"n_pending": 0,
+"latest_alert": "Pricing changed: shifted +0.5pp (from 2.5 to 3.0)",
+"latest_alert_date": "2025-04-01",
+"current": {
+"regime_start": "2024-02-01",
+"regime_length": 33,
+"p_change_recent": 0.029067,
+"as_of": "2026-12-05",
+"latest_alert": "FRED:PCU333120333120:industry_ppi_yoy:2025-04-01",
+"latest_hindsight_change": {
+"date": "2026-06-01",
+"comparison": {
+"n_before": 10,
+"n_after": 5,
+"before": {
+"n": 10,
+"mean": 4.5433,
+"median": 4.7662,
+"sd": 0.5928,
+"min": 3.4098,
+"max": 5.2887
+},
+"after": {
+"n": 5,
+"mean": 2.0808,
+"median": 2.1919,
+"sd": 0.50311,
+"min": 1.3829,
+"max": 2.6899
+},
+"welch_p": 1.1e-05,
+"mann_whitney_p": 0.000666,
+"levene_p": 0.70575,
+"change": -2.4625,
+"ci": [
+-3.0868,
+-1.8382
+],
+"level": 0.9,
+"effect_size_noise_sd": -4.209
+}
+}
+}
+},
+{
+"file": "series/FRED_ANAPNO__industry_orders_yoy.json",
+"entity": "FRED:ANAPNO",
+"metric": "industry_orders_yoy",
+"label": "US new orders, nondefense aircraft and parts (Census M3), year over year",
+"family": "orders",
+"freq": "monthly",
+"unit": "%",
+"licence": "public-domain",
+"n": 405,
+"status": "ok",
+"first": "1993-02-01",
+"last": "2026-10-01",
+"n_alerts": 22,
+"n_meaningful": 18,
+"n_anomaly": 4,
+"n_pending": 0,
+"latest_alert": "Order growth changed: improved +150.3pp (from -15.5 to 134.8)",
+"latest_alert_date": "2025-01-01",
+"current": {
+"regime_start": "2026-06-01",
+"regime_length": 5,
+"p_change_recent": 0.55727,
+"as_of": "2026-12-05",
+"latest_alert": "FRED:ANAPNO:industry_orders_yoy:2025-01-01",
+"latest_hindsight_change": {
+"date": "2025-07-01",
+"comparison": {
+"n_before": 2,
+"n_after": 16,
+"before": {
+"n": 2,
+"mean": 419.87,
+"median": 419.87,
+"sd": 12.542,
+"min": 411.0,
+"max": 428.73
+},
+"after": {
+"n": 16,
+"mean": 30.943,
+"median": 22.008,
+"sd": 65.455,
+"min": -69.844,
+"max": 182.83
+},
+"change": -388.92,
+"ci": [
+-1219.6,
+441.77
+],
+"level": 0.9,
+"effect_size_noise_sd": -0.57758
+}
+}
+}
+},
+{
+"file": "series/FRED_PCU336412336412__industry_ppi_yoy.json",
+"entity": "FRED:PCU336412336412",
+"metric": "industry_ppi_yoy",
+"label": "PPI, aircraft engines and engine parts (BLS), year over year",
+"family": "pricing",
+"freq": "monthly",
+"unit": "%",
+"licence": "public-domain",
+"n": 479,
+"status": "ok",
+"first": "1986-12-01",
+"last": "2026-10-01",
+"n_alerts": 13,
+"n_meaningful": 2,
+"n_anomaly": 11,
+"n_pending": 0,
+"latest_alert": "Pricing changed: shifted -1.5pp (from 3.8 to 2.3)",
+"latest_alert_date": "2024-11-01",
+"current": {
+"regime_start": "2024-11-01",
+"regime_length": 24,
+"p_change_recent": 0.042733,
+"as_of": "2026-12-05",
+"latest_alert": "FRED:PCU336412336412:industry_ppi_yoy:2024-11-01",
+"latest_hindsight_change": {
+"date": "2025-02-01",
+"comparison": {
+"n_before": 3,
+"n_after": 21,
+"before": {
+"n": 3,
+"mean": 2.9781,
+"median": 3.0221,
+"sd": 0.23606,
+"min": 2.7231,
+"max": 3.1891
+},
+"after": {
+"n": 21,
+"mean": 1.4934,
+"median": 1.4995,
+"sd": 0.32571,
+"min": 0.91234,
+"max": 2.0223
+},
+"welch_p": 0.001764,
+"mann_whitney_p": 0.000988,
+"levene_p": 0.45816,
+"change": -1.4847,
+"ci": [
+-1.9335,
+-1.0358
+],
+"level": 0.9,
+"effect_size_noise_sd": -3.9387
+}
+}
+}
+},
+{
+"file": "series/FRED_A34XNO__industry_orders_yoy.json",
+"entity": "FRED:A34XNO",
+"metric": "industry_orders_yoy",
+"label": "US new orders, communications equipment (Census M3), year over year",
+"family": "orders",
+"freq": "monthly",
+"unit": "%",
+"licence": "public-domain",
+"n": 405,
+"status": "ok",
+"first": "1993-02-01",
+"last": "2026-10-01",
+"n_alerts": 10,
+"n_meaningful": 9,
+"n_anomaly": 1,
+"n_pending": 0,
+"latest_alert": "Order growth changed: improved +32.2pp (from 0.5 to 32.6)",
+"latest_alert_date": "2021-11-01",
+"current": {
+"regime_start": "2025-11-01",
+"regime_length": 12,
+"p_change_recent": 0.3409,
+"as_of": "2026-12-05",
+"latest_alert": "FRED:A34XNO:industry_orders_yoy:2021-11-01",
+"latest_hindsight_change": {
+"date": "2026-03-01",
+"comparison": {
+"n_before": 13,
+"n_after": 8,
+"before": {
+"n": 13,
+"mean": 11.517,
+"median": 9.792,
+"sd": 5.0665,
+"min": 5.1193,
+"max": 20.284
+},
+"after": {
+"n": 8,
+"mean": 34.675,
+"median": 36.314,
+"sd": 4.4894,
+"min": 26.201,
+"max": 38.987
+},
+"welch_p": 0.0,
+"mann_whitney_p": 1e-05,
+"levene_p": 0.55684,
+"change": 23.158,
+"ci": [
+19.141,
+27.174
+],
+"level": 0.9,
+"effect_size_noise_sd": 1.825
+}
+}
+}
+},
+{
+"file": "series/FRED_A34XVS__industry_shipments_yoy.json",
+"entity": "FRED:A34XVS",
+"metric": "industry_shipments_yoy",
+"label": "US shipments, communications equipment (Census M3), year over year",
+"family": "shipments",
+"freq": "monthly",
+"unit": "%",
+"licence": "public-domain",
+"n": 406,
+"status": "ok",
+"first": "1993-01-01",
+"last": "2026-10-01",
+"n_alerts": 5,
+"n_meaningful": 4,
+"n_anomaly": 1,
+"n_pending": 0,
+"latest_alert": "Shipments changed: improved +8.6pp (from 6.9 to 15.5)",
+"latest_alert_date": "2025-11-01",
+"current": {
+"regime_start": "2025-11-01",
+"regime_length": 12,
+"p_change_recent": 0.47275,
+"as_of": "2026-12-05",
+"latest_alert": "FRED:A34XVS:industry_shipments_yoy:2025-11-01",
+"latest_hindsight_change": {
+"date": "2026-04-01",
+"comparison": {
+"n_before": 5,
+"n_after": 7,
+"before": {
+"n": 5,
+"mean": 17.105,
+"median": 18.676,
+"sd": 3.1658,
+"min": 13.003,
+"max": 20.34
+},
+"after": {
+"n": 7,
+"mean": 25.846,
+"median": 25.91,
+"sd": 1.529,
+"min": 23.762,
+"max": 28.462
+},
+"welch_p": 0.001837,
+"mann_whitney_p": 0.002525,
+"levene_p": 0.23704,
+"change": 8.7411,
+"ci": [
+5.4811,
+12.001
+],
+"level": 0.9,
+"effect_size_noise_sd": 1.6233
+}
+}
+}
+},
+{
+"file": "series/FRED_PCU334413334413__industry_ppi_yoy.json",
+"entity": "FRED:PCU334413334413",
+"metric": "industry_ppi_yoy",
+"label": "PPI, semiconductors and related devices (BLS), year over year",
+"family": "pricing",
+"freq": "monthly",
+"unit": "%",
+"licence": "public-domain",
+"n": 705,
+"status": "ok",
+"first": "1968-01-01",
+"last": "2026-10-01",
+"n_alerts": 13,
+"n_meaningful": 8,
+"n_anomaly": 5,
+"n_pending": 0,
+"latest_alert": "Pricing changed: shifted +2.5pp (from -2.7 to -0.1)",
+"latest_alert_date": "2017-01-01",
+"current": {
+"regime_start": "2008-03-01",
+"regime_length": 224,
+"p_change_recent": 0.13157,
+"as_of": "2026-12-05",
+"latest_alert": "FRED:PCU334413334413:industry_ppi_yoy:2017-01-01",
+"latest_hindsight_change": {
+"date": "2026-07-01",
+"comparison": {
+"n_before": 6,
+"n_after": 4,
+"before": {
+"n": 6,
+"mean": -0.056589,
+"median": -0.028529,
+"sd": 1.02,
+"min": -1.6535,
+"max": 1.2138
+},
+"after": {
+"n": 4,
+"mean": -2.5213,
+"median": -2.5559,
+"sd": 0.27227,
+"min": -2.8001,
+"max": -2.1732
+},
+"welch_p": 0.00134,
+"mann_whitney_p": 0.009524,
+"levene_p": 0.15128,
+"change": -2.4647,
+"ci": [
+-3.4956,
+-1.4337
+],
+"level": 0.9,
+"effect_size_noise_sd": -2.1906
+}
+}
+}
+},
+{
+"file": "series/FRED_A34SVS__industry_shipments_yoy.json",
+"entity": "FRED:A34SVS",
+"metric": "industry_shipments_yoy",
+"label": "US shipments, computers and electronic products (Census M3), year over year",
+"family": "shipments",
+"freq": "monthly",
+"unit": "%",
+"licence": "public-domain",
+"n": 406,
+"status": "ok",
+"first": "1993-01-01",
+"last": "2026-10-01",
+"n_alerts": 7,
+"n_meaningful": 3,
+"n_anomaly": 4,
+"n_pending": 0,
+"latest_alert": "Shipments changed: improved +8.7pp (from -0.5 to 8.2)",
+"latest_alert_date": "2021-01-01",
+"current": {
+"regime_start": "2015-02-01",
+"regime_length": 141,
+"p_change_recent": 0.24686,
+"as_of": "2026-12-05",
+"latest_alert": "FRED:A34SVS:industry_shipments_yoy:2021-01-01",
+"latest_hindsight_change": {
+"date": "2026-04-01",
+"comparison": {
+"n_before": 14,
+"n_after": 7,
+"before": {
+"n": 14,
+"mean": 5.4312,
+"median": 5.5439,
+"sd": 0.86027,
+"min": 4.0043,
+"max": 6.6853
+},
+"after": {
+"n": 7,
+"mean": 8.6282,
+"median": 8.1223,
+"sd": 1.3151,
+"min": 7.1429,
+"max": 10.437
+},
+"welch_p": 0.000287,
+"mann_whitney_p": 1.7e-05,
+"levene_p": 0.21765,
+"change": 3.197,
+"ci": [
+2.1328,
+4.2612
+],
+"level": 0.9,
+"effect_size_noise_sd": 1.2633
+}
+}
+}
+},
+{
+"file": "series/FRED_PCU312111312111__industry_ppi_yoy.json",
+"entity": "FRED:PCU312111312111",
+"metric": "industry_ppi_yoy",
+"label": "PPI, soft drink manufacturing (BLS), year over year",
+"family": "pricing",
+"freq": "monthly",
+"unit": "%",
+"licence": "public-domain",
+"n": 533,
+"status": "ok",
+"first": "1982-06-01",
+"last": "2026-10-01",
+"n_alerts": 15,
+"n_meaningful": 2,
+"n_anomaly": 13,
+"n_pending": 0,
+"latest_alert": "Pricing changed: shifted -8.0pp (from 14.6 to 6.6)",
+"latest_alert_date": "2023-08-01",
+"current": {
+"regime_start": "2023-08-01",
+"regime_length": 39,
+"p_change_recent": 0.23157,
+"as_of": "2026-12-05",
+"latest_alert": "FRED:PCU312111312111:industry_ppi_yoy:2023-08-01",
+"latest_hindsight_change": {
+"date": "2025-10-01",
+"comparison": {
+"n_before": 8,
+"n_after": 13,
+"before": {
+"n": 8,
+"mean": 1.8493,
+"median": 1.7545,
+"sd": 0.65062,
+"min": 1.096,
+"max": 2.8327
+},
+"after": {
+"n": 13,
+"mean": 4.7892,
+"median": 4.9596,
+"sd": 0.9251,
+"min": 2.9573,
+"max": 6.1147
+},
+"welch_p": 0.0,
+"mann_whitney_p": 1e-05,
+"levene_p": 0.2799,
+"change": 2.9399,
+"ci": [
+2.287,
+3.5927
+],
+"level": 0.9,
+"effect_size_noise_sd": 3.7396
+}
+}
+}
+},
+{
+"file": "series/SPY__realized_vol.json",
+"entity": "SPY",
+"metric": "realized_vol",
+"label": "Realised volatility (weekly, log variance)",
+"family": "market",
+"freq": "weekly",
+"unit": "log variance",
+"licence": "vendor-derived-only",
+"n": 1764,
+"status": "ok",
+"first": "1993-02-05",
+"last": "2026-11-27",
+"n_alerts": 20,
+"n_meaningful": 19,
+"n_anomaly": 1,
+"n_pending": 0,
+"latest_alert": "Volatility regime shifted: deteriorated +1.44 (from -8.12 to -6.68)",
+"latest_alert_date": "2025-03-28",
+"current": {
+"regime_start": "2023-04-07",
+"regime_length": 191,
+"p_change_recent": 0.15652,
+"as_of": "2026-11-27",
+"latest_alert": "SPY:realized_vol:2025-03-28",
+"latest_hindsight_change": {
+"date": "2023-04-07",
+"comparison": {
+"n_before": 71,
+"n_after": 191,
+"before": {
+"n": 71,
+"mean": -7.1275,
+"median": -7.1311,
+"sd": 0.68384,
+"min": -8.4504,
+"max": -5.6528
+},
+"after": {
+"n": 191,
+"mean": -8.2727,
+"median": -8.2164,
+"sd": 0.94973,
+"min": -10.263,
+"max": -4.3784
+},
+"welch_p": 0.0,
+"mann_whitney_p": 0.0,
+"levene_p": 0.022478,
+"change": -1.1452,
+"ci": [
+-1.3225,
+-0.96797
+],
+"level": 0.9,
+"effect_size_noise_sd": -1.2281
+}
+}
+}
+},
+{
+"file": "series/SPY__abnormal_volume.json",
+"entity": "SPY",
+"metric": "abnormal_volume",
+"label": "Abnormal dollar volume (log vs trailing 52-week median)",
+"family": "market",
+"freq": "weekly",
+"unit": "log",
+"licence": "vendor-derived-only",
+"n": 1740,
+"status": "ok",
+"first": "1993-07-30",
+"last": "2026-11-27",
+"n_alerts": 19,
+"n_meaningful": 16,
+"n_anomaly": 3,
+"n_pending": 0,
+"latest_alert": "Trading activity shifted: shifted -0.51 (from 0.33 to -0.18)",
+"latest_alert_date": "2026-04-03",
+"current": {
+"regime_start": "2026-04-03",
+"regime_length": 35,
+"p_change_recent": 0.27209,
+"as_of": "2026-11-27",
+"latest_alert": "SPY:abnormal_volume:2026-04-03",
+"latest_hindsight_change": {
+"date": "2026-04-10",
+"comparison": {
+"n_before": 58,
+"n_after": 34,
+"before": {
+"n": 58,
+"mean": 0.32964,
+"median": 0.32083,
+"sd": 0.23234,
+"min": -0.32923,
+"max": 1.3054
+},
+"after": {
+"n": 34,
+"mean": -0.22445,
+"median": -0.25881,
+"sd": 0.21228,
+"min": -0.59959,
+"max": 0.41551
+},
+"welch_p": 0.0,
+"mann_whitney_p": 0.0,
+"levene_p": 0.97673,
+"change": -0.55409,
+"ci": [
+-0.63447,
+-0.4737
+],
+"level": 0.9,
+"effect_size_noise_sd": -1.7752
+}
+}
+}
+},
+{
+"file": "series/MARKET__credit_spread_gz.json",
+"entity": "MARKET",
+"metric": "credit_spread_gz",
+"label": "Corporate credit spread (Gilchrist-Zakrajsek)",
+"family": "credit",
+"freq": "monthly",
+"unit": "pp",
+"licence": "public-domain",
+"n": 646,
+"status": "ok",
+"first": "1973-01-01",
+"last": "2026-10-01",
+"n_alerts": 9,
+"n_meaningful": 8,
+"n_anomaly": 1,
+"n_pending": 0,
+"latest_alert": "Credit spreads shifted: improved -1.0 pp (from 2.9 to 1.9)",
+"latest_alert_date": "2020-04-01",
+"current": {
+"regime_start": "2020-05-01",
+"regime_length": 78,
+"p_change_recent": 0.007264,
+"as_of": "2026-12-15",
+"latest_alert": "MARKET:credit_spread_gz:2020-04-01",
+"latest_hindsight_change": {
+"date": "2025-07-01",
+"comparison": {
+"n_before": 20,
+"n_after": 16,
+"before": {
+"n": 20,
+"mean": 1.0594,
+"median": 1.0593,
+"sd": 0.090084,
+"min": 0.90222,
+"max": 1.269
+},
+"after": {
+"n": 16,
+"mean": 0.91809,
+"median": 0.92375,
+"sd": 0.056293,
+"min": 0.83487,
+"max": 1.0323
+},
+"welch_p": 2e-06,
+"mann_whitney_p": 2.8e-05,
+"levene_p": 0.077614,
+"change": -0.14127,
+"ci": [
+-0.18435,
+-0.098192
+],
+"level": 0.9,
+"effect_size_noise_sd": -0.52614
+}
+}
+}
+},
+{
+"file": "series/MARKET__credit_spread_baa.json",
+"entity": "MARKET",
+"metric": "credit_spread_baa",
+"label": "Moody's Baa minus 10-year Treasury",
+"family": "credit",
+"freq": "weekly",
+"unit": "pp",
+"licence": "vendor-derived-only",
+"n": 2135,
+"status": "ok",
+"first": "1986-01-03",
+"last": "2026-11-27",
+"n_alerts": 13,
+"n_meaningful": 5,
+"n_anomaly": 8,
+"n_pending": 0,
+"latest_alert": "Credit spreads shifted: deteriorated +0.01 pp",
+"latest_alert_date": "2023-03-17",
+"current": {
+"regime_start": "2023-03-24",
+"regime_length": 193,
+"p_change_recent": 0.001179,
+"as_of": "2026-11-27",
+"latest_alert": "MARKET:credit_spread_baa:2023-03-17",
+"latest_hindsight_change": {
+"date": "2026-05-22"
+}
+}
+},
+{
+"file": "series/MARKET__stock_bond_corr.json",
+"entity": "MARKET",
+"metric": "stock_bond_corr",
+"label": "Stock-bond correlation (S&P 500 ETF vs 10-year yield changes)",
+"family": "market",
+"freq": "weekly",
+"unit": "correlation",
+"licence": "vendor-derived-only",
+"n": 1765,
+"status": "ok",
+"first": "1993-02-05",
+"last": "2026-11-27",
+"n_alerts": 25,
+"n_meaningful": 19,
+"n_anomaly": 5,
+"n_pending": 1,
+"latest_alert": "Correlation structure broke: shifted +0.90 (from -0.15 to 0.75)",
+"latest_alert_date": "2026-11-06",
+"current": {
+"regime_start": "2026-11-06",
+"regime_length": 4,
+"p_change_recent": 0.98527,
+"as_of": "2026-11-27",
+"latest_alert": "MARKET:stock_bond_corr:2026-11-06"
+}
+}
+],
+"data_classes": {
+"historical": "real data replayed point in time; nothing here is a live signal"
+}
+}

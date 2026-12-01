@@ -1,0 +1,4 @@
+model,mean_log_score
+bocpd_inverse_wishart,-3.45696
+rolling_52w_gaussian,-3.64301
+ewma_0.97_gaussian,-3.54607

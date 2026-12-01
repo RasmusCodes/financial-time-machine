@@ -1,0 +1,63 @@
+{
+ "schema": "qros.run-manifest/1",
+ "project": "financial-time-machine",
+ "experiment": {
+  "name": "Variance (volatility) changes at matched ARL0",
+  "family": "E6-synthetic",
+  "model": "ftm",
+  "model_version": "ftm-0.1.0",
+  "tags": [
+   "synthetic"
+  ],
+  "hypothesis": null
+ },
+ "code": {
+  "repo": "RasmusCodes/financial-time-machine",
+  "language": "python",
+  "commit": "88c10d993780e0928475a212f56428fc173b73a3",
+  "dirty": false,
+  "source_sha256": "09bf3102a1096e3b4ba37a3ee2f4bcae2dcbe3536ccbe86ccc2d127351c18984",
+  "command": [
+   "python",
+   "scripts/run_experiments.py",
+   "--exp",
+   "E6-volatility"
+  ]
+ },
+ "params": {
+  "arl0": 500.0,
+  "ratios": [
+   0.5,
+   2,
+   4
+  ],
+  "tau": 250,
+  "reps": 250
+ },
+ "seed": 7000000,
+ "data": [
+  {
+   "role": "table",
+   "dataset": "E6-volatility.delays",
+   "path": "delays.csv",
+   "sha256": "8793c3aea8ade83dcd08e857508f5370e7a62f3310d584ba3722a646b0cf2f42"
+  },
+  {
+   "role": "table",
+   "dataset": "E6-volatility.garch_null",
+   "path": "garch_null.csv",
+   "sha256": "f4d8fcac52f31f24c339d97835ed31de9d825510e0fbc3a5c512c504cbf04f3f"
+  },
+  {
+   "role": "table",
+   "dataset": "E6-volatility.calibration",
+   "path": "calibration.csv",
+   "sha256": "7b3e11d9c41165053aad8c218b9cb40fe0f6b1aa7069c0702f86bcdf9e293611"
+  }
+ ],
+ "results": {
+  "metrics": {}
+ },
+ "started_at": "2026-11-30T01:50:22Z",
+ "finished_at": "2026-11-30T01:50:23Z"
+}

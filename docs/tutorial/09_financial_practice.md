@@ -56,7 +56,7 @@ Experiment R1 tests out of sample whether this classification separates changes 
 
 One-off charges (inventory write-downs, impairments, tax items) create single extreme quarters. Gaussian detectors
 treat them as level shifts, and after absorbing them a regime's variance is inflated, which *masks* the next genuine
-change (the NVDA gross-margin case in the report). Countermeasures: Student-t predictives in BOCPD (partial), the
+change for a while (NVIDIA's 2023 gross-margin rise was flagged three quarters late; see the report). Countermeasures: Student-t predictives in BOCPD (partial), the
 robustness check above, Huber clipping (E3 measures the trade-off), and reading the evidence attached to every alert.
 
 ## Small samples

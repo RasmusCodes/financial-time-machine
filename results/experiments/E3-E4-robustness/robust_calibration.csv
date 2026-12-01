@@ -1,0 +1,5 @@
+detector,threshold,arl0_calibration,note,start
+bocpd_huber,0.257274,494.78,,50
+cusum_selfstart_huber,4.96512,497.41,,50
+bocpd_prewhiten,0.316296,499.955,,100
+cusum_selfstart_prewhiten,5.12616,494.055,,100

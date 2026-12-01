@@ -17,6 +17,22 @@ and evaluated in pre-registered experiments.
 [Pre-registration](docs/PREREGISTRATION.md)
 
 <!-- RESULTS:START -->
+## What I found
+
+Hypotheses were pre-registered ([commit 8c7542f](docs/PREREGISTRATION.md)) before any experiment ran; one documented
+amendment added a post-hoc BOCPD setting after a smoke test. Full numbers in the [report](docs/REPORT.md).
+
+| Question | Answer |
+|---|---|
+| Does theory hold? (simulated, matched false-alarm rate ARL0 = 500) | Yes. CUSUM and Shiryaev-Roberts built for the true one-sd shift detect fastest (8.6 and 7.3 observations); the best detector that knows nothing in advance, a self-starting GLR, needs 10.0. |
+| Is Bayesian online detection (BOCPD) better? | Not as registered: alarming on "a change in the last 10 observations" missed 13% of one-sd shifts and took 36.7 observations. A 50-observation window (post hoc) took 12.1 and gave the best online F1 with repeated changes (0.92 vs 0.54 for a two-window test). For correlation and beta breaks, two-window tests were faster in all four cases. |
+| How fragile is calibration? | Very. Student-t(3) noise cut BOCPD's ARL0 from 500 to 54; AR(1) noise (phi 0.6) cut every detector's to 12-38. Prewhitening restored it (434-535); Huber clipping restored it under heavy tails at a speed cost. |
+| HSMM vs HMM? | The HSMM recovered regime durations (58 vs a true 60; HMM 45) but did not segment better (boundary F1 0.77 vs 0.84). |
+| Do "economically meaningful" alerts on fundamentals persist? (10 companies, filings replayed at filing dates) | 70% held over the next four quarters (212 of 303) vs 10% of statistical anomalies and a 53% base rate. But a naive rule (last 2 quarters vs previous 8) held 63% of the time with 75% more flags (post hoc): the machinery adds dated, evidenced alerts and a modest reliability gain, not new information. |
+| Volatility regimes for trading? (SPY backtest 2016-2026, costs) | No edge: BOCPD forecasts tied EWMA (p = 0.62) and lost to GARCH; volatility targeting with any forecaster gave net Sharpe 0.83-0.91 vs 0.84 buy-and-hold, with no significant difference between forecasters. |
+| Stock-bond correlation regimes? | BOCPD's density forecasts beat a rolling 52-week Gaussian (p = 0.008; 0.025 after Holm), and a post-hoc check attributes the gain to regime adaptation rather than fat tails. |
+
+What failed is reported as prominently as what worked: see section 5 of the report.
 <!-- RESULTS:END -->
 
 ## What is inside

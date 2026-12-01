@@ -1,0 +1,56 @@
+{
+ "schema": "qros.run-manifest/1",
+ "project": "financial-time-machine",
+ "experiment": {
+  "name": "Post hoc: does R3's gain come from regimes or from fat tails?",
+  "family": "X2-historical",
+  "model": "ftm",
+  "model_version": "ftm-0.1.0",
+  "tags": [
+   "historical"
+  ],
+  "hypothesis": null
+ },
+ "code": {
+  "repo": "RasmusCodes/financial-time-machine",
+  "language": "python",
+  "commit": "88c10d993780e0928475a212f56428fc173b73a3",
+  "dirty": true,
+  "source_sha256": "39fb9ae594fd545aba361b68d64d53f71a80f18262122094d00f634a8f425b73",
+  "command": [
+   "python",
+   "scripts/run_experiments.py",
+   "--exp",
+   "X2-tails-vs-regimes"
+  ]
+ },
+ "params": {
+  "test": "2016-2026-11",
+  "status": "exploratory, added after reading R3"
+ },
+ "seed": null,
+ "data": [
+  {
+   "role": "table",
+   "dataset": "X2-tails-vs-regimes.log_scores",
+   "path": "log_scores.csv",
+   "sha256": "6bd59b8af04f6a102486fb37fdeac50d6084a46f698e18641a44fcb6894ff8fa"
+  }
+ ],
+ "results": {
+  "metrics": {
+   "dm_bocpd_vs_one_regime.mean_diff": 0.10420861174375406,
+   "dm_bocpd_vs_one_regime.t": 2.9672820363085655,
+   "dm_bocpd_vs_one_regime.p_less": 0.9984977738954421,
+   "dm_bocpd_vs_one_regime.p_greater": 0.0015022261045578658,
+   "dm_bocpd_vs_one_regime.n": 570.0,
+   "dm_bocpd_vs_rolling_t.mean_diff": 0.12181568884043771,
+   "dm_bocpd_vs_rolling_t.t": 2.217465273011112,
+   "dm_bocpd_vs_rolling_t.p_less": 0.9867043432110951,
+   "dm_bocpd_vs_rolling_t.p_greater": 0.013295656788904821,
+   "dm_bocpd_vs_rolling_t.n": 570.0
+  }
+ },
+ "started_at": "2026-11-30T07:00:24Z",
+ "finished_at": "2026-11-30T07:00:25Z"
+}

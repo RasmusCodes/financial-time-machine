@@ -212,7 +212,11 @@ def monitor_series(s: SeriesInput, thresholds: dict | None = None, metric_cfg: d
     ok = np.all(np.isfinite(values), axis=1) if values.ndim == 2 else np.isfinite(values)
     values = values[ok]
     dates = pd.DatetimeIndex(s.dates)[ok]
-    known = pd.DatetimeIndex(s.known_at)[ok]
+    published = pd.DatetimeIndex(s.known_at)[ok]
+    # A detector processes observations in period order, so observation i can be processed only once it AND every
+    # earlier observation are public: the running maximum of publication dates. (In the first XBRL years some
+    # quarters were first reported as comparatives in later filings, after the following quarter.)
+    known = pd.DatetimeIndex(np.maximum.accumulate(published.values.astype("datetime64[ns]")))
     evidence = [e for e, k in zip(s.evidence, ok) if k] if s.evidence is not None else None
     T = len(values)
     lam, window = float(fc["expected_regime"]), int(fc["window"])
@@ -313,7 +317,7 @@ def monitor_series(s: SeriesInput, thresholds: dict | None = None, metric_cfg: d
                 ev["hindsight_cp_prob_pm1"] = float(min(1.0, np.sum(fhp[lo:hi + 1])))
         if s.publish_values and scalar:
             idx = list(range(max(prev_loc, a_loc - 4), min(T, t_eval + 1)))
-            ev["observations"] = [{"date": _iso(dates[i]), "value": float(values[i]), "known_at": _iso(known[i]),
+            ev["observations"] = [{"date": _iso(dates[i]), "value": float(values[i]), "known_at": _iso(published[i]),
                                    "regime": "after" if i >= a_loc else "before",
                                    **({"filing": evidence[i]} if evidence is not None else {})} for i in idx]
         alerts.append({"id": f"{s.entity}:{s.metric}:{_iso(dates[a_loc])}",
@@ -342,11 +346,13 @@ def monitor_series(s: SeriesInput, thresholds: dict | None = None, metric_cfg: d
     if s.publish_values and scalar:
         res["observations"] = [{"date": _iso(d), "value": float(v), "known_at": _iso(k),
                                 **({"filing": evidence[i]} if evidence is not None else {})}
-                               for i, (d, v, k) in enumerate(zip(dates, values, known))]
+                               for i, (d, v, k) in enumerate(zip(dates, values, published))]
     else:
-        res["observations"] = [{"date": _iso(d), "known_at": _iso(k)} for d, k in zip(dates, known)]
+        res["observations"] = [{"date": _iso(d), "known_at": _iso(k)} for d, k in zip(dates, published)]
         if scalar:
             res["derived_values"] = [float(v) for v in values]
+    res["known_at_note"] = ("observations[].known_at = the value's own publication date; top-level known_at = date by "
+                            "which it and every earlier observation were public (when an in-order detector can use it)")
     # -- time machine replay (quarterly / annual) ---------------------------------------------------------------------
     if replay and scalar and T <= 120:
         steps = []

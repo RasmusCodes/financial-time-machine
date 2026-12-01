@@ -122,5 +122,5 @@ equals that of Fearnhead's recursion (chapter 7).
 * Within a regime the model assumes independence. Persistent series (volatility, spreads) need the AR(1) regression
   model, otherwise the filter cuts slow drifts into many short regimes.
 * **Masking.** A regime that has absorbed outliers has an inflated variance, which makes the next genuine shift look
-  like noise. The NVDA gross-margin case in the report shows this on real data.
+  like noise for a while. In the report, NVIDIA's 2023 gross-margin rise is flagged three quarters late for this reason.
 * The hazard and the prior matter (E4 quantifies how much); choose them on training data only.

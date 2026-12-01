@@ -1,0 +1,173 @@
+{
+ "schema": "ftm.experiment/1",
+ "experiment_id": "E3-E4-robustness",
+ "title": "Heavy tails, outliers, autocorrelation, GARCH and prior misspecification",
+ "data_class": "synthetic",
+ "model_version": "ftm-0.1.0",
+ "package_version": "0.1.0",
+ "started_at": "2026-11-30T01:33:20Z",
+ "finished_at": "2026-11-30T01:33:20Z",
+ "code": {
+  "commit": "88c10d993780e0928475a212f56428fc173b73a3",
+  "dirty": false,
+  "source_sha256": "09bf3102a1096e3b4ba37a3ee2f4bcae2dcbe3536ccbe86ccc2d127351c18984"
+ },
+ "environment": {
+  "python": "3.12.10",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "numpy": "2.5.5",
+  "pandas": "3.1.1"
+ },
+ "seeds": {
+  "master": 3000000
+ },
+ "settings": {
+  "arl0_nominal": 500.0,
+  "noises": {
+   "gaussian": {},
+   "t5": {
+    "noise": "t",
+    "df": 5.0
+   },
+   "t3": {
+    "noise": "t",
+    "df": 3.0
+   },
+   "outliers_1pct": {
+    "noise": "gaussian",
+    "outlier_prob": 0.01,
+    "outlier_scale": 6.0
+   },
+   "ar_0.3": {
+    "noise": "gaussian",
+    "phi": 0.3
+   },
+   "ar_0.6": {
+    "noise": "gaussian",
+    "phi": 0.6
+   },
+   "garch": {
+    "noise": "garch"
+   }
+  },
+  "paths": 200,
+  "reps": 200,
+  "tau": 250,
+  "n": 650
+ },
+ "data": [],
+ "hypotheses": [],
+ "verdicts": [
+  {
+   "id": "H5",
+   "statement": "t(3) noise and 1% outliers cut the ARL0 of BOCPD and the self-starting CUSUM below 50% of nominal",
+   "result": "supported",
+   "evidence": "bocpd/t3: 54; cusum_selfstart/t3: 168; bocpd/outliers_1pct: 75; cusum_selfstart/outliers_1pct: 177"
+  },
+  {
+   "id": "H6",
+   "statement": "Huber clipping keeps ARL0 >= 50% of nominal under t(3) and outliers at <= 25% extra delay",
+   "result": "not supported",
+   "evidence": "bocpd_huber/t3: 384; cusum_selfstart_huber/t3: 348; bocpd_huber/outliers_1pct: 341; cusum_selfstart_huber/outliers_1pct: 430; Gaussian delay bocpd: 43.7 vs 24.0 clipped, cusum_selfstart: 12.6 vs 18.3 clipped"
+  },
+  {
+   "id": "H7",
+   "statement": "AR(1) phi=0.6 cuts every i.i.d.-calibrated detector's ARL0 below 20%; prewhitening restores >= 50%",
+   "result": "supported",
+   "evidence": "bocpd: 25; cusum_selfstart: 36; glr_selfstart: 38; two_window_mean: 27; page_hinkley: 30; bocpd_w50: 12; bocpd_prewhiten: 434; cusum_selfstart_prewhiten: 535"
+  }
+ ],
+ "metrics": {
+  "arl0_ratio": {
+   "gaussian.bocpd": 0.93336,
+   "gaussian.cusum_selfstart": 1.02887,
+   "gaussian.glr_selfstart": 0.8182699999999999,
+   "gaussian.two_window_mean": 1.06166,
+   "gaussian.page_hinkley": 0.9389400000000001,
+   "gaussian.bocpd_w50": 0.99797,
+   "gaussian.bocpd_huber": 0.9993,
+   "gaussian.cusum_selfstart_huber": 0.87474,
+   "gaussian.bocpd_prewhiten": 1.19466,
+   "gaussian.cusum_selfstart_prewhiten": 1.26603,
+   "t5.bocpd": 0.23793999999999998,
+   "t5.cusum_selfstart": 0.55216,
+   "t5.glr_selfstart": 0.21785,
+   "t5.two_window_mean": 1.28326,
+   "t5.page_hinkley": 1.04445,
+   "t5.bocpd_w50": 0.22828,
+   "t5.bocpd_huber": 0.77358,
+   "t5.cusum_selfstart_huber": 0.71065,
+   "t5.bocpd_prewhiten": 0.11713,
+   "t5.cusum_selfstart_prewhiten": 0.5606599999999999,
+   "t3.bocpd": 0.10773999999999999,
+   "t3.cusum_selfstart": 0.33551,
+   "t3.glr_selfstart": 0.14328,
+   "t3.two_window_mean": 1.79488,
+   "t3.page_hinkley": 0.86105,
+   "t3.bocpd_w50": 0.09515000000000001,
+   "t3.bocpd_huber": 0.76806,
+   "t3.cusum_selfstart_huber": 0.6951799999999999,
+   "t3.bocpd_prewhiten": 0.02247,
+   "t3.cusum_selfstart_prewhiten": 0.24627000000000002,
+   "outliers_1pct.bocpd": 0.15084999999999998,
+   "outliers_1pct.cusum_selfstart": 0.3536,
+   "outliers_1pct.glr_selfstart": 0.17855000000000001,
+   "outliers_1pct.two_window_mean": 1.23345,
+   "outliers_1pct.page_hinkley": 0.34384,
+   "outliers_1pct.bocpd_w50": 0.11212000000000001,
+   "outliers_1pct.bocpd_huber": 0.68103,
+   "outliers_1pct.cusum_selfstart_huber": 0.86068,
+   "outliers_1pct.bocpd_prewhiten": 0.06398,
+   "outliers_1pct.cusum_selfstart_prewhiten": 0.22388,
+   "ar_0.3.bocpd": 0.17278,
+   "ar_0.3.cusum_selfstart": 0.19849,
+   "ar_0.3.glr_selfstart": 0.23662,
+   "ar_0.3.two_window_mean": 0.21405000000000002,
+   "ar_0.3.page_hinkley": 0.18300999999999998,
+   "ar_0.3.bocpd_w50": 0.16478,
+   "ar_0.3.bocpd_huber": 0.16116,
+   "ar_0.3.cusum_selfstart_huber": 0.1834,
+   "ar_0.3.bocpd_prewhiten": 1.09201,
+   "ar_0.3.cusum_selfstart_prewhiten": 1.17522,
+   "ar_0.6.bocpd": 0.04927,
+   "ar_0.6.cusum_selfstart": 0.07236,
+   "ar_0.6.glr_selfstart": 0.07695,
+   "ar_0.6.two_window_mean": 0.05306,
+   "ar_0.6.page_hinkley": 0.06012,
+   "ar_0.6.bocpd_w50": 0.0237,
+   "ar_0.6.bocpd_huber": 0.04457,
+   "ar_0.6.cusum_selfstart_huber": 0.07225,
+   "ar_0.6.bocpd_prewhiten": 0.86829,
+   "ar_0.6.cusum_selfstart_prewhiten": 1.0703699999999998,
+   "garch.bocpd": 0.47068,
+   "garch.cusum_selfstart": 0.55037,
+   "garch.glr_selfstart": 0.53095,
+   "garch.two_window_mean": 0.93206,
+   "garch.page_hinkley": 0.76563,
+   "garch.bocpd_w50": 0.26547000000000004,
+   "garch.bocpd_huber": 0.47961000000000004,
+   "garch.cusum_selfstart_huber": 0.49593,
+   "garch.bocpd_prewhiten": 0.40649,
+   "garch.cusum_selfstart_prewhiten": 0.45255
+  }
+ },
+ "tables": {
+  "robustness": {
+   "path": "robustness.csv",
+   "sha256": "a954211449fbe5e598b83f1a8ccf643d89c802a271f5797f91dd4d2b528c5896",
+   "rows": 70
+  },
+  "prior_sensitivity": {
+   "path": "prior_sensitivity.csv",
+   "sha256": "c27661adda527dee848a61bc34174c78b7d1584cdc698155c50b7afcc1cda8a2",
+   "rows": 7
+  },
+  "robust_calibration": {
+   "path": "robust_calibration.csv",
+   "sha256": "ada4ef9ad05e5e564328d30a0eda1ad7a632e58d34b751286f1c92a502666e01",
+   "rows": 4
+  }
+ },
+ "notes": "",
+ "figures": {}
+}

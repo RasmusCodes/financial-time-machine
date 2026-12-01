@@ -1,0 +1,96 @@
+{
+ "schema": "qros.run-manifest/1",
+ "project": "financial-time-machine",
+ "experiment": {
+  "name": "Volatility regimes in a systematic setting (SPY): forecasts and targeting",
+  "family": "R2-backtest",
+  "model": "ftm",
+  "model_version": "ftm-0.1.0",
+  "tags": [
+   "backtest"
+  ],
+  "hypothesis": null
+ },
+ "code": {
+  "repo": "RasmusCodes/financial-time-machine",
+  "language": "python",
+  "commit": "88c10d993780e0928475a212f56428fc173b73a3",
+  "dirty": false,
+  "source_sha256": "09bf3102a1096e3b4ba37a3ee2f4bcae2dcbe3536ccbe86ccc2d127351c18984",
+  "command": [
+   "python",
+   "scripts/run_experiments.py",
+   "--exp",
+   "R2-spy-volatility"
+  ]
+ },
+ "params": {
+  "train": "1993-2007",
+  "validation": "2008-2015",
+  "test": "2016-2026-11",
+  "hazard_grid": [
+   50,
+   100,
+   250,
+   500,
+   1000,
+   2500
+  ],
+  "chosen_lambda": 100.0,
+  "garch_params": [
+   8.730536862613114e-07,
+   0.06366921518994276,
+   0.9286385656742939
+  ],
+  "target_vol": 0.12,
+  "max_weight": 1.0,
+  "cost_bp_per_turnover": 2,
+  "rebalance": "weekly (Friday close)",
+  "cash_return": 0.0,
+  "bootstrap": {
+   "kind": "stationary",
+   "mean_block_days": 20,
+   "draws": 2000
+  }
+ },
+ "seed": 20261129,
+ "data": [
+  {
+   "role": "table",
+   "dataset": "R2-spy-volatility.forecast_losses",
+   "path": "forecast_losses.csv",
+   "sha256": "00be54f67a814a45737c2ae93c176744662b514a5f590f25aaf5cf364f2630d2"
+  },
+  {
+   "role": "table",
+   "dataset": "R2-spy-volatility.dm_tests",
+   "path": "dm_tests.csv",
+   "sha256": "8ee46cb09d3dc3a9af7370a3e0b79198bc295257cd3b9306c52c3744e5cb8450"
+  },
+  {
+   "role": "table",
+   "dataset": "R2-spy-volatility.vol_targeting",
+   "path": "vol_targeting.csv",
+   "sha256": "f8a221bc66239a40a3b963f2efb40d02ed5f0b44172062f042275938eb29f25d"
+  }
+ ],
+ "results": {
+  "metrics": {
+   "evidence_by_lambda.50.0": 12250.791263624455,
+   "evidence_by_lambda.100.0": 12254.786736578439,
+   "evidence_by_lambda.250.0": 12247.950105461516,
+   "evidence_by_lambda.500.0": 12238.341817314762,
+   "evidence_by_lambda.1000.0": 12227.953179032169,
+   "evidence_by_lambda.2500.0": 12214.93511412066,
+   "dm_bocpd_vs_ewma.mean_diff": 0.004308010992053327,
+   "dm_bocpd_vs_ewma.t": 0.3114605476315823,
+   "dm_bocpd_vs_ewma.p_less": 0.6222747346252272,
+   "dm_bocpd_vs_ewma.p_greater": 0.3777252653747728,
+   "dm_bocpd_vs_ewma.n": 2742.0,
+   "sharpe_diff_bocpd_minus_ewma": 0.04567082530459032,
+   "p_H16": 0.1025
+  }
+ },
+ "started_at": "2026-11-30T06:58:33Z",
+ "finished_at": "2026-11-30T06:58:33Z"
+}

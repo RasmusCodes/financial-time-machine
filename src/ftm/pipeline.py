@@ -32,21 +32,38 @@ FUND_METRICS = ["revenue_yoy", "gross_margin", "operating_margin", "capex_to_rev
 DETECTOR_OUTPUTS_ONLY = {"credit_spread_baa"}     # Moody's via FRED: publish detector outputs only
 
 
+LEVEL_KEYS = ("mean", "sd", "median", "mad_sd", "min", "max", "within_sd", "robust_noise_sd", "ar1_sd_levels")
+
+
 def apply_publication_policy(res: dict) -> dict:
-    """Remove third-party values that may not be redistributed (keeps detector outputs and regime means)."""
+    """Remove third-party levels that may not be redistributed.
+
+    For detector-outputs-only series nothing that reconstructs the level path is kept: no observations, no regime
+    means (many short regimes would trace the series), no before/after levels. What remains: dates, change
+    probabilities, run lengths, change dates and the size of each change (a difference).
+    """
     if res.get("metric") in DETECTOR_OUTPUTS_ONLY:
         res.pop("derived_values", None)
         res["observations"] = [{k: o[k] for k in ("date", "known_at") if k in o} for o in res.get("observations", [])]
+        for k in LEVEL_KEYS:
+            (res.get("process") or {}).pop(k, None)
+        hz = res.get("hindsight") or {}
+        hz["segments"] = [{k: s[k] for k in ("start", "end", "n") if k in s} for s in hz.get("segments", [])]
+        cur = res.get("current") or {}
+        if isinstance(cur.get("latest_hindsight_change"), dict):
+            cur["latest_hindsight_change"].pop("comparison", None)
         for a in res.get("alerts", []):
             a.get("evidence", {}).pop("observations", None)
+            cmp_ = a.get("comparison", {})
             for side in ("before", "after"):
-                d = a.get("comparison", {}).get(side)
-                if isinstance(d, dict):
-                    for k in ("min", "max", "median"):
-                        d.pop(k, None)
-        for s in (res.get("hindsight") or {}).get("segments", []):
-            s.pop("sd", None)
-        res["values_withheld"] = "third-party series (Moody's via FRED): only detector outputs and regime means are published"
+                cmp_.pop(side, None)
+            c = a.get("classification", {})
+            mag = c.get("magnitude")
+            if mag is not None:
+                verb = {"deterioration": "deteriorated", "improvement": "improved"}.get(c.get("assessment"), "shifted")
+                a["title"] = f"Credit spreads shifted: {verb} {mag:+.2f} pp"
+        res["values_withheld"] = ("third-party series (Moody's via FRED): levels are not published; only change dates, "
+                                  "probabilities and change sizes")
     return res
 INDUSTRY_KIND = {"orders": "industry_orders_yoy", "shipments": "industry_shipments_yoy", "pricing": "industry_ppi_yoy"}
 

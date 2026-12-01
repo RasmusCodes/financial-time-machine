@@ -1,0 +1,13 @@
+experiment,family,detector,setting,threshold,reps,detected,fa_before_rate,sadd_mean,sadd_median,sadd_p90,sadd_mean_censored,post_hoc
+E7,corr,bocpd_corr,"{'rho0': 0.2, 'rho1': 0.7}",0.467579,250,0.688,0.348,92.5407,27,276.7,188.468,False
+E7,corr,bocpd_corr,"{'rho0': 0.6, 'rho1': 0.0}",0.467579,250,0.804,0.396,57.6517,17,208,124.752,False
+E7,corr,two_window_corr,"{'rho0': 0.2, 'rho1': 0.7}",2.59345,250,0.984,0.288,30.7073,25,46.5,36.616,False
+E7,corr,two_window_corr,"{'rho0': 0.6, 'rho1': 0.0}",2.59345,250,0.98,0.276,26.6531,22,39.6,34.12,False
+E7,corr,bocpd_corr_w50,"{'rho0': 0.2, 'rho1': 0.7}",0.5561,250,0.956,0.384,32.7782,24,44,48.936,True
+E7,corr,bocpd_corr_w50,"{'rho0': 0.6, 'rho1': 0.0}",0.5561,250,0.932,0.396,29.1288,20,44,54.348,True
+E7,beta,bocpd_beta,"{'b0': 1.0, 'b1': 1.5}",0.439793,250,0.784,0.344,99.8724,41.5,301,164.7,False
+E7,beta,bocpd_beta,"{'b0': 1.0, 'b1': 0.5}",0.439793,250,0.732,0.368,93.7104,37,279.8,175.796,False
+E7,beta,two_window_beta,"{'b0': 1.0, 'b1': 1.5}",2.67769,250,0.92,0.236,54.7913,28,104,82.408,False
+E7,beta,two_window_beta,"{'b0': 1.0, 'b1': 0.5}",2.67769,250,0.884,0.24,46.9412,28,93,87.896,False
+E7,beta,bocpd_beta_w50,"{'b0': 1.0, 'b1': 1.5}",0.583493,250,0.792,0.336,75.4495,40,198.3,142.956,True
+E7,beta,bocpd_beta_w50,"{'b0': 1.0, 'b1': 0.5}",0.583493,250,0.764,0.32,66.4974,30,184,145.204,True

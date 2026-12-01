@@ -1,0 +1,53 @@
+{
+ "schema": "ftm.experiment/1",
+ "experiment_id": "X1-naive-rule-baseline",
+ "title": "Post hoc: naive two-window rule as a baseline for R1",
+ "data_class": "historical",
+ "model_version": "ftm-0.1.0",
+ "package_version": "0.1.0",
+ "started_at": "2026-12-01T14:53:15Z",
+ "finished_at": "2026-12-01T14:53:15Z",
+ "code": {
+  "commit": "88c10d993780e0928475a212f56428fc173b73a3",
+  "dirty": true,
+  "source_sha256": "36c91c4b84f9d7839238d2ac3a64ff5c0e09a1d8c4dcfde2d00fbd7f601b5f9d"
+ },
+ "environment": {
+  "python": "3.12.10",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "numpy": "2.5.5",
+  "pandas": "3.1.1"
+ },
+ "seeds": {},
+ "settings": {
+  "recent_quarters": 2,
+  "previous_quarters": 8,
+  "refractory": 4,
+  "confirmation": "same as R1",
+  "status": "exploratory, added after reading R1"
+ },
+ "data": [],
+ "hypotheses": [],
+ "verdicts": [],
+ "metrics": {
+  "rate_monitor": 0.6996699669966997,
+  "rate_naive": 0.6290018832391714,
+  "fisher_two_sided_p": 0.04110237136830037,
+  "flags_monitor": 303,
+  "flags_naive": 531
+ },
+ "tables": {
+  "summary": {
+   "path": "summary.csv",
+   "sha256": "c192db2556652fa01c5f27236929f4786f6ff78f422b3c58291cf6c570111af0",
+   "rows": 2
+  },
+  "naive_flags": {
+   "path": "naive_flags.csv",
+   "sha256": "363cb4374f8389e201a339a4c7c7c081a67b917f6d6d009007e2521de22d8399",
+   "rows": 578
+  }
+ },
+ "notes": "Exploratory (post hoc). Not part of the pre-registration.",
+ "figures": {}
+}

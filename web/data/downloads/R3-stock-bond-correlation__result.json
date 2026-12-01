@@ -1,0 +1,88 @@
+{
+ "schema": "ftm.experiment/1",
+ "experiment_id": "R3-stock-bond-correlation",
+ "title": "Stock-bond correlation regimes: detection and density forecasts",
+ "data_class": "historical",
+ "model_version": "ftm-0.1.0",
+ "package_version": "0.1.0",
+ "started_at": "2026-11-30T06:58:34Z",
+ "finished_at": "2026-11-30T06:58:34Z",
+ "code": {
+  "commit": "88c10d993780e0928475a212f56428fc173b73a3",
+  "dirty": false,
+  "source_sha256": "09bf3102a1096e3b4ba37a3ee2f4bcae2dcbe3536ccbe86ccc2d127351c18984"
+ },
+ "environment": {
+  "python": "3.12.10",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "numpy": "2.5.5",
+  "pandas": "3.1.1"
+ },
+ "seeds": {},
+ "settings": {
+  "frequency": "weekly",
+  "test": "2016-2026-11",
+  "hazard": "1/104",
+  "prior": "Inverse-Wishart nu0=5 fitted on the first 52 weeks",
+  "scaling": "each series divided by its first-52-week sd"
+ },
+ "data": [
+  {
+   "dataset": "yahoo.daily.SPY",
+   "licence": "vendor-derived-only"
+  },
+  {
+   "dataset": "treasury.par_curve",
+   "licence": "public-domain"
+  }
+ ],
+ "hypotheses": [],
+ "verdicts": [
+  {
+   "id": "H17",
+   "statement": "BOCPD (Inverse-Wishart) one-week predictive log score beats a rolling 52-week Gaussian (test)",
+   "result": "supported",
+   "evidence": "mean log score BOCPD -3.4570 vs rolling -3.6430 (EWMA -3.5461); DM t = 2.40, p = 0.0082"
+  }
+ ],
+ "metrics": {
+  "dm_vs_rolling": {
+   "mean_diff": 0.18604767326779192,
+   "t": 2.400363520090438,
+   "p_less": 0.9918106013866952,
+   "p_greater": 0.008189398613304805,
+   "n": 570
+  },
+  "dm_vs_ewma": {
+   "mean_diff": 0.08910849245596457,
+   "t": 1.7207808108992986,
+   "p_less": 0.9573546971134369,
+   "p_greater": 0.0426453028865631,
+   "n": 570
+  }
+ },
+ "tables": {
+  "log_scores": {
+   "path": "log_scores.csv",
+   "sha256": "56054901f2a87ab935a92e581d9cc4a0f2c8fe6cab9cb7c0acf7ed3a9e328a4b",
+   "rows": 3
+  },
+  "bocpd_regimes": {
+   "path": "bocpd_regimes.csv",
+   "sha256": "862442a13ac06eb4a3e61faf7e28dc69267d26ff04976e81670f73aa788c1991",
+   "rows": 25
+  },
+  "rolling26_sign_changes": {
+   "path": "rolling26_sign_changes.csv",
+   "sha256": "dbb06cb62da7e90d6244a67b2b132f83692e1f7714e7d5068b216be97260dffd",
+   "rows": 69
+  },
+  "posterior_corr_weekly": {
+   "path": "posterior_corr_weekly.csv",
+   "sha256": "0a9f8f0a3103730abe89aca6318e4a1d7fcfaca56791d3eb80bea3f72ac32a89",
+   "rows": 1765
+  }
+ },
+ "notes": "",
+ "figures": {}
+}

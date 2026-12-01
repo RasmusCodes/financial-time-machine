@@ -1,0 +1,46 @@
+{
+ "schema": "ftm.experiment/1",
+ "experiment_id": "E1-operating-curves",
+ "title": "Operating characteristics: delay versus false alarms",
+ "data_class": "synthetic",
+ "model_version": "ftm-0.1.0",
+ "package_version": "0.1.0",
+ "started_at": "2026-11-30T00:46:17Z",
+ "finished_at": "2026-11-30T00:51:29Z",
+ "code": {
+  "commit": "88c10d993780e0928475a212f56428fc173b73a3",
+  "dirty": false,
+  "source_sha256": "09bf3102a1096e3b4ba37a3ee2f4bcae2dcbe3536ccbe86ccc2d127351c18984"
+ },
+ "environment": {
+  "python": "3.12.10",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "numpy": "2.5.5",
+  "pandas": "3.1.1"
+ },
+ "seeds": {
+  "master": 1900000
+ },
+ "settings": {
+  "tau": 100,
+  "deltas": [
+   0.5,
+   1.0,
+   2.0
+  ],
+  "paths": 300
+ },
+ "data": [],
+ "hypotheses": [],
+ "verdicts": [],
+ "metrics": {},
+ "tables": {
+  "curves": {
+   "path": "curves.csv",
+   "sha256": "defbb90d9b2c66320e1b14f27d120c54e632b21a17844ce3b4dc2c8770128044",
+   "rows": 468
+  }
+ },
+ "notes": "CED = delay conditional on no alarm before the change",
+ "figures": {}
+}

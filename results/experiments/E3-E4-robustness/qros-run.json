@@ -1,0 +1,158 @@
+{
+ "schema": "qros.run-manifest/1",
+ "project": "financial-time-machine",
+ "experiment": {
+  "name": "Heavy tails, outliers, autocorrelation, GARCH and prior misspecification",
+  "family": "E3-synthetic",
+  "model": "ftm",
+  "model_version": "ftm-0.1.0",
+  "tags": [
+   "synthetic"
+  ],
+  "hypothesis": null
+ },
+ "code": {
+  "repo": "RasmusCodes/financial-time-machine",
+  "language": "python",
+  "commit": "88c10d993780e0928475a212f56428fc173b73a3",
+  "dirty": false,
+  "source_sha256": "09bf3102a1096e3b4ba37a3ee2f4bcae2dcbe3536ccbe86ccc2d127351c18984",
+  "command": [
+   "python",
+   "scripts/run_experiments.py",
+   "--exp",
+   "E3-E4-robustness"
+  ]
+ },
+ "params": {
+  "arl0_nominal": 500.0,
+  "noises": {
+   "gaussian": {},
+   "t5": {
+    "noise": "t",
+    "df": 5.0
+   },
+   "t3": {
+    "noise": "t",
+    "df": 3.0
+   },
+   "outliers_1pct": {
+    "noise": "gaussian",
+    "outlier_prob": 0.01,
+    "outlier_scale": 6.0
+   },
+   "ar_0.3": {
+    "noise": "gaussian",
+    "phi": 0.3
+   },
+   "ar_0.6": {
+    "noise": "gaussian",
+    "phi": 0.6
+   },
+   "garch": {
+    "noise": "garch"
+   }
+  },
+  "paths": 200,
+  "reps": 200,
+  "tau": 250,
+  "n": 650
+ },
+ "seed": 3000000,
+ "data": [
+  {
+   "role": "table",
+   "dataset": "E3-E4-robustness.robustness",
+   "path": "robustness.csv",
+   "sha256": "a954211449fbe5e598b83f1a8ccf643d89c802a271f5797f91dd4d2b528c5896"
+  },
+  {
+   "role": "table",
+   "dataset": "E3-E4-robustness.prior_sensitivity",
+   "path": "prior_sensitivity.csv",
+   "sha256": "c27661adda527dee848a61bc34174c78b7d1584cdc698155c50b7afcc1cda8a2"
+  },
+  {
+   "role": "table",
+   "dataset": "E3-E4-robustness.robust_calibration",
+   "path": "robust_calibration.csv",
+   "sha256": "ada4ef9ad05e5e564328d30a0eda1ad7a632e58d34b751286f1c92a502666e01"
+  }
+ ],
+ "results": {
+  "metrics": {
+   "arl0_ratio.gaussian.bocpd": 0.93336,
+   "arl0_ratio.gaussian.cusum_selfstart": 1.02887,
+   "arl0_ratio.gaussian.glr_selfstart": 0.8182699999999999,
+   "arl0_ratio.gaussian.two_window_mean": 1.06166,
+   "arl0_ratio.gaussian.page_hinkley": 0.9389400000000001,
+   "arl0_ratio.gaussian.bocpd_w50": 0.99797,
+   "arl0_ratio.gaussian.bocpd_huber": 0.9993,
+   "arl0_ratio.gaussian.cusum_selfstart_huber": 0.87474,
+   "arl0_ratio.gaussian.bocpd_prewhiten": 1.19466,
+   "arl0_ratio.gaussian.cusum_selfstart_prewhiten": 1.26603,
+   "arl0_ratio.t5.bocpd": 0.23793999999999998,
+   "arl0_ratio.t5.cusum_selfstart": 0.55216,
+   "arl0_ratio.t5.glr_selfstart": 0.21785,
+   "arl0_ratio.t5.two_window_mean": 1.28326,
+   "arl0_ratio.t5.page_hinkley": 1.04445,
+   "arl0_ratio.t5.bocpd_w50": 0.22828,
+   "arl0_ratio.t5.bocpd_huber": 0.77358,
+   "arl0_ratio.t5.cusum_selfstart_huber": 0.71065,
+   "arl0_ratio.t5.bocpd_prewhiten": 0.11713,
+   "arl0_ratio.t5.cusum_selfstart_prewhiten": 0.5606599999999999,
+   "arl0_ratio.t3.bocpd": 0.10773999999999999,
+   "arl0_ratio.t3.cusum_selfstart": 0.33551,
+   "arl0_ratio.t3.glr_selfstart": 0.14328,
+   "arl0_ratio.t3.two_window_mean": 1.79488,
+   "arl0_ratio.t3.page_hinkley": 0.86105,
+   "arl0_ratio.t3.bocpd_w50": 0.09515000000000001,
+   "arl0_ratio.t3.bocpd_huber": 0.76806,
+   "arl0_ratio.t3.cusum_selfstart_huber": 0.6951799999999999,
+   "arl0_ratio.t3.bocpd_prewhiten": 0.02247,
+   "arl0_ratio.t3.cusum_selfstart_prewhiten": 0.24627000000000002,
+   "arl0_ratio.outliers_1pct.bocpd": 0.15084999999999998,
+   "arl0_ratio.outliers_1pct.cusum_selfstart": 0.3536,
+   "arl0_ratio.outliers_1pct.glr_selfstart": 0.17855000000000001,
+   "arl0_ratio.outliers_1pct.two_window_mean": 1.23345,
+   "arl0_ratio.outliers_1pct.page_hinkley": 0.34384,
+   "arl0_ratio.outliers_1pct.bocpd_w50": 0.11212000000000001,
+   "arl0_ratio.outliers_1pct.bocpd_huber": 0.68103,
+   "arl0_ratio.outliers_1pct.cusum_selfstart_huber": 0.86068,
+   "arl0_ratio.outliers_1pct.bocpd_prewhiten": 0.06398,
+   "arl0_ratio.outliers_1pct.cusum_selfstart_prewhiten": 0.22388,
+   "arl0_ratio.ar_0.3.bocpd": 0.17278,
+   "arl0_ratio.ar_0.3.cusum_selfstart": 0.19849,
+   "arl0_ratio.ar_0.3.glr_selfstart": 0.23662,
+   "arl0_ratio.ar_0.3.two_window_mean": 0.21405000000000002,
+   "arl0_ratio.ar_0.3.page_hinkley": 0.18300999999999998,
+   "arl0_ratio.ar_0.3.bocpd_w50": 0.16478,
+   "arl0_ratio.ar_0.3.bocpd_huber": 0.16116,
+   "arl0_ratio.ar_0.3.cusum_selfstart_huber": 0.1834,
+   "arl0_ratio.ar_0.3.bocpd_prewhiten": 1.09201,
+   "arl0_ratio.ar_0.3.cusum_selfstart_prewhiten": 1.17522,
+   "arl0_ratio.ar_0.6.bocpd": 0.04927,
+   "arl0_ratio.ar_0.6.cusum_selfstart": 0.07236,
+   "arl0_ratio.ar_0.6.glr_selfstart": 0.07695,
+   "arl0_ratio.ar_0.6.two_window_mean": 0.05306,
+   "arl0_ratio.ar_0.6.page_hinkley": 0.06012,
+   "arl0_ratio.ar_0.6.bocpd_w50": 0.0237,
+   "arl0_ratio.ar_0.6.bocpd_huber": 0.04457,
+   "arl0_ratio.ar_0.6.cusum_selfstart_huber": 0.07225,
+   "arl0_ratio.ar_0.6.bocpd_prewhiten": 0.86829,
+   "arl0_ratio.ar_0.6.cusum_selfstart_prewhiten": 1.0703699999999998,
+   "arl0_ratio.garch.bocpd": 0.47068,
+   "arl0_ratio.garch.cusum_selfstart": 0.55037,
+   "arl0_ratio.garch.glr_selfstart": 0.53095,
+   "arl0_ratio.garch.two_window_mean": 0.93206,
+   "arl0_ratio.garch.page_hinkley": 0.76563,
+   "arl0_ratio.garch.bocpd_w50": 0.26547000000000004,
+   "arl0_ratio.garch.bocpd_huber": 0.47961000000000004,
+   "arl0_ratio.garch.cusum_selfstart_huber": 0.49593,
+   "arl0_ratio.garch.bocpd_prewhiten": 0.40649,
+   "arl0_ratio.garch.cusum_selfstart_prewhiten": 0.45255
+  }
+ },
+ "started_at": "2026-11-30T01:33:20Z",
+ "finished_at": "2026-11-30T01:33:20Z"
+}

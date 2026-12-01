@@ -1,0 +1,4 @@
+detector,arl0_mean,arl0_median,censored_share,arl0_se
+bocpd_var,189.824,135,0,10.9164
+cusum_logsq,237.236,163,0,15.0726
+two_window_var,88.724,63,0,6.00235

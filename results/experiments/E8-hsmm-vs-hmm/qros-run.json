@@ -1,0 +1,55 @@
+{
+ "schema": "qros.run-manifest/1",
+ "project": "financial-time-machine",
+ "experiment": {
+  "name": "Hidden semi-Markov versus hidden Markov regimes",
+  "family": "E8-synthetic",
+  "model": "ftm",
+  "model_version": "ftm-0.1.0",
+  "tags": [
+   "synthetic"
+  ],
+  "hypothesis": null
+ },
+ "code": {
+  "repo": "RasmusCodes/financial-time-machine",
+  "language": "python",
+  "commit": "88c10d993780e0928475a212f56428fc173b73a3",
+  "dirty": false,
+  "source_sha256": "09bf3102a1096e3b4ba37a3ee2f4bcae2dcbe3536ccbe86ccc2d127351c18984",
+  "command": [
+   "python",
+   "scripts/run_experiments.py",
+   "--exp",
+   "E8-hsmm-vs-hmm"
+  ]
+ },
+ "params": {
+  "T": 2000,
+  "duration": "negative binomial mean 60 dispersion 20",
+  "means": [
+   0,
+   1.2
+  ],
+  "pairs": 20,
+  "D": 300
+ },
+ "seed": 8000000,
+ "data": [
+  {
+   "role": "table",
+   "dataset": "E8-hsmm-vs-hmm.pairs",
+   "path": "pairs.csv",
+   "sha256": "11825de92cd74608e674b87680c610be17acdd39765043b818bbb1b18065bc11"
+  }
+ ],
+ "results": {
+  "metrics": {
+   "hsmm_wins": 12.0,
+   "f1_hsmm": 0.7727988446599763,
+   "f1_hmm": 0.8400652896238008
+  }
+ },
+ "started_at": "2026-11-30T01:53:14Z",
+ "finished_at": "2026-11-30T01:53:15Z"
+}

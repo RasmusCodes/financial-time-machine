@@ -73,7 +73,7 @@ def main():
     parts.append(T.md(sc[["Hypothesis", "Experiment", "Data", "Result", "Evidence"]]) if not sc.empty else "_(no results)_")
     if not ptab.empty:
         parts.append("\nReal-data p-values, raw and Holm-adjusted across the five registered tests:\n")
-        parts.append(T.md(ptab, {"p (raw)": "{:.4f}", "p (Holm, 5 tests)": "{:.4f}"}))
+        parts.append(T.md(ptab, {"p (raw)": "{:.2g}", "p (Holm, 5 tests)": "{:.2g}"}))
     parts.append("\n## 3. Synthetic experiments (known truth)\n")
     parts.append("### E2 - detection delay at a matched false-alarm rate\n")
     parts.append("Mean steady-state detection delay in observations (share of changes detected within 400 observations), "
@@ -109,7 +109,9 @@ def main():
     g = T.tab("E6-volatility", "garch_null")
     if not g.empty:
         parts.append("\nFalse alarms when volatility clusters (GARCH(1,1), no regime change), ARL0:\n")
-        parts.append(T.md(g[["detector", "arl0_mean", "arl0_median"]], {"arl0_mean": "{:.0f}", "arl0_median": "{:.0f}"}))
+        g = g.assign(detector=g["detector"].map(lambda m: T.DET_LABEL.get(m, m)))
+        parts.append(T.md(g[["detector", "arl0_mean", "arl0_median"]].rename(columns={"detector": "Detector"}),
+                          {"arl0_mean": "{:.0f}", "arl0_median": "{:.0f}"}))
     parts.append(n("e6"))
     parts.append("\n### E7 - correlation and relationship breaks\n")
     parts.append(T.md(T.pair_table("E7-correlation-beta")))
@@ -140,7 +142,8 @@ def main():
         parts.append(f"\n![{cap}](figures/{fig})\n")
         parts.append(n("case_" + fig.split(".")[0], ""))
     if not recent.empty:
-        parts.append("\nEconomically meaningful alerts on fundamentals raised since January 2025 (point in time):\n")
+        parts.append("\nEconomically meaningful alerts on fundamentals, orders and customer concentration raised since "
+                     "January 2025 (dates are when the alarm and the classification became possible):\n")
         parts.append(T.md(recent.head(25)))
     parts.append("\n### R1 - do economically meaningful alerts persist?\n")
     if r1:
@@ -166,11 +169,18 @@ def main():
             parts.append("\nOnline detection against the hindsight segmentation (Fearnhead MAP with all data):\n")
             parts.append(T.md(ds, {"detected_share": "{:.2f}", "median_delay": "{:.1f}", "mean_delay": "{:.1f}"}))
     parts.append(n("r1"))
+    x1 = T.tab("X1-naive-rule-baseline", "summary")
+    if not x1.empty:
+        parts.append("\n" + n("x1") + "\n")
+        parts.append(T.md(x1, {"rate": "{:.3f}", "ci_lo": "{:.3f}", "ci_hi": "{:.3f}"}))
+        parts.append("\n" + n("x1_after"))
     parts.append("\n### R2 - volatility regimes in a systematic setting (SPY, backtest)\n")
     fl = T.tab("R2-spy-volatility", "forecast_losses")
     if not fl.empty:
         parts.append("One-day-ahead variance forecasts, mean QLIKE loss (lower is better):\n")
-        parts.append(T.md(fl.pivot(index="forecaster", columns="period", values="qlike").reset_index(), {}))
+        q = fl.pivot(index="forecaster", columns="period", values="qlike").reset_index()
+        q = q[["forecaster"] + [c for c in ("train", "validation", "test") if c in q.columns]]
+        parts.append(T.md(q, {c: "{:.4f}" for c in ("train", "validation", "test")}))
         parts.append("\nDiebold-Mariano tests on the test period (negative mean difference = BOCPD better):\n")
         parts.append(T.md(T.tab("R2-spy-volatility", "dm_tests")[["comparison", "mean_diff", "t", "p_less", "n"]],
                           {"mean_diff": "{:.5f}", "t": "{:.2f}", "p_less": "{:.3f}"}))
@@ -186,13 +196,18 @@ def main():
         parts.append(T.md(ls, {"mean_log_score": "{:.4f}"}))
         parts.append("\n![Stock-bond correlation](figures/report_stock_bond_corr.png)\n")
     parts.append(n("r3"))
+    x2 = T.tab("X2-tails-vs-regimes", "log_scores")
+    if not x2.empty:
+        parts.append("\nX2 (post hoc), test-period mean log scores:\n")
+        parts.append(T.md(x2, {"mean_log_score_test": "{:.4f}"}))
     parts.append("\n## 5. Failed experiments, negative results and surprises\n")
     parts.append(n("failures"))
     parts.append("\n## 6. Limitations\n")
     parts.append(n("limitations", STATIC_LIMITS))
     parts.append("\n## 7. Reproduce\n")
     parts.append(STATIC_REPRO)
-    (ROOT / "docs" / "REPORT.md").write_text("\n".join(parts) + "\n", encoding="utf-8")
+    text = "\n\n".join(p.strip("\n") for p in parts if p and p.strip())
+    (ROOT / "docs" / "REPORT.md").write_text(text + "\n", encoding="utf-8")
     print("wrote docs/REPORT.md")
 
 

@@ -1,0 +1,83 @@
+{
+ "schema": "qros.run-manifest/1",
+ "project": "financial-time-machine",
+ "experiment": {
+  "name": "Matched-ARL0 comparison across shift sizes",
+  "family": "E2-synthetic",
+  "model": "ftm",
+  "model_version": "ftm-0.1.0",
+  "tags": [
+   "synthetic"
+  ],
+  "hypothesis": null
+ },
+ "code": {
+  "repo": "RasmusCodes/financial-time-machine",
+  "language": "python",
+  "commit": "88c10d993780e0928475a212f56428fc173b73a3",
+  "dirty": false,
+  "source_sha256": "09bf3102a1096e3b4ba37a3ee2f4bcae2dcbe3536ccbe86ccc2d127351c18984",
+  "command": [
+   "python",
+   "scripts/run_experiments.py",
+   "--exp",
+   "E2-matched-arl"
+  ]
+ },
+ "params": {
+  "arl0": 500.0,
+  "tau": 250,
+  "horizon": 400,
+  "deltas": [
+   0.25,
+   0.5,
+   0.75,
+   1.0,
+   1.5,
+   2.0,
+   3.0
+  ],
+  "calibration_paths": 300,
+  "replications": 300,
+  "noise": "gaussian iid"
+ },
+ "seed": 1000000,
+ "data": [
+  {
+   "role": "table",
+   "dataset": "E2-matched-arl.delays",
+   "path": "delays.csv",
+   "sha256": "6ef9ea7683ffbcfcbb1b87ee1254858df480163665e1b90e967de7b15d7ba5cc"
+  },
+  {
+   "role": "table",
+   "dataset": "E2-matched-arl.calibration",
+   "path": "calibration.csv",
+   "sha256": "81a6e58657bafe160938dbdd1784d0aee33f892aff61a29a9ecc6ebd84256a5f"
+  }
+ ],
+ "results": {
+  "metrics": {
+   "sadd_mean_delta1.bocpd": 36.676923076923075,
+   "sadd_mean_delta1.bocpd_w50": 12.090301003344482,
+   "sadd_mean_delta1.cusum_oracle": 8.56,
+   "sadd_mean_delta1.cusum_selfstart": 11.776271186440677,
+   "sadd_mean_delta1.glr_selfstart": 9.96,
+   "sadd_mean_delta1.page_hinkley": 11.738983050847457,
+   "sadd_mean_delta1.rolling_z": 142.15508021390374,
+   "sadd_mean_delta1.shiryaev_roberts": 7.3133333333333335,
+   "sadd_mean_delta1.two_window_mean": 29.83703703703704,
+   "calibration.bocpd": 0.293563574552536,
+   "calibration.cusum_oracle": 5.149686813354492,
+   "calibration.shiryaev_roberts": 5.755189895629883,
+   "calibration.cusum_selfstart": 5.117252349853516,
+   "calibration.glr_selfstart": 6.056026935577393,
+   "calibration.page_hinkley": 8.680577278137207,
+   "calibration.rolling_z": 3.272090196609497,
+   "calibration.two_window_mean": 3.4543755054473877,
+   "calibration.bocpd_w50": 0.41914379596710205
+  }
+ },
+ "started_at": "2026-11-30T00:35:18Z",
+ "finished_at": "2026-11-30T00:46:17Z"
+}

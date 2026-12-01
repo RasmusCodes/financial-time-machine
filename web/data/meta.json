@@ -1,0 +1,954 @@
+{
+"schema": "ftm.web-meta/1",
+"generated_at": "2026-12-01T20:19:57Z",
+"model_version": "ftm-0.1.0",
+"companies": [
+{
+"ticker": "CAT",
+"name": "Caterpillar",
+"cik": 18230,
+"sector": "Machinery",
+"fiscal_year_end": "12-31",
+"benchmark": "SPY",
+"industry": {
+"orders": {
+"fred": "A33CNO",
+"label": "US new orders, construction machinery (Census M3)"
+},
+"shipments": {
+"fred": "A33CVS",
+"label": "US shipments, construction machinery (Census M3)"
+},
+"pricing": {
+"fred": "PCU333120333120",
+"label": "PPI, construction machinery (BLS)"
+}
+},
+"notes": "Total sales and revenues include Financial Products revenues, which have no cost of goods sold, so the gross margin here (total revenues minus cost of goods sold) runs a few points above the Machinery, Energy and Transportation margin; it is consistent over time. Dealer inventory swings move reported sales."
+},
+{
+"ticker": "FTAI",
+"name": "FTAI Aviation",
+"cik": 1590364,
+"sector": "Aerospace leasing and engine products",
+"fiscal_year_end": "12-31",
+"benchmark": "SPY",
+"industry": {
+"orders": {
+"fred": "ANAPNO",
+"label": "US new orders, nondefense aircraft and parts (Census M3)"
+},
+"pricing": {
+"fred": "PCU336412336412",
+"label": "PPI, aircraft engines and engine parts (BLS)"
+}
+},
+"exclude_metrics": [
+"gross_margin",
+"inventory_days",
+"cash_conversion_cycle"
+],
+"exclusion_reason": "FTAI tags cost of sales for aerospace products only (from 2021); leasing revenue has no matching cost line (its costs are depreciation and interest), so revenue minus that cost is not a gross margin, and inventory days on that cost base are not comparable over time.",
+"notes": "Fortress Transportation and Infrastructure until the 2022 spin-off of FTAI Infrastructure; history before August 2022 includes infrastructure businesses, a structural change the detectors should see. No operating-income line is tagged."
+},
+{
+"ticker": "AAOI",
+"name": "Applied Optoelectronics",
+"cik": 1158114,
+"sector": "Optical components",
+"fiscal_year_end": "12-31",
+"benchmark": "SPY",
+"industry": {
+"orders": {
+"fred": "A34XNO",
+"label": "US new orders, communications equipment (Census M3)"
+},
+"shipments": {
+"fred": "A34XVS",
+"label": "US shipments, communications equipment (Census M3)"
+}
+},
+"customer_concentration": "examples/customer_concentration_optical.csv",
+"notes": "A handful of hyperscale and cable-TV customers make up most revenue."
+},
+{
+"ticker": "COHR",
+"name": "Coherent (formerly II-VI)",
+"cik": 820318,
+"sector": "Optical components and lasers",
+"fiscal_year_end": "06-30",
+"benchmark": "SPY",
+"industry": {
+"orders": {
+"fred": "A34XNO",
+"label": "US new orders, communications equipment (Census M3)"
+},
+"pricing": {
+"fred": "PCU334413334413",
+"label": "PPI, semiconductors and related devices (BLS)"
+}
+},
+"customer_concentration": "examples/customer_concentration_optical.csv",
+"notes": "II-VI acquired Coherent Inc. on 1 July 2022 and took its name; revenue roughly doubled by acquisition. The OperatingIncomeLoss tag stops after June 2024 (the line is no longer tagged with the standard element)."
+},
+{
+"ticker": "LITE",
+"name": "Lumentum",
+"cik": 1633978,
+"sector": "Optical components",
+"fiscal_year_end": "06-27",
+"benchmark": "SPY",
+"industry": {
+"orders": {
+"fred": "A34XNO",
+"label": "US new orders, communications equipment (Census M3)"
+}
+},
+"customer_concentration": "examples/customer_concentration_optical.csv",
+"notes": "Spun off from JDSU in 2015; acquired Oclaro (Dec 2018) and NeoPhotonics (Aug 2022)."
+},
+{
+"ticker": "NVDA",
+"name": "NVIDIA",
+"cik": 1045810,
+"sector": "Semiconductors",
+"fiscal_year_end": "01-31",
+"benchmark": "SPY",
+"industry": {
+"shipments": {
+"fred": "A34SVS",
+"label": "US shipments, computers and electronic products (Census M3)"
+},
+"pricing": {
+"fred": "PCU334413334413",
+"label": "PPI, semiconductors and related devices (BLS)"
+}
+},
+"notes": "Data-center demand from 2023 changed revenue growth and margins by an order of magnitude."
+},
+{
+"ticker": "INTC",
+"name": "Intel",
+"cik": 50863,
+"sector": "Semiconductors",
+"fiscal_year_end": "12-26",
+"benchmark": "SPY",
+"industry": {
+"shipments": {
+"fred": "A34SVS",
+"label": "US shipments, computers and electronic products (Census M3)"
+},
+"pricing": {
+"fred": "PCU334413334413",
+"label": "PPI, semiconductors and related devices (BLS)"
+}
+},
+"notes": "Gross margin fell from the 60s to the 30s (percent) between 2021 and 2024."
+},
+{
+"ticker": "NFLX",
+"name": "Netflix",
+"cik": 1065280,
+"sector": "Media",
+"fiscal_year_end": "12-31",
+"benchmark": "SPY",
+"notes": "Operating margin expanded from single digits (2015) to the high 20s."
+},
+{
+"ticker": "CELH",
+"name": "Celsius Holdings",
+"cik": 1341766,
+"sector": "Beverages",
+"fiscal_year_end": "12-31",
+"benchmark": "SPY",
+"industry": {
+"pricing": {
+"fred": "PCU312111312111",
+"label": "PPI, soft drink manufacturing (BLS)"
+}
+},
+"notes": "Hyper-growth after the 2022 PepsiCo distribution deal, then a sharp slowdown in 2024; acquired Alani Nu in 2025."
+},
+{
+"ticker": "AXON",
+"name": "Axon Enterprise",
+"cik": 1069183,
+"sector": "Public safety technology",
+"fiscal_year_end": "12-31",
+"benchmark": "SPY",
+"notes": "Shift from TASER hardware to cloud software subscriptions raised gross margin and backlog."
+}
+],
+"metrics": {
+"revenue_yoy": {
+"label": "Revenue growth (year over year)",
+"unit": "%",
+"family": "fundamentals",
+"freq": "quarterly",
+"model": "mean",
+"materiality": 10.0,
+"bad_direction": "down",
+"alert": "revenue_growth_shift"
+},
+"gross_margin": {
+"label": "Gross margin",
+"unit": "%",
+"family": "fundamentals",
+"freq": "quarterly",
+"model": "mean",
+"materiality": 2.0,
+"bad_direction": "down",
+"alert": "gross_margin_shift"
+},
+"operating_margin": {
+"label": "Operating margin",
+"unit": "%",
+"family": "fundamentals",
+"freq": "quarterly",
+"model": "mean",
+"materiality": 3.0,
+"bad_direction": "down",
+"alert": "operating_margin_shift"
+},
+"capex_to_revenue": {
+"label": "Capex / revenue",
+"unit": "%",
+"family": "fundamentals",
+"freq": "quarterly",
+"model": "mean",
+"materiality": 2.0,
+"bad_direction": null,
+"alert": "capex_shift"
+},
+"cfo_to_revenue": {
+"label": "Operating cash flow / revenue (cash conversion of sales)",
+"unit": "%",
+"family": "fundamentals",
+"freq": "quarterly",
+"model": "mean",
+"materiality": 5.0,
+"bad_direction": "down",
+"alert": "cash_conversion_shift"
+},
+"cash_conversion_cycle": {
+"label": "Cash conversion cycle (DSO + DIO - DPO)",
+"unit": "days",
+"family": "fundamentals",
+"freq": "quarterly",
+"model": "mean",
+"materiality": 15.0,
+"bad_direction": "up",
+"alert": "cash_conversion_shift"
+},
+"inventory_days": {
+"label": "Inventory days (DIO)",
+"unit": "days",
+"family": "fundamentals",
+"freq": "quarterly",
+"model": "mean",
+"materiality": 20.0,
+"bad_direction": "up",
+"alert": "inventory_shift"
+},
+"rpo_yoy": {
+"label": "Backlog (remaining performance obligations) growth, year over year",
+"unit": "%",
+"family": "orders",
+"freq": "quarterly",
+"model": "mean",
+"materiality": 15.0,
+"bad_direction": "down",
+"alert": "order_growth_shift"
+},
+"customer_top1_share": {
+"label": "Largest customer, share of revenue (quarterly)",
+"unit": "%",
+"family": "customers",
+"freq": "quarterly",
+"model": "mean",
+"materiality": 10.0,
+"bad_direction": "up",
+"alert": "customer_concentration_shift"
+},
+"customer_top1_share_annual": {
+"label": "Largest customer, share of revenue (fiscal year)",
+"unit": "%",
+"family": "customers",
+"freq": "annual",
+"model": "mean",
+"materiality": 10.0,
+"bad_direction": "up",
+"alert": "customer_concentration_shift"
+},
+"customer_group_share_annual": {
+"label": "Largest reported customer group, share of revenue (fiscal year)",
+"unit": "%",
+"family": "customers",
+"freq": "annual",
+"model": "mean",
+"materiality": 10.0,
+"bad_direction": "up",
+"alert": "customer_concentration_shift"
+},
+"industry_orders_yoy": {
+"label": "Industry new orders, year over year (Census M3)",
+"unit": "%",
+"family": "orders",
+"freq": "monthly",
+"model": "ar1",
+"materiality": 10.0,
+"bad_direction": "down",
+"alert": "order_growth_shift"
+},
+"industry_shipments_yoy": {
+"label": "Industry shipments, year over year (Census M3)",
+"unit": "%",
+"family": "shipments",
+"freq": "monthly",
+"model": "ar1",
+"materiality": 10.0,
+"bad_direction": "down",
+"alert": "shipment_shift"
+},
+"industry_ppi_yoy": {
+"label": "Industry producer prices, year over year (BLS PPI)",
+"unit": "%",
+"family": "pricing",
+"freq": "monthly",
+"model": "ar1",
+"materiality": 3.0,
+"bad_direction": null,
+"alert": "pricing_shift"
+},
+"realized_vol": {
+"label": "Realised volatility (weekly, log variance)",
+"unit": "log variance",
+"family": "market",
+"freq": "weekly",
+"model": "ar1",
+"materiality": 0.525,
+"bad_direction": "up",
+"alert": "volatility_shift"
+},
+"abnormal_volume": {
+"label": "Abnormal dollar volume (log vs trailing 52-week median)",
+"unit": "log",
+"family": "market",
+"freq": "weekly",
+"model": "ar1",
+"materiality": 0.4,
+"bad_direction": null,
+"alert": "volume_shift"
+},
+"corr_benchmark": {
+"label": "Correlation with the benchmark (weekly returns)",
+"unit": "correlation",
+"family": "market",
+"freq": "weekly",
+"model": "corr",
+"materiality": 0.2,
+"bad_direction": null,
+"alert": "correlation_break"
+},
+"beta_benchmark": {
+"label": "Beta to the benchmark (weekly returns)",
+"unit": "beta",
+"family": "market",
+"freq": "weekly",
+"model": "beta",
+"materiality": 0.3,
+"bad_direction": null,
+"alert": "relationship_break"
+},
+"credit_spread_gz": {
+"label": "Corporate credit spread (Gilchrist-Zakrajsek)",
+"unit": "pp",
+"family": "credit",
+"freq": "monthly",
+"model": "ar1",
+"materiality": 0.5,
+"bad_direction": "up",
+"alert": "credit_spread_shift"
+},
+"credit_spread_baa": {
+"label": "Moody's Baa minus 10-year Treasury",
+"unit": "pp",
+"family": "credit",
+"freq": "weekly",
+"model": "ar1",
+"materiality": 0.5,
+"bad_direction": "up",
+"alert": "credit_spread_shift"
+},
+"stock_bond_corr": {
+"label": "Stock-bond correlation (S&P 500 ETF vs 10-year yield changes)",
+"unit": "correlation",
+"family": "market",
+"freq": "weekly",
+"model": "corr",
+"materiality": 0.2,
+"bad_direction": null,
+"alert": "correlation_break"
+}
+},
+"frequencies": {
+"quarterly": {
+"expected_regime": 20,
+"window": 4,
+"arl0": 40,
+"persistence": 2,
+"burn_in": 8
+},
+"annual": {
+"expected_regime": 8,
+"window": 2,
+"arl0": 15,
+"persistence": 1,
+"burn_in": 4
+},
+"monthly": {
+"expected_regime": 60,
+"window": 12,
+"arl0": 120,
+"persistence": 3,
+"burn_in": 24
+},
+"weekly": {
+"expected_regime": 104,
+"window": 26,
+"arl0": 260,
+"persistence": 8,
+"burn_in": 52
+}
+},
+"thresholds": {
+"quarterly": {
+"cusum_h": 2.6446,
+"mean": 0.30467
+},
+"annual": {
+"cusum_h": 1.7888,
+"mean": 0.3874
+},
+"monthly": {
+"cusum_h": 3.6768,
+"ar1": 0.55801
+},
+"weekly": {
+"cusum_h": 4.4275,
+"ar1": 0.61942,
+"beta": 0.55958,
+"corr": 0.59808,
+"mean": 0.46451
+}
+},
+"calibration": {
+"quarterly.mean": {
+"arl0_target": 40.0,
+"arl0_achieved_on_calibration_paths": 39.9,
+"path_length": 248,
+"burn_in": 8,
+"window": 4,
+"expected_regime": 20.0,
+"note": "",
+"seconds": 25.3
+},
+"annual.mean": {
+"arl0_target": 15.0,
+"arl0_achieved_on_calibration_paths": 14.967,
+"path_length": 94,
+"burn_in": 4,
+"window": 2,
+"expected_regime": 8.0,
+"note": "",
+"seconds": 9.6
+},
+"monthly.ar1": {
+"arl0_target": 120.0,
+"arl0_achieved_on_calibration_paths": 120.44,
+"path_length": 744,
+"burn_in": 24,
+"window": 12,
+"expected_regime": 60.0,
+"note": "",
+"seconds": 99.3
+},
+"weekly.ar1": {
+"arl0_target": 260.0,
+"arl0_achieved_on_calibration_paths": 259.95,
+"path_length": 1612,
+"burn_in": 52,
+"window": 26,
+"expected_regime": 104.0,
+"note": "",
+"seconds": 238.8
+},
+"weekly.beta": {
+"arl0_target": 260.0,
+"arl0_achieved_on_calibration_paths": 259.59,
+"path_length": 1612,
+"burn_in": 52,
+"window": 26,
+"expected_regime": 104.0,
+"note": "",
+"seconds": 216.2
+},
+"weekly.corr": {
+"arl0_target": 260.0,
+"arl0_achieved_on_calibration_paths": 260.25,
+"path_length": 1612,
+"burn_in": 52,
+"window": 26,
+"expected_regime": 104.0,
+"note": "",
+"seconds": 165.3
+},
+"weekly.mean": {
+"arl0_target": 260.0,
+"arl0_achieved_on_calibration_paths": 258.91,
+"path_length": 1612,
+"burn_in": 52,
+"window": 26,
+"expected_regime": 104.0,
+"note": "",
+"seconds": 87.4
+}
+},
+"provenance": [
+{
+"dataset": "fed.gz_spread",
+"source": "Board of Governors of the Federal Reserve System (Favara et al., FEDS Notes 2016; Gilchrist & Zakrajsek 2012)",
+"url": "https://www.federalreserve.gov/econres/notes/feds-notes/ebp_csv.csv",
+"licence": "public-domain",
+"licence_meaning": "U.S. government work; redistributable",
+"retrieved_at": "2026-11-28T15:14:55Z",
+"sha256": "caa16e0619cb5399b9c8f44433868351f01973f9594c50a4f1f87dd0856542c5",
+"time_semantics": "monthly average; updated with a lag, known_at = month end + 45 days (assumed)",
+"notes": ""
+},
+{
+"dataset": "fred.A33CNO",
+"source": "FRED, Federal Reserve Bank of St. Louis",
+"url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=A33CNO",
+"licence": "public-domain",
+"licence_meaning": "U.S. government work; redistributable",
+"retrieved_at": "2026-11-28T15:14:42Z",
+"sha256": "5152c71a2b35a4cb665d1f586296ef39b47b83dbc668c9bc23062758c70d8644",
+"time_semantics": "observation date = period start; known_at = month end + 35 days (assumed)",
+"notes": "Manufacturers' New Orders: Construction Machinery Manufacturing (A33CNO)"
+},
+{
+"dataset": "fred.A33CVS",
+"source": "FRED, Federal Reserve Bank of St. Louis",
+"url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=A33CVS",
+"licence": "public-domain",
+"licence_meaning": "U.S. government work; redistributable",
+"retrieved_at": "2026-11-28T15:14:43Z",
+"sha256": "77e13a978876af43539a55792b1c45c9f08e5e723dd70a65aa2d75468ca41149",
+"time_semantics": "observation date = period start; known_at = month end + 35 days (assumed)",
+"notes": "Manufacturers' Value of Shipments: Construction Machinery Manufacturing (A33CVS)"
+},
+{
+"dataset": "fred.A34SVS",
+"source": "FRED, Federal Reserve Bank of St. Louis",
+"url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=A34SVS",
+"licence": "public-domain",
+"licence_meaning": "U.S. government work; redistributable",
+"retrieved_at": "2026-11-28T15:14:44Z",
+"sha256": "a66851e7a58fadc3603737b15e32fb6837237215e228bc05419006fee2286e0d",
+"time_semantics": "observation date = period start; known_at = month end + 35 days (assumed)",
+"notes": "Manufacturers' Value of Shipments: Computers and Electronic Products (A34SVS)"
+},
+{
+"dataset": "fred.A34XNO",
+"source": "FRED, Federal Reserve Bank of St. Louis",
+"url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=A34XNO",
+"licence": "public-domain",
+"licence_meaning": "U.S. government work; redistributable",
+"retrieved_at": "2026-11-28T15:14:46Z",
+"sha256": "09366e7483840b0774cf0b57c3148fc4abe1d3e1088b19b8192a1493ec1c799a",
+"time_semantics": "observation date = period start; known_at = month end + 35 days (assumed)",
+"notes": "Manufacturers' New Orders: Communications Equipment (A34XNO)"
+},
+{
+"dataset": "fred.A34XVS",
+"source": "FRED, Federal Reserve Bank of St. Louis",
+"url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=A34XVS",
+"licence": "public-domain",
+"licence_meaning": "U.S. government work; redistributable",
+"retrieved_at": "2026-11-28T15:14:47Z",
+"sha256": "5a843d9f02e17811da5332fc5a0b6480b67c436f7560fbc92b60e661e826d0ff",
+"time_semantics": "observation date = period start; known_at = month end + 35 days (assumed)",
+"notes": "Manufacturers' Value of Shipments: Communications Equipment (A34XVS)"
+},
+{
+"dataset": "fred.ANAPNO",
+"source": "FRED, Federal Reserve Bank of St. Louis",
+"url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=ANAPNO",
+"licence": "public-domain",
+"licence_meaning": "U.S. government work; redistributable",
+"retrieved_at": "2026-11-28T15:14:48Z",
+"sha256": "831e18b2043abaa96939740d0f9b296662add45ab9a4a0cd1d453f81aa5af0bf",
+"time_semantics": "observation date = period start; known_at = month end + 35 days (assumed)",
+"notes": "Manufacturers' New Orders: Nondefense Aircraft and Parts (ANAPNO)"
+},
+{
+"dataset": "fred.BAA10Y",
+"source": "FRED, Federal Reserve Bank of St. Louis",
+"url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=BAA10Y",
+"licence": "vendor-derived-only",
+"licence_meaning": "third-party market data; raw values stay local, derived statistics only are exported",
+"retrieved_at": "2026-11-28T15:14:49Z",
+"sha256": "ba047b5add5187dc42a9f85a990cf7e5ce65e0f515d54bf84eb9a6781ca1f6cb",
+"time_semantics": "observation date = period start; known_at = month end + 35 days (assumed)",
+"notes": "Moody's Seasoned Baa Corporate Bond Yield Relative to Yield on 10-Year Treasury Constant Maturity (BAA10Y)"
+},
+{
+"dataset": "fred.PCU312111312111",
+"source": "FRED, Federal Reserve Bank of St. Louis",
+"url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=PCU312111312111",
+"licence": "public-domain",
+"licence_meaning": "U.S. government work; redistributable",
+"retrieved_at": "2026-11-28T15:14:50Z",
+"sha256": "54afe3296de4cf4657296f22cbba8edbac6254fc6b23ab750a28a6936abe21ac",
+"time_semantics": "observation date = period start; known_at = month end + 35 days (assumed)",
+"notes": "Producer Price Index by Industry: Soft Drink Manufacturing (PCU312111312111)"
+},
+{
+"dataset": "fred.PCU333120333120",
+"source": "FRED, Federal Reserve Bank of St. Louis",
+"url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=PCU333120333120",
+"licence": "public-domain",
+"licence_meaning": "U.S. government work; redistributable",
+"retrieved_at": "2026-11-28T15:14:51Z",
+"sha256": "b9cff4a8f6306b760aeed33e06d5cb80e92aea68734a93b92fa963b069d58598",
+"time_semantics": "observation date = period start; known_at = month end + 35 days (assumed)",
+"notes": "Producer Price Index by Industry: Construction Machinery Manufacturing (PCU333120333120)"
+},
+{
+"dataset": "fred.PCU334413334413",
+"source": "FRED, Federal Reserve Bank of St. Louis",
+"url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=PCU334413334413",
+"licence": "public-domain",
+"licence_meaning": "U.S. government work; redistributable",
+"retrieved_at": "2026-11-28T15:14:53Z",
+"sha256": "23d18f23fb7666e3cf6c9a920c65451064d4820120bbcf2a6373e6e5f63c29f5",
+"time_semantics": "observation date = period start; known_at = month end + 35 days (assumed)",
+"notes": "Producer Price Index by Industry: Semiconductor and Related Device Manufacturing (PCU334413334413)"
+},
+{
+"dataset": "fred.PCU336412336412",
+"source": "FRED, Federal Reserve Bank of St. Louis",
+"url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=PCU336412336412",
+"licence": "public-domain",
+"licence_meaning": "U.S. government work; redistributable",
+"retrieved_at": "2026-11-28T15:14:54Z",
+"sha256": "5a24655a76850ad45b8ba284fbbc5c926a0ec6f456556f7953d25edb814a949a",
+"time_semantics": "observation date = period start; known_at = month end + 35 days (assumed)",
+"notes": "Producer Price Index by Industry: Aircraft Engine and Engine Parts Manufacturing (PCU336412336412)"
+},
+{
+"dataset": "sec.companyfacts.AAOI",
+"source": "SEC EDGAR XBRL company facts",
+"url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001158114.json",
+"licence": "public-domain",
+"licence_meaning": "U.S. government work; redistributable",
+"retrieved_at": "2026-11-28T04:17:54Z",
+"sha256": "ed7f04da0730744816e655d4a9411e961e7a19f20a6a3deb1bf4c07cb33aa5a3",
+"time_semantics": "period start/end of each fact; known_at = filing date",
+"notes": "us-gaap standard tags only"
+},
+{
+"dataset": "sec.companyfacts.AXON",
+"source": "SEC EDGAR XBRL company facts",
+"url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001069183.json",
+"licence": "public-domain",
+"licence_meaning": "U.S. government work; redistributable",
+"retrieved_at": "2026-11-28T04:18:12Z",
+"sha256": "26c59c6d23e394a33f8f3c4d7e9a9a7e57974900fe18ee90dd9b045ac0c03abc",
+"time_semantics": "period start/end of each fact; known_at = filing date",
+"notes": "us-gaap standard tags only"
+},
+{
+"dataset": "sec.companyfacts.CAT",
+"source": "SEC EDGAR XBRL company facts",
+"url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000018230.json",
+"licence": "public-domain",
+"licence_meaning": "U.S. government work; redistributable",
+"retrieved_at": "2026-11-28T04:17:50Z",
+"sha256": "0fe50d57bf90ee91f2997ca309353b4b86c2adc192ba9c469623ea7c2f52cfb7",
+"time_semantics": "period start/end of each fact; known_at = filing date",
+"notes": "us-gaap standard tags only"
+},
+{
+"dataset": "sec.companyfacts.CELH",
+"source": "SEC EDGAR XBRL company facts",
+"url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001341766.json",
+"licence": "public-domain",
+"licence_meaning": "U.S. government work; redistributable",
+"retrieved_at": "2026-11-28T04:18:10Z",
+"sha256": "0476ab084005c26525408d0e23a1274b6858f9aed3abae19b320813e10a276fd",
+"time_semantics": "period start/end of each fact; known_at = filing date",
+"notes": "us-gaap standard tags only"
+},
+{
+"dataset": "sec.companyfacts.COHR",
+"source": "SEC EDGAR XBRL company facts",
+"url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000820318.json",
+"licence": "public-domain",
+"licence_meaning": "U.S. government work; redistributable",
+"retrieved_at": "2026-11-28T04:17:57Z",
+"sha256": "d755d49b1067037e8bd7500cdeb8fdc8df53923f988690696c4e4110148d23c2",
+"time_semantics": "period start/end of each fact; known_at = filing date",
+"notes": "us-gaap standard tags only"
+},
+{
+"dataset": "sec.companyfacts.FTAI",
+"source": "SEC EDGAR XBRL company facts",
+"url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001590364.json",
+"licence": "public-domain",
+"licence_meaning": "U.S. government work; redistributable",
+"retrieved_at": "2026-11-28T04:17:53Z",
+"sha256": "d9ee6481c0bc4d99b11f38e19d02e54c51f3d6610c45f364f5ea7a9f95be187e",
+"time_semantics": "period start/end of each fact; known_at = filing date",
+"notes": "us-gaap standard tags only"
+},
+{
+"dataset": "sec.companyfacts.INTC",
+"source": "SEC EDGAR XBRL company facts",
+"url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000050863.json",
+"licence": "public-domain",
+"licence_meaning": "U.S. government work; redistributable",
+"retrieved_at": "2026-11-28T04:18:05Z",
+"sha256": "9c568557a91cfbc234c999183d6434f8bbf7b8ebf2f29577f28d761a9becb59d",
+"time_semantics": "period start/end of each fact; known_at = filing date",
+"notes": "us-gaap standard tags only"
+},
+{
+"dataset": "sec.companyfacts.LITE",
+"source": "SEC EDGAR XBRL company facts",
+"url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001633978.json",
+"licence": "public-domain",
+"licence_meaning": "U.S. government work; redistributable",
+"retrieved_at": "2026-11-28T04:17:59Z",
+"sha256": "eba01ff45ebf4ee4c93d52c30d8d467b1d384e4516ac65ddb919dbea2fb350ed",
+"time_semantics": "period start/end of each fact; known_at = filing date",
+"notes": "us-gaap standard tags only"
+},
+{
+"dataset": "sec.companyfacts.NFLX",
+"source": "SEC EDGAR XBRL company facts",
+"url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001065280.json",
+"licence": "public-domain",
+"licence_meaning": "U.S. government work; redistributable",
+"retrieved_at": "2026-11-28T04:18:08Z",
+"sha256": "fd31bc147b36495f6912e063188aea71434077236f4e995268620b47fda99e61",
+"time_semantics": "period start/end of each fact; known_at = filing date",
+"notes": "us-gaap standard tags only"
+},
+{
+"dataset": "sec.companyfacts.NVDA",
+"source": "SEC EDGAR XBRL company facts",
+"url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001045810.json",
+"licence": "public-domain",
+"licence_meaning": "U.S. government work; redistributable",
+"retrieved_at": "2026-11-28T04:18:01Z",
+"sha256": "19ef503a5770f5660964b3c3aea6937579d9b359da344afe6a9adf59c63d26ff",
+"time_semantics": "period start/end of each fact; known_at = filing date",
+"notes": "us-gaap standard tags only"
+},
+{
+"dataset": "treasury.par_curve.1990",
+"source": "U.S. Department of the Treasury",
+"url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/1990/all?type=daily_treasury_yield_curve&_format=csv",
+"licence": "public-domain",
+"licence_meaning": "U.S. government work; redistributable",
+"retrieved_at": "2026-11-28T15:14:58Z",
+"sha256": "d8d5e4bb7ae2f13ccf03a7f50537723a4a5a37e2ebe85da3e32f53328c411d18",
+"time_semantics": "end-of-day par yields; known the same evening",
+"notes": ""
+},
+{
+"dataset": "treasury.par_curve.2026",
+"source": "U.S. Department of the Treasury",
+"url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2026/all?type=daily_treasury_yield_curve&_format=csv",
+"licence": "public-domain",
+"licence_meaning": "U.S. government work; redistributable",
+"retrieved_at": "2026-11-28T15:15:38Z",
+"sha256": "a37e0a945f074a2246cd17eec5f70494c563d4696d08d6ad47c38150850c7020",
+"time_semantics": "end-of-day par yields; known the same evening",
+"notes": ""
+},
+{
+"dataset": "yahoo.daily.AAOI",
+"source": "Yahoo Finance chart API",
+"url": "https://query1.finance.yahoo.com/v8/finance/chart/AAOI?period1=631152000&period2=1795965340&interval=1d&events=div%7Csplit&includeAdjustedClose=true",
+"licence": "vendor-derived-only",
+"licence_meaning": "third-party market data; raw values stay local, derived statistics only are exported",
+"retrieved_at": "2026-11-28T15:15:40Z",
+"sha256": "d9ae13010159a80c22f194d38503613f27d693237b68d28298f61005dd99b61c",
+"time_semantics": "exchange trading date; close known after the session",
+"notes": "split/dividend-adjusted close used for returns; raw data not redistributed"
+},
+{
+"dataset": "yahoo.daily.AXON",
+"source": "Yahoo Finance chart API",
+"url": "https://query1.finance.yahoo.com/v8/finance/chart/AXON?period1=631152000&period2=1795965343&interval=1d&events=div%7Csplit&includeAdjustedClose=true",
+"licence": "vendor-derived-only",
+"licence_meaning": "third-party market data; raw values stay local, derived statistics only are exported",
+"retrieved_at": "2026-11-28T15:15:44Z",
+"sha256": "0105064a87f581621d21d2091a5f5f243c723a412fed6db24626c234274adfb4",
+"time_semantics": "exchange trading date; close known after the session",
+"notes": "split/dividend-adjusted close used for returns; raw data not redistributed"
+},
+{
+"dataset": "yahoo.daily.CAT",
+"source": "Yahoo Finance chart API",
+"url": "https://query1.finance.yahoo.com/v8/finance/chart/CAT?period1=631152000&period2=1795965338&interval=1d&events=div%7Csplit&includeAdjustedClose=true",
+"licence": "vendor-derived-only",
+"licence_meaning": "third-party market data; raw values stay local, derived statistics only are exported",
+"retrieved_at": "2026-11-28T15:15:39Z",
+"sha256": "df65b5f2e49bc98886c0586c4d859aadf9cbc1c8f80e8ff582813050f9c6d842",
+"time_semantics": "exchange trading date; close known after the session",
+"notes": "split/dividend-adjusted close used for returns; raw data not redistributed"
+},
+{
+"dataset": "yahoo.daily.CELH",
+"source": "Yahoo Finance chart API",
+"url": "https://query1.finance.yahoo.com/v8/finance/chart/CELH?period1=631152000&period2=1795965343&interval=1d&events=div%7Csplit&includeAdjustedClose=true",
+"licence": "vendor-derived-only",
+"licence_meaning": "third-party market data; raw values stay local, derived statistics only are exported",
+"retrieved_at": "2026-11-28T15:15:43Z",
+"sha256": "923316a7b169eb7edef12a39a1cf0995c463eb852cb0ba7d97281e60ceb0aa90",
+"time_semantics": "exchange trading date; close known after the session",
+"notes": "split/dividend-adjusted close used for returns; raw data not redistributed"
+},
+{
+"dataset": "yahoo.daily.COHR",
+"source": "Yahoo Finance chart API",
+"url": "https://query1.finance.yahoo.com/v8/finance/chart/COHR?period1=631152000&period2=1795965340&interval=1d&events=div%7Csplit&includeAdjustedClose=true",
+"licence": "vendor-derived-only",
+"licence_meaning": "third-party market data; raw values stay local, derived statistics only are exported",
+"retrieved_at": "2026-11-28T15:15:41Z",
+"sha256": "a36f58edf29675fed6e9bd5c8d944e17e3719be1fae0f02a8c2d83b6ed24c87a",
+"time_semantics": "exchange trading date; close known after the session",
+"notes": "split/dividend-adjusted close used for returns; raw data not redistributed"
+},
+{
+"dataset": "yahoo.daily.FTAI",
+"source": "Yahoo Finance chart API",
+"url": "https://query1.finance.yahoo.com/v8/finance/chart/FTAI?period1=631152000&period2=1795965339&interval=1d&events=div%7Csplit&includeAdjustedClose=true",
+"licence": "vendor-derived-only",
+"licence_meaning": "third-party market data; raw values stay local, derived statistics only are exported",
+"retrieved_at": "2026-11-28T15:15:40Z",
+"sha256": "e89d739c2ee7957b2a605717e04816d3dace2c5b0fcd7071bca228da0d8b62f8",
+"time_semantics": "exchange trading date; close known after the session",
+"notes": "split/dividend-adjusted close used for returns; raw data not redistributed"
+},
+{
+"dataset": "yahoo.daily.HYG",
+"source": "Yahoo Finance chart API",
+"url": "https://query1.finance.yahoo.com/v8/finance/chart/HYG?period1=631152000&period2=1795965345&interval=1d&events=div%7Csplit&includeAdjustedClose=true",
+"licence": "vendor-derived-only",
+"licence_meaning": "third-party market data; raw values stay local, derived statistics only are exported",
+"retrieved_at": "2026-11-28T15:15:46Z",
+"sha256": "b4f5d4fa73bfd6784db8df81980cca1e8b98515b28d7eae0bc5179fb745274ea",
+"time_semantics": "exchange trading date; close known after the session",
+"notes": "split/dividend-adjusted close used for returns; raw data not redistributed"
+},
+{
+"dataset": "yahoo.daily.IEF",
+"source": "Yahoo Finance chart API",
+"url": "https://query1.finance.yahoo.com/v8/finance/chart/IEF?period1=631152000&period2=1795965345&interval=1d&events=div%7Csplit&includeAdjustedClose=true",
+"licence": "vendor-derived-only",
+"licence_meaning": "third-party market data; raw values stay local, derived statistics only are exported",
+"retrieved_at": "2026-11-28T15:15:45Z",
+"sha256": "aa9ed79ef503038224d378da18a2f93eeec7a5014e808d5f2a9acdd375f34a57",
+"time_semantics": "exchange trading date; close known after the session",
+"notes": "split/dividend-adjusted close used for returns; raw data not redistributed"
+},
+{
+"dataset": "yahoo.daily.INTC",
+"source": "Yahoo Finance chart API",
+"url": "https://query1.finance.yahoo.com/v8/finance/chart/INTC?period1=631152000&period2=1795965342&interval=1d&events=div%7Csplit&includeAdjustedClose=true",
+"licence": "vendor-derived-only",
+"licence_meaning": "third-party market data; raw values stay local, derived statistics only are exported",
+"retrieved_at": "2026-11-28T15:15:42Z",
+"sha256": "52a2158eeaa8e3585d6d550631dab30680b92d279dbb657935fd700afd45bd96",
+"time_semantics": "exchange trading date; close known after the session",
+"notes": "split/dividend-adjusted close used for returns; raw data not redistributed"
+},
+{
+"dataset": "yahoo.daily.LITE",
+"source": "Yahoo Finance chart API",
+"url": "https://query1.finance.yahoo.com/v8/finance/chart/LITE?period1=631152000&period2=1795965341&interval=1d&events=div%7Csplit&includeAdjustedClose=true",
+"licence": "vendor-derived-only",
+"licence_meaning": "third-party market data; raw values stay local, derived statistics only are exported",
+"retrieved_at": "2026-11-28T15:15:41Z",
+"sha256": "73eda5b885a5df0d75c74eacef485720093919feb1da2cc156ffca52dbe65da7",
+"time_semantics": "exchange trading date; close known after the session",
+"notes": "split/dividend-adjusted close used for returns; raw data not redistributed"
+},
+{
+"dataset": "yahoo.daily.LQD",
+"source": "Yahoo Finance chart API",
+"url": "https://query1.finance.yahoo.com/v8/finance/chart/LQD?period1=631152000&period2=1795965346&interval=1d&events=div%7Csplit&includeAdjustedClose=true",
+"licence": "vendor-derived-only",
+"licence_meaning": "third-party market data; raw values stay local, derived statistics only are exported",
+"retrieved_at": "2026-11-28T15:15:46Z",
+"sha256": "09196cdc461ae2642f85845ce4cabc69b59ff97d7619b9134e9a8cc643282377",
+"time_semantics": "exchange trading date; close known after the session",
+"notes": "split/dividend-adjusted close used for returns; raw data not redistributed"
+},
+{
+"dataset": "yahoo.daily.NFLX",
+"source": "Yahoo Finance chart API",
+"url": "https://query1.finance.yahoo.com/v8/finance/chart/NFLX?period1=631152000&period2=1795965342&interval=1d&events=div%7Csplit&includeAdjustedClose=true",
+"licence": "vendor-derived-only",
+"licence_meaning": "third-party market data; raw values stay local, derived statistics only are exported",
+"retrieved_at": "2026-11-28T15:15:43Z",
+"sha256": "31b9d1b636de976314dea5c7c4960d56f1ea4e9cf386f41b563436e19ae54894",
+"time_semantics": "exchange trading date; close known after the session",
+"notes": "split/dividend-adjusted close used for returns; raw data not redistributed"
+},
+{
+"dataset": "yahoo.daily.NVDA",
+"source": "Yahoo Finance chart API",
+"url": "https://query1.finance.yahoo.com/v8/finance/chart/NVDA?period1=631152000&period2=1795965341&interval=1d&events=div%7Csplit&includeAdjustedClose=true",
+"licence": "vendor-derived-only",
+"licence_meaning": "third-party market data; raw values stay local, derived statistics only are exported",
+"retrieved_at": "2026-11-28T15:15:42Z",
+"sha256": "30e0d8e7cb24837440867952fb9fa70c2450e27e0ed4cf3a44d212452b73fb58",
+"time_semantics": "exchange trading date; close known after the session",
+"notes": "split/dividend-adjusted close used for returns; raw data not redistributed"
+},
+{
+"dataset": "yahoo.daily.SPY",
+"source": "Yahoo Finance chart API",
+"url": "https://query1.finance.yahoo.com/v8/finance/chart/SPY?period1=631152000&period2=1795965344&interval=1d&events=div%7Csplit&includeAdjustedClose=true",
+"licence": "vendor-derived-only",
+"licence_meaning": "third-party market data; raw values stay local, derived statistics only are exported",
+"retrieved_at": "2026-11-28T15:15:44Z",
+"sha256": "c01b5446fa8dcd5c1ddd2107ac918bccfbde37a955124c7fc555fea170fc2155",
+"time_semantics": "exchange trading date; close known after the session",
+"notes": "split/dividend-adjusted close used for returns; raw data not redistributed"
+},
+{
+"dataset": "yahoo.daily.TLT",
+"source": "Yahoo Finance chart API",
+"url": "https://query1.finance.yahoo.com/v8/finance/chart/TLT?period1=631152000&period2=1795965344&interval=1d&events=div%7Csplit&includeAdjustedClose=true",
+"licence": "vendor-derived-only",
+"licence_meaning": "third-party market data; raw values stay local, derived statistics only are exported",
+"retrieved_at": "2026-11-28T15:15:45Z",
+"sha256": "4e72e74d865f74c35306bf1b05945df19434089ec73f722052027f7d4f177b8a",
+"time_semantics": "exchange trading date; close known after the session",
+"notes": "split/dividend-adjusted close used for returns; raw data not redistributed"
+}
+],
+"data_classes": {
+"synthetic": "simulated with known change points (seeded)",
+"historical": "real data replayed point in time (what was knowable at each date)",
+"backtest": "historical simulation of a trading rule with costs",
+"live": "none: nothing in this terminal is a live signal"
+}
+}

@@ -1,0 +1,50 @@
+{
+ "schema": "qros.run-manifest/1",
+ "project": "financial-time-machine",
+ "experiment": {
+  "name": "Operating characteristics: delay versus false alarms",
+  "family": "E1-synthetic",
+  "model": "ftm",
+  "model_version": "ftm-0.1.0",
+  "tags": [
+   "synthetic"
+  ],
+  "hypothesis": null
+ },
+ "code": {
+  "repo": "RasmusCodes/financial-time-machine",
+  "language": "python",
+  "commit": "88c10d993780e0928475a212f56428fc173b73a3",
+  "dirty": false,
+  "source_sha256": "09bf3102a1096e3b4ba37a3ee2f4bcae2dcbe3536ccbe86ccc2d127351c18984",
+  "command": [
+   "python",
+   "scripts/run_experiments.py",
+   "--exp",
+   "E1-operating-curves"
+  ]
+ },
+ "params": {
+  "tau": 100,
+  "deltas": [
+   0.5,
+   1.0,
+   2.0
+  ],
+  "paths": 300
+ },
+ "seed": 1900000,
+ "data": [
+  {
+   "role": "table",
+   "dataset": "E1-operating-curves.curves",
+   "path": "curves.csv",
+   "sha256": "defbb90d9b2c66320e1b14f27d120c54e632b21a17844ce3b4dc2c8770128044"
+  }
+ ],
+ "results": {
+  "metrics": {}
+ },
+ "started_at": "2026-11-30T00:46:17Z",
+ "finished_at": "2026-11-30T00:51:30Z"
+}

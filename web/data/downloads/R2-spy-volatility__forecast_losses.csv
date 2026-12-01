@@ -1,0 +1,16 @@
+forecaster,period,qlike,mse_x1e8,n
+bocpd,train,-8.3135,7.18148,3758
+bocpd,validation,-8.0725,44.2234,2015
+bocpd,test,-8.37803,22.3877,2742
+ewma_0.94,train,-8.34423,6.92596,3758
+ewma_0.94,validation,-8.10657,43.9389,2015
+ewma_0.94,test,-8.38234,22.1606,2742
+rolling_21,train,-8.30965,7.12943,3737
+rolling_21,validation,-8.0455,44.4768,2015
+rolling_21,test,-8.31971,23.6522,2742
+rolling_63,train,-8.31217,7.22549,3695
+rolling_63,validation,-8.00735,49.3424,2015
+rolling_63,test,-8.25275,26.0116,2742
+garch_11,train,-8.36006,6.88303,3758
+garch_11,validation,-8.12475,43.4638,2015
+garch_11,test,-8.41971,21.6414,2742

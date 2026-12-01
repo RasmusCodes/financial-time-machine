@@ -1,0 +1,15 @@
+metric,label,n,confirmed
+capex_to_revenue,economically_meaningful,33,0.7575757575757576
+capex_to_revenue,statistical_anomaly,15,0.0
+cash_conversion_cycle,economically_meaningful,41,0.6585365853658537
+cash_conversion_cycle,statistical_anomaly,4,0.0
+cfo_to_revenue,economically_meaningful,31,0.7419354838709677
+gross_margin,economically_meaningful,50,0.74
+gross_margin,statistical_anomaly,4,0.25
+inventory_days,economically_meaningful,31,0.8064516129032258
+inventory_days,statistical_anomaly,14,0.07142857142857142
+operating_margin,economically_meaningful,50,0.64
+operating_margin,statistical_anomaly,2,0.5
+revenue_yoy,economically_meaningful,60,0.6166666666666667
+revenue_yoy,statistical_anomaly,11,0.18181818181818182
+rpo_yoy,economically_meaningful,7,0.8571428571428571

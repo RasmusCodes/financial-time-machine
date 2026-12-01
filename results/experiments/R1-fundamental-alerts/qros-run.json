@@ -1,0 +1,92 @@
+{
+ "schema": "qros.run-manifest/1",
+ "project": "financial-time-machine",
+ "experiment": {
+  "name": "Do economically meaningful alerts on company fundamentals persist?",
+  "family": "R1-historical",
+  "model": "ftm",
+  "model_version": "ftm-0.1.0",
+  "tags": [
+   "historical"
+  ],
+  "hypothesis": null
+ },
+ "code": {
+  "repo": "RasmusCodes/financial-time-machine",
+  "language": "python",
+  "commit": "88c10d993780e0928475a212f56428fc173b73a3",
+  "dirty": true,
+  "source_sha256": "36c91c4b84f9d7839238d2ac3a64ff5c0e09a1d8c4dcfde2d00fbd7f601b5f9d",
+  "command": [
+   "python",
+   "scripts/run_experiments.py",
+   "--exp",
+   "R1-fundamental-alerts"
+  ]
+ },
+ "params": {
+  "metrics": [
+   "revenue_yoy",
+   "gross_margin",
+   "operating_margin",
+   "capex_to_revenue",
+   "cfo_to_revenue",
+   "cash_conversion_cycle",
+   "inventory_days",
+   "rpo_yoy"
+  ],
+  "confirmation_window_quarters": 4,
+  "persistence": 2,
+  "companies": [
+   "AAOI",
+   "AXON",
+   "CAT",
+   "CELH",
+   "COHR",
+   "FTAI",
+   "INTC",
+   "LITE",
+   "NFLX",
+   "NVDA"
+  ]
+ },
+ "seed": null,
+ "data": [
+  {
+   "role": "table",
+   "dataset": "R1-fundamental-alerts.alerts",
+   "path": "alerts.csv",
+   "sha256": "94c23e122a832f396fc75bcef1a2fa4a217beeecec9aa33fc65d61b8829e7bc7"
+  },
+  {
+   "role": "table",
+   "dataset": "R1-fundamental-alerts.by_metric",
+   "path": "by_metric.csv",
+   "sha256": "43138027d97fc23674b061778f2523408d704102038ef1a551db90530bb171b8"
+  },
+  {
+   "role": "table",
+   "dataset": "R1-fundamental-alerts.delays_vs_hindsight",
+   "path": "delays_vs_hindsight.csv",
+   "sha256": "5f73b69c8f7b7525e0b4ae4ff20ac5f0e6be877a0aa4f06b0f412c047f812dd3"
+  },
+  {
+   "role": "table",
+   "dataset": "R1-fundamental-alerts.delay_summary",
+   "path": "delay_summary.csv",
+   "sha256": "00a27e5609630d8af752a2368f789a1450ac72b185baa093cd6b67055533fb70"
+  }
+ ],
+ "results": {
+  "metrics": {
+   "confirmation_rate.meaningful": 0.6996699669966997,
+   "confirmation_rate.anomaly": 0.1,
+   "confirmation_rate.base_rate_two_sided": 0.5337205550177476,
+   "p_values.H13": 4.3177622497143596e-16,
+   "p_values.H14": 2.7720613196734085e-09,
+   "n_alerts_evaluable": 353.0
+  }
+ },
+ "started_at": "2026-12-01T14:52:05Z",
+ "finished_at": "2026-12-01T14:52:11Z"
+}

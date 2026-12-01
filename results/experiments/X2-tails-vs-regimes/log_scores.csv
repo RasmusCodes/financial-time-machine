@@ -1,0 +1,4 @@
+model,mean_log_score_test
+bocpd_hazard_1_104,-3.45696
+one_regime_hazard_1e-7,-3.56117
+rolling_52w_student_t,-3.57878

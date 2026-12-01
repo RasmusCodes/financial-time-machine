@@ -85,6 +85,17 @@ def test_tiny_disjoint_tag_is_not_spliced():
     assert pd.Timestamp("2022-03-31") not in cogs.first().index
 
 
+def test_period_ends_a_day_apart_are_one_quarter():
+    cf = {"facts": {"us-gaap": {"Revenues": {"units": {"USD": [
+        _fact("2010-05-03", "2010-08-01", 811.0, "A1", "2010-08-30"),
+        _fact("2010-05-02", "2010-07-31", 811.0, "B1", "2011-08-30"),      # same quarter dated a day earlier
+        _fact("2010-08-02", "2010-10-31", 844.0, "A2", "2010-12-07")]}}}}}
+    rev = build_concept(cf, "revenue")
+    first = rev.first()
+    assert list(first.index) == [pd.Timestamp("2010-08-01"), pd.Timestamp("2010-10-31")]
+    assert first.loc[pd.Timestamp("2010-08-01"), "filed"] == pd.Timestamp("2010-08-30")
+
+
 def test_csv_long_and_wide():
     long_csv = "date,value,series,known_at\n2024-03-31,1.0,gm,2024-05-01\n2024-06-30,2.0,gm,2024-08-01\n" \
                "2024-06-30,2.5,gm,2024-11-01\n"
