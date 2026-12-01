@@ -5,7 +5,7 @@ date: 2026-12-01
 draft: false
 featured: false
 toc: false
-tags: [change points, time series, Bayesian statistics, fundamentals, alternative data, python, javascript]
+tags: [change points, time series, bayesian statistics, fundamentals, alternative data, python, javascript]
 category: Alternative data
 status: done
 period: Nov 2026
