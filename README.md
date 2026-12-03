@@ -64,26 +64,54 @@ What failed is reported as prominently as what worked: see section 5 of the repo
 
 ## Quick start
 
+Run everything from the repository folder: `pip install -e` needs the folder that holds `pyproject.toml`.
+
+macOS / Linux:
+
 ```bash
-python -m venv .venv && . .venv/bin/activate        # Windows: .venv\Scripts\activate
+git clone https://github.com/RasmusCodes/financial-time-machine.git
+cd financial-time-machine
+python -m venv .venv
+. .venv/bin/activate
 pip install -e ".[dev]"
 pytest                                              # no downloads needed
-ftm detect my_series.csv --freq quarterly --materiality 2
+ftm detect src/ftm/data/examples/customer_concentration_optical.csv
 ```
 
-Rebuild everything from the public sources:
+Windows (PowerShell): call the virtual environment's programs by path. This needs no activation script (PowerShell
+blocks those by default) and no `&&` (Windows PowerShell 5.1 does not have it).
+
+```powershell
+git clone https://github.com/RasmusCodes/financial-time-machine.git
+cd financial-time-machine
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -e ".[dev]"
+.\.venv\Scripts\python.exe -m pytest
+.\.venv\Scripts\ftm.exe detect src\ftm\data\examples\customer_concentration_optical.csv
+```
+
+`ftm detect` runs the company monitor on any CSV with a `date` and a `value` column (optional: `series`, `entity`, and
+`known_at`, the date each value became public). The example holds customer-concentration shares from SEC filings. For
+your own series add `--freq annual|monthly|weekly` (default quarterly) and `--materiality`, the smallest change that
+matters economically in the series' units (default: two robust noise standard deviations, a statistical threshold).
+
+Rebuild everything from the public sources. In PowerShell, write `.\.venv\Scripts\python.exe` for `python` and set the
+variable with `$env:FTM_GENERIC_UA = "1"`.
 
 ```bash
 export FTM_GENERIC_UA=1                 # or set SEC_USER_AGENT="Your Name you@domain" (SEC's request)
 python scripts/fetch_data.py            # SEC, FRED, Federal Reserve, Treasury, market data -> data/ (git-ignored)
 python scripts/calibrate_monitor.py     # alarm thresholds on simulated no-change data
 python scripts/run_monitors.py          # 130 series, about a minute
-python scripts/run_experiments.py --exp all
-python scripts/make_figures.py && python scripts/make_report_figures.py
-python scripts/export_integrations.py && python scripts/export_web.py
+python scripts/run_experiments.py --exp all   # FTM_WORKERS processes (default 4); about 80 minutes with 6
+python scripts/make_figures.py
+python scripts/make_report_figures.py
+python scripts/write_report.py          # docs/REPORT.md from the result files
+python scripts/export_integrations.py
+python scripts/export_web.py
 ```
 
-Open the terminal locally: `cd web && python -m http.server 8841`, then http://127.0.0.1:8841/.
+Open the terminal locally: `python -m http.server 8841 --directory web`, then http://127.0.0.1:8841/.
 
 ## Data and what is published
 
